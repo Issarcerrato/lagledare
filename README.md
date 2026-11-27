@@ -7,3 +7,9 @@ Prototyp av en app där en lagledare (fotboll) sköter matcher, kalender, utskic
 - **Koncept, tankar och byggordning:** [KONCEPT.md](KONCEPT.md)
 
 AI-delarna (tolka matchannonser, svarsförslag, omskrivning av text, videoklipp) är i prototypen enkla regler eller platshållare. I nästa version ersätts de av Claude API.
+
+## Publicera
+Sidan publiceras automatiskt på GitHub Pages varje gång en ändring pushas till `main` (se `.github/workflows/pages.yml`). Pusha från GitHub Desktop.
+
+- **Kod:** https://github.com/Issarcerrato/lagledare
+- **Live:** https://issarcerrato.github.io/lagledare/
