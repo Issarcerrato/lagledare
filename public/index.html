@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
 <title>Lagledaren</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
 <style>
 :root{
   --bg:#f6f6f3; --card:#fff; --ink:#111814; --ink2:#3d4a43; --muted:#77837c; --line:#ebede8; --hover:#f2f3ef;
@@ -99,6 +102,73 @@ pre.msg{white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:12p
 .days input:checked+span{background:var(--ink);color:#fff}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
 .sp{height:8px}
+
+/* Spelarprofiler */
+.steps{display:flex;gap:4px;margin:6px 0 10px}
+.steps span{flex:1;font-size:11px;font-weight:600;color:var(--muted);border-top:3px solid var(--line);padding-top:6px}
+.steps span.on{color:var(--ink);border-color:var(--ink)} .steps span.d{color:var(--green);border-color:var(--green)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:1.5px solid transparent;border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:var(--shadow);font:inherit;color:var(--ink)}
+.opt b{display:block;font-size:15px}.opt small{color:var(--muted);font-size:13px}
+.opt .lv{display:flex;gap:3px;width:46px;flex:none}.opt .lv i{width:8px;height:18px;border-radius:3px;background:var(--line)}.opt .lv i.f{background:var(--green)}
+.opt.on{border-color:var(--ink)} .opt.na{box-shadow:none;background:var(--hover)}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pk{border:0;background:var(--hover);color:var(--ink2);border-radius:10px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.pk.on{background:var(--ink);color:#fff}
+.wish{background:var(--green-soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.cb{width:22px;height:22px;border-radius:7px;border:1.5px solid #cfd4cf;display:grid;place-items:center;flex:none;color:#fff}
+.cb.on{background:var(--ink);border-color:var(--ink)}
+.pv{display:grid;gap:12px}
+.pv-page{overflow:hidden;border-radius:10px;box-shadow:var(--shadow);background:#fff}
+.pv-page>div{transform-origin:0 0;width:794px}
+#render-host{position:fixed;left:-20000px;top:0;pointer-events:none}
+.pp{width:794px;height:1123px;position:relative;overflow:hidden;background:#fff;color:#14171c;font-family:Inter,sans-serif}
+.pp .sh-hd{background:var(--c1);color:var(--ink1);padding:30px 44px 26px;display:flex;align-items:center;gap:24px;border-bottom:10px solid var(--c2);position:relative;overflow:hidden}
+.pp .sh-hd .bgnum{position:absolute;right:-10px;top:-38px;font-family:"Barlow Condensed";font-weight:800;font-size:210px;opacity:.09;line-height:1}
+.pp .sh-logo{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;border:4px solid var(--c2)}
+.pp .sh-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.pp .sh-logo .ini{font-family:"Barlow Condensed";font-weight:800;font-size:40px;color:var(--c1)}
+.pp .sh-hd .kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;opacity:.85}
+.pp .sh-hd .name{font-family:"Barlow Condensed";font-weight:800;font-size:56px;line-height:.92;text-transform:uppercase;margin:6px 0 6px}
+.pp .sh-hd .sub{font-size:15px;font-style:italic;opacity:.95;margin-bottom:8px}
+.pp .sh-hd .meta{font-size:13px;opacity:.85;font-weight:500}
+.pp .sh-hd .meta span+span:before{content:"·";margin:0 8px;opacity:.7}
+.pp .sh-hd.small{padding:16px 44px;gap:14px;border-bottom-width:6px}
+.pp .sh-hd.small .sh-logo{width:46px;height:46px;border-width:3px}
+.pp .sh-hd.small .sh-logo .ini{font-size:18px}
+.pp .sh-hd.small .name{font-size:26px;margin:0}
+.pp .sh-body{padding:24px 44px 0;display:flex;flex-direction:column;gap:20px}
+.pp .sh-h{font-family:"Barlow Condensed";font-weight:700;font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--c1);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.pp .sh-h:after{content:"";flex:1;height:1.5px;background:#e8eaee}
+.pp .sh-intro{font-size:13px;color:#4b515a;margin:-4px 0 12px;line-height:1.5}
+.pp .strs{display:flex;flex-direction:column;gap:8px}
+.pp .str{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--c1t08);font-size:15px;font-weight:600}
+.pp .str .ic{width:28px;height:28px;border-radius:50%;background:var(--c1);display:grid;place-items:center;flex:none}
+.pp .goal{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;border:2px solid var(--c1);font-size:16px;font-weight:700;line-height:1.4}
+.pp .goal + .goal{margin-top:8px}
+.pp .goal .ic{width:34px;height:34px;flex:none}
+.pp .exc{border:1.5px solid #e6e8ec;border-radius:14px;padding:14px 18px 12px;margin-bottom:10px}
+.pp .exc .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pp .exc .nm{font-family:"Barlow Condensed";font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.pp .exc .tm{font-size:12px;font-weight:700;color:var(--c1);background:var(--c1t08);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pp .exc .tr{font-size:12.5px;color:#6b7280;margin:2px 0 8px}
+.pp .exc .rw{display:flex;gap:10px;font-size:13px;line-height:1.5;padding:3px 0}
+.pp .exc .rw b{flex:none;width:104px;color:#14171c}
+.pp .exc .rw span{color:#3a3f47}
+.pp .exc .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;padding-top:8px;border-top:1px dashed #e6e8ec}
+.pp .exc .two div{font-size:12.5px;line-height:1.45;color:#3a3f47}
+.pp .exc .two b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--c1);margin-bottom:2px}
+.pp .voice{display:flex;flex-direction:column;gap:8px}
+.pp .vq{background:#f7f8fa;border-radius:14px;padding:12px 16px;font-size:14.5px;line-height:1.5}
+.pp .vq small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a9099;font-weight:700;margin-bottom:2px}
+.pp .note{border-left:5px solid var(--acc);background:#fafafa;padding:16px 20px;border-radius:0 12px 12px 0;font-size:14.5px;line-height:1.6;white-space:pre-wrap}
+.pp .note .sig{margin-top:10px;font-weight:700;font-size:13px;color:var(--c1);white-space:normal}
+.pp .disc{background:#f7f8fa;border-radius:12px;padding:14px 18px;font-size:11.5px;line-height:1.55;color:#4b515a}
+.pp .disc p{margin:0}
+.pp .disc p+p{margin-top:6px}
+.pp .sh-ft{position:absolute;left:0;right:0;bottom:0;padding:14px 44px 18px;display:flex;justify-content:space-between;font-size:10.5px;color:#9aa0a8;letter-spacing:.03em}
+.pp .sh-ft{align-items:center}
+.pp .sh-ft img{height:34px;width:auto;display:block}
 </style>
 </head>
 <body>
@@ -111,6 +181,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 <main id="app"></main>
 <nav id="nav"></nav>
 <div class="toast" id="toast"></div>
+<div id="render-host"></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
 
 <script>
@@ -187,6 +258,7 @@ const P={
  download:'<path d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/>', alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
  clip:'<path d="M12 3.5v17M3.5 12h17" opacity=".0"/><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
  trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13"/>', pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
@@ -212,9 +284,9 @@ const sheetHead=(t,sub)=>`<h2>${t}</h2>${sub?`<div class="muted" style="margin-b
 
 /* ---------- Navigation ---------- */
 const NAV=[['veckan','home','Översikt'],['kalender','cal','Kalender'],['matcher','ball','Matcher'],['meddelanden','send','Utskick'],['mer','more','Mer']];
-const SUB={foraldrar:'Föräldrar',kassa:'Lagkassa',some:'Sociala medier'};
+const SUB={foraldrar:'Föräldrar',kassa:'Lagkassa',some:'Sociala medier',profil:'Spelarprofiler'};
 let view='veckan';
-function go(v){view=v;render();scrollTo(0,0)}
+function go(v){if(view==='profil'&&v!=='profil'){if(!spLeave())return;spReset(true);PP.step='list'}view=v;render();scrollTo(0,0)}
 function render(){
   const r=document.documentElement.style;r.setProperty('--team',S.team.color);r.setProperty('--team2',S.team.color2);
   $('#hTeam').textContent=S.team.name;$('#hLogo').textContent=S.team.short;$('#hSub').textContent=S.team.format+' · '+S.team.home;
@@ -421,6 +493,7 @@ R.mer=()=>{const q=S.questions.filter(q=>!q.a).length,unpaid=S.players.filter(p=
    ${row('users','Föräldrar','Frågor, spelare och kontakter',"fTab='fragor';go('foraldrar')",q?pill(q+' nya','amber'):'')}
    ${row('list','Föräldramöte',S.meeting.length+' punkter samlade',"fTab='mote';go('foraldrar')")}
    ${row('wallet','Lagkassa',kr(S.cash.reduce((a,c)=>a+c.amt,0)),"go('kassa')",unpaid?pill(unpaid+' obetalda','amber'):'')}
+   ${row('star','Spelarprofiler','Positiv profil som PDF till familjen',"go('profil')")}
    ${row('image','Sociala medier','Mallar för inlägg och reels',"go('some')")}
   </div>
   <div class="card flush">${row('gear','Laginställningar','Namn, färger, spelform och hemmaplan','openSettings()')}</div>`};
@@ -497,6 +570,375 @@ function openPost(i){const p=POSTS[i];const m=upcoming().find(e=>e.type==='match
   <div style="flex:1;min-width:200px"><label style="margin-top:0">Rubrik</label><input value="${esc(p[1])}" oninput="$('#pt2').textContent=this.value"><label>Klipp eller bilder</label><input type="file" accept="video/*,image/*" multiple onchange="toast(this.files.length+' filer valda. AI klipper i den färdiga appen.')">
   <label>Bildtext</label><textarea>${esc(cap)}</textarea></div></div>
   <div class="muted" style="margin-top:14px">I den färdiga appen väljer AI de bästa sekunderna ur klippen, lägger på mallens grafik och exporterar en färdig reel.</div>`)}
+
+
+/* =====================================================================
+   SPELARPROFILER – samma innehåll och principer som Spelarprofil-appen
+   (FSLL: inga betyg, inga siffror, ingen ranking; styrkor bara om
+   tränaren faktiskt observerat dem; hemmaträning alltid frivillig).
+   Observationer och profiler sparas ALDRIG – de finns bara i minnet
+   tills profilen är skapad eller sidan stängs.
+   ===================================================================== */
+const AGES = [
+  {id:'a', label:'6–7 år',   form:'3 mot 3',   band:1},
+  {id:'b', label:'8–9 år',   form:'5 mot 5',   band:1},
+  {id:'c', label:'10–12 år', form:'7 mot 7',   band:2},
+  {id:'d', label:'13–14 år', form:'9 mot 9',   band:3},
+  {id:'e', label:'15–19 år', form:'11 mot 11', band:3},
+];
+const BAND = {
+  1:{goals:1, ex:3, hint:'För 6–9 år ligger fokus på spelglädje, bollkänsla, mod och lek. Vi väljer ett nästa steg i taget.'},
+  2:{goals:2, ex:4, hint:'För 10–12 år blir målen lite mer specifika, men glädjen och motivationen är fortfarande viktigast.'},
+  3:{goals:3, ex:4, hint:'Från 13 år går det att planera utvecklingen mer i detalj, gärna tillsammans med spelaren.'},
+};
+
+// Observationsskala. Inga siffror visas för familjen.
+const LEVELS = [
+  {v:4, t:'En styrka just nu', d:'Något hen gör riktigt bra'},
+  {v:3, t:'Gör det ofta bra',  d:'Fungerar för det mesta'},
+  {v:2, t:'På väg',            d:'Syns ibland och växer med övning'},
+  {v:1, t:'Nästa steg',        d:'Här finns mycket kvar att upptäcka'},
+];
+
+const CATS = {tek:'Bollen och jag', spel:'Spelet', rorelse:'Rörelse', gladje:'Glädje och lagkänsla'};
+// band = lägsta åldersband där frågan ställs. {n} = spelarens förnamn.
+// s = styrka (jag-form), g = nästa steg (jag-form, utvecklingsinriktat), ex = hemmaövningar.
+const SKILLS = [
+  {id:'driva', cat:'tek', band:1, name:'Driva bollen',
+   q:'Hur gör {n} när hen driver bollen – nära foten och med blicken uppåt ibland?',
+   qy:'Hur trivs {n} med bollen vid fötterna?',
+   s:'Jag har bra koll på bollen när jag driver den.',
+   g:'Jag tränar vidare på att hålla bollen nära foten när jag driver.', ex:['konbana','trafikljus']},
+  {id:'passa', cat:'tek', band:1, from:'b', name:'Passa och ta emot',
+   q:'Hur fungerar {n}s passningar och mottagningar?',
+   qy:'Hur gör {n} när hen passar till en kompis och tar emot bollen?',
+   s:'Jag passar och tar emot bollen bra.',
+   g:'Jag tränar vidare på mina passningar och mottagningar.', ex:['vaggpass','porten']},
+  {id:'skjuta', cat:'tek', band:1, name:'Skjuta mot mål',
+   q:'Hur gör {n} i lägen där hen kan avsluta mot mål?',
+   qy:'Vågar {n} skjuta när hen kommer nära målet?',
+   s:'Jag vågar skjuta och träffar ofta målet.',
+   g:'Nästa steg för mig är att skjuta oftare när jag får chansen.', ex:['hornjakt','tvamoten']},
+  {id:'utmana', cat:'tek', band:1, name:'Utmana 1 mot 1',
+   q:'Hur gör {n} när hen har möjlighet att utmana en motståndare?',
+   qy:'Försöker {n} ta sig förbi en motståndare med bollen?',
+   s:'Jag vågar utmana och ta mig förbi en motståndare.',
+   g:'Jag övar på att våga utmana i 1 mot 1.', ex:['tabollen','fint']},
+  {id:'fotter', cat:'tek', band:2, name:'Båda fötterna',
+   q:'Använder {n} båda fötterna när hen passar, driver och skjuter?',
+   s:'Jag använder båda fötterna.',
+   g:'Vi utforskar hur min svagare fot kan användas mer.', ex:['svagfot','konbana']},
+  {id:'touch', cat:'tek', band:2, name:'Första touchen',
+   q:'Hur ofta tar {n} med sig bollen åt ett bra håll i första touchen?',
+   s:'Min första touch gör det lätt för mig att spela vidare.',
+   g:'Jag tränar på att ta med bollen åt rätt håll direkt.', ex:['vaggpass','jonglera']},
+
+  {id:'spelbar', cat:'spel', band:1, from:'b', name:'Bli spelbar',
+   q:'Hur ofta rör sig {n} till en yta där hen kan få bollen?',
+   qy:'Rör sig {n} så att kompisarna kan passa till hen?',
+   s:'Jag hittar ytor där jag kan få bollen.',
+   g:'Nästa steg är att upptäcka fler ytor där jag kan få bollen.', ex:['axeln','tvamoten']},
+  {id:'vinna', cat:'spel', band:1, name:'Vinna tillbaka bollen',
+   q:'Hur gör {n} när laget har tappat bollen?',
+   qy:'Hjälper {n} till att vinna tillbaka bollen?',
+   s:'Jag kämpar för att vinna tillbaka bollen.',
+   g:'Jag tränar på att hjälpa laget att vinna tillbaka bollen.', ex:['tabollen','tvamoten']},
+  {id:'titta', cat:'spel', band:2, name:'Titta upp',
+   q:'Tittar {n} sig omkring innan bollen kommer?',
+   s:'Jag tittar mig omkring innan bollen kommer.',
+   g:'Jag övar på att titta upp innan bollen kommer, så att jag hinner se fler alternativ.', ex:['axeln','matchsnack']},
+  {id:'losning', cat:'spel', band:2, name:'Välja lösning',
+   q:'Hur gör {n} när hen väljer mellan att passa, driva och skjuta?',
+   s:'Jag väljer ofta en bra lösning – passa, driva eller skjuta.',
+   g:'Nästa steg är att upptäcka fler alternativ på planen.', ex:['tvamoten','matchsnack']},
+  {id:'samspel', cat:'spel', band:3, name:'Samspel i laget',
+   q:'Hur samarbetar {n} med lagkamraterna i anfall och försvar?',
+   s:'Jag samarbetar bra med lagkamraterna och vet vad jag kan göra i olika lägen.',
+   g:'Jag utvecklar hur jag samarbetar med lagkamraterna i olika lägen.', ex:['matchsnack','tvamoten']},
+
+  {id:'balans', cat:'rorelse', band:1, name:'Balans och smidighet',
+   q:'Hur rör sig {n} – balans, smidighet och kroppskontroll?',
+   qy:'Hur rör sig {n} när hen springer, hoppar och vänder?',
+   s:'Jag rör mig smidigt och har bra balans.',
+   g:'Jag leker och tränar på balans och smidighet.', ex:['hinderbana','hoppa']},
+  {id:'starter', cat:'rorelse', band:2, name:'Snabba starter',
+   q:'Hur gör {n} i korta rusher och snabba vändningar?',
+   s:'Jag är snabb i starterna och vändningarna.',
+   g:'Jag tränar på snabba starter och vändningar.', ex:['reaktion','trafikljus']},
+
+  {id:'gladje', cat:'gladje', band:1, name:'Spelglädje och nyfikenhet',
+   q:'Hur ser {n}s glädje och nyfikenhet ut på träningarna?',
+   s:'Jag tycker det är roligt att träna och vill lära mig nya saker.',
+   g:'Jag hittar fler saker som gör fotbollen rolig.', ex:['familjematch','egetval']},
+  {id:'mod', cat:'gladje', band:1, name:'Mod att försöka',
+   q:'Vågar {n} försöka nya saker, även när det är svårt?',
+   s:'Jag vågar försöka, även när det är svårt.',
+   g:'Jag övar på att våga försöka, även om det inte blir rätt direkt.', ex:['fint','egetval']},
+  {id:'fairplay', cat:'gladje', band:1, name:'Lagkamrat och Fair Play',
+   q:'Hur peppar och stöttar {n} sina lagkamrater, och hur spelar hen schysst?',
+   s:'Jag är en schysst lagkamrat och peppar andra.',
+   g:'Jag övar på att peppa och hjälpa mina lagkamrater.', ex:['pepp','familjematch']},
+  {id:'fokus', cat:'gladje', band:1, name:'Lyssna in övningarna',
+   q:'Hur kommer {n} igång med övningarna efter en instruktion?',
+   s:'Jag lyssnar och kommer snabbt igång med övningarna.',
+   g:'Vi övar på att behålla fokus under övningarna.', ex:['tranarensager','beratta']},
+];
+
+// TRÄNA HEMMA – frivilliga, korta och lekfulla övningar
+const EX = {
+  konbana:{name:'Konbanan', trains:'Bollkontroll och att driva bollen', time:'5–10 min',
+    how:'Ställ ut 5–6 koner, skor eller muggar på rad. Driv bollen i slalom mellan dem och tillbaka.',
+    fun:'Ta tid och försök slå ditt eget rekord – eller kör stafett mot en förälder.',
+    easy:'Större avstånd mellan konerna. Gå i stället för att springa.',
+    hard:'Bara vänster fot, bara utsidan, eller blicken uppåt.'},
+  trafikljus:{name:'Trafikljuset', trains:'Driva bollen och titta upp', time:'5 min',
+    how:'Barnet driver bollen fritt. Föräldern ropar färger: grönt = driv, gult = sakta, rött = stoppa bollen med sulan.',
+    fun:'Byt roller så att barnet får ropa.',
+    easy:'Bara grönt och rött.',
+    hard:'Håll upp färgade saker i stället för att ropa, så att barnet måste titta upp.'},
+  vaggpass:{name:'Väggpass', trains:'Passningar och mottagning', time:'5–10 min',
+    how:'Passa mot en vägg eller garageport på 3–5 meters avstånd. Ta emot med ena foten och passa med den andra.',
+    fun:'Räkna passningar i rad och sätt upp rekordet på kylskåpet.',
+    easy:'Gå närmare väggen och stoppa bollen helt innan nästa pass.',
+    hard:'Bara en touch, eller växla fot varje gång.'},
+  svagfot:{name:'Vänsterfotsutmaningen', trains:'Att använda den svagare foten', time:'5–10 min',
+    how:'Passa bollen mot en vägg med den svagare foten (för de flesta vänsterfoten).',
+    fun:'Räkna hur många passningar i rad du klarar och försök slå ditt eget rekord.',
+    easy:'Kortare avstånd och stoppa bollen innan varje pass.',
+    hard:'Ta emot och passa med den svagare foten i samma rörelse.'},
+  porten:{name:'Passa genom porten', trains:'Passningar som hittar rätt', time:'5–10 min',
+    how:'Gör en port av två skor, ungefär en meter bred. Passa genom porten till en förälder på andra sidan.',
+    fun:'En poäng per träff. Flytta porten ett steg bakåt efter tre träffar i rad.',
+    easy:'Bredare port och kortare avstånd.',
+    hard:'Smalare port, längre avstånd eller passning direkt utan att stoppa bollen.'},
+  hornjakt:{name:'Hörnjakten', trains:'Att skjuta mot mål', time:'10 min',
+    how:'Gör ett mål av två koner eller använd ett litet mål. Lägg något i hörnen och sikta på dem.',
+    fun:'Hörnen ger tre poäng, mitten en poäng.',
+    easy:'Skjut på stillaliggande boll nära målet.',
+    hard:'Skjut direkt på en passning, eller med den svagare foten.'},
+  tabollen:{name:'Ta bollen', trains:'1 mot 1 och att vinna bollen', time:'5–10 min',
+    how:'Barnet driver bollen inom en liten yta, ungefär fem gånger fem steg. Föräldern försöker ta bollen – snällt och utan att fälla. Byt efter 30 sekunder.',
+    fun:'Räkna hur länge bollen behålls.',
+    easy:'Föräldern går och tar det lugnt.',
+    hard:'Mindre yta, eller ta dig över en mållinje med bollen.'},
+  fint:{name:'Veckans fint', trains:'Mod och att utmana', time:'5–10 min',
+    how:'Välj en enkel fint tillsammans, till exempel en kroppsfint. Öva den långsamt först och sedan lite snabbare.',
+    fun:'Barnet lär ut finten till en förälder eller ett syskon och får vara domare.',
+    easy:'Gör finten utan boll först.',
+    hard:'Gör finten mot en förälder som rör sig.'},
+  axeln:{name:'Titta över axeln', trains:'Att titta upp innan bollen kommer', time:'5 min',
+    how:'Barnet står med ryggen mot föräldern. Föräldern håller upp några fingrar. Barnet vänder sig, säger antalet och tar emot en passning.',
+    fun:'En poäng för rätt antal och en för en bra mottagning.',
+    easy:'Ingen boll – bara titta och säga siffran.',
+    hard:'Jämnt antal betyder passa åt vänster, udda åt höger.'},
+  tvamoten:{name:'Två mot en i parken', trains:'Spelförståelse och samarbete', time:'10–15 min',
+    how:'Spela två mot en på en liten plan med små mål, till exempel barn och syskon mot en förälder.',
+    fun:'Bjud in en kompis och byt lag ofta.',
+    easy:'Större plan och försvararen går.',
+    hard:'Mindre plan, eller högst två touch per person.'},
+  matchsnack:{name:'Titta på fotboll tillsammans', trains:'Att upptäcka fler alternativ', time:'10–15 min',
+    how:'Titta på en match, gärna i samma spelform som barnet spelar. Pausa ibland: Var kan spelaren med bollen passa? Var är det tomt?',
+    fun:'Gissa nästa passning och få poäng för rätt gissning.',
+    easy:'Följ bara en spelare som spelar på samma plats som barnet.',
+    hard:'Prata om vad laget gör direkt när det tappar bollen.'},
+  hinderbana:{name:'Hinderbanan', trains:'Balans, smidighet och koordination', time:'10 min',
+    how:'Bygg en bana i trädgården eller lekparken: hoppa över, krypa under, balansera på en kantsten och driv bollen sista biten.',
+    fun:'Låt barnet bygga banan och ta tid.',
+    easy:'Färre stationer och ingen boll.',
+    hard:'Hoppa på ett ben, eller driv bollen genom hela banan.'},
+  hoppa:{name:'Hoppa och studsa', trains:'Koordination och fotarbete', time:'5 min',
+    how:'Hoppa hopprep, hoppa hage eller hoppa jämfota fram och tillbaka över en linje.',
+    fun:'Räkna hopp i rad och slå ditt eget rekord.',
+    easy:'Hoppa över en linje på marken i stället för ett rep.',
+    hard:'Hoppa på ett ben, eller växla mellan höger och vänster.'},
+  reaktion:{name:'Reaktionsracet', trains:'Snabba starter', time:'5 min',
+    how:'Stå bredvid varandra. Föräldern klappar och båda springer cirka tio meter. Starta från olika lägen: sittande, liggande eller med ryggen före.',
+    fun:'Barnet bestämmer startläget.',
+    easy:'Kortare sträcka och bara stående start.',
+    hard:'Driv bollen i stället för att springa.'},
+  jonglera:{name:'Jonglera', trains:'Bollkänsla och första touchen', time:'5–10 min',
+    how:'Släpp bollen, låt den studsa en gång och sparka upp den igen. Bygg på efter hand.',
+    fun:'Sätt upp en rekordlista på kylskåpet.',
+    easy:'Fånga bollen med händerna mellan varje touch.',
+    hard:'Växla fot, använd låret och försök utan studs.'},
+  familjematch:{name:'Familjematchen', trains:'Spelglädje', time:'15–30 min',
+    how:'Spela en lekfull match i trädgården eller parken med familj eller kompisar.',
+    fun:'Barnet bestämmer lagen och reglerna.',
+    easy:'Räkna inga mål.',
+    hard:'Lägg till en regel som barnet har lärt sig på träningen.'},
+  egetval:{name:'Mitt eget val', trains:'Glädje, nyfikenhet och mod', time:'5–15 min',
+    how:'Fråga vilken övning från träningen som var roligast – och gör den hemma.',
+    fun:'Barnet är tränare och förklarar övningen för dig.',
+    easy:'Gör bara en del av övningen.',
+    hard:'Barnet hittar på en egen variant.'},
+  pepp:{name:'Veckans pepp', trains:'Lagkänsla och Fair Play', time:'2–5 min',
+    how:'Prata efter träning eller match: Vem gjorde något bra? Hur hjälpte du någon i dag?',
+    fun:'Barnet delar ut en låtsasmedalj för veckans bästa pepp – till en lagkamrat, ett syskon eller en förälder.',
+    easy:'Fråga bara: Vem var snäll mot någon i dag?',
+    hard:'Barnet väljer något att peppa en lagkamrat med på nästa träning.'},
+  tranarensager:{name:'Tränaren säger', trains:'Att lyssna och komma igång', time:'5 min',
+    how:'Som ”Simon säger”, fast med boll: ”Tränaren säger: stoppa bollen!” Man gör bara det som börjar med ”Tränaren säger”.',
+    fun:'Byt roller ofta.',
+    easy:'Färre och långsammare instruktioner.',
+    hard:'Två instruktioner i rad.'},
+  beratta:{name:'Berätta om träningen', trains:'Att minnas och förstå övningarna', time:'2–5 min',
+    how:'På vägen hem: be barnet berätta om en övning. Hur gick den till?',
+    fun:'Barnet visar övningen hemma.',
+    easy:'Fråga om det roligaste på träningen.',
+    hard:'Barnet förklarar varför man gör övningen.'},
+};
+
+
+const PP={step:'list',pi:null,ag:null,ratings:{},qi:0,voice:{fun:'',better:'',proud:''},str:[],strText:{},extraStr:'',goals:[],goalText:{},ex:[],note:'',done:[]};
+let ppBlob=null;
+const AGE_ORDER='abcde', BAND_FROM={1:'a',2:'c',3:'d'};
+const spAge=()=>AGES.find(a=>a.id===PP.ag);
+const spBand=()=>BAND[spAge()?.band||1];
+const spSkills=()=>SKILLS.filter(s=>AGE_ORDER.indexOf(s.from||BAND_FROM[s.band])<=AGE_ORDER.indexOf(PP.ag||'a'));
+const byId=id=>SKILLS.find(s=>s.id===id);
+const spName=()=>PP.pi!=null?S.players[PP.pi].n:'';
+const genitive=n=>/[sxz]$/i.test(n)?n:n+'s';
+const season=()=>{const d=new Date();return (d.getMonth()<6?'våren ':'hösten ')+d.getFullYear()};
+const spObserved=()=>spSkills().filter(s=>PP.ratings[s.id]>0);
+function guessAge(){const m=String(S.team.age).match(/(\d{4})/);if(!m)return 'c';const a=today.getFullYear()-+m[1];return a<=7?'a':a<=9?'b':a<=12?'c':a<=14?'d':'e'}
+function spReset(keepAge){Object.assign(PP,{pi:null,ratings:{},qi:0,voice:{fun:'',better:'',proud:''},str:[],strText:{},extraStr:'',goals:[],goalText:{},ex:[],note:''});if(!keepAge)PP.ag=null;ppBlob=null}
+function spGo(step){PP.step=step;render();scrollTo(0,0)}
+function spLeave(){return Object.keys(PP.ratings).length&&PP.step!=='done'&&PP.step!=='list'?confirm('Profilen sparas inte. Vill du lämna den?'):true}
+
+R.profil=()=>{
+  if(!PP.ag)PP.ag=guessAge();
+  return ({list:spList,q:spQ,voice:spVoice,sum:spSum,done:spDone})[PP.step]();
+};
+function spSteps(n){return `<div class="steps">${['Observationer','Spelarens ord','Granska','Klar'].map((t,i)=>`<span class="${i<n?'d':i===n?'on':''}">${t}</span>`).join('')}</div>`}
+
+function spList(){
+  return `${pageHead('Spelarprofiler','En positiv profil per spelare som familjen får som PDF. Styrkor först, ett nästa steg och frivilliga övningar hemma.')}
+  <div class="card"><label style="margin-top:0">Ålder och spelform</label><div class="days">${AGES.map(a=>`<label><input type="radio" name="ag" value="${a.id}" ${PP.ag===a.id?'checked':''} onchange="PP.ag=this.value;render()"><span>${a.label} · ${a.form}</span></label>`).join('')}</div>
+  <div class="muted" style="margin-top:10px">${BAND[spAge().band].hint}</div></div>
+  <div class="sec"><h3>Välj spelare</h3><span class="muted">${PP.done.length} av ${S.players.length} klara</span></div>
+  <div class="card flush">${S.players.map((p,i)=>`<div class="li" onclick="spStart(${i})"><span class="ico" style="font-weight:700;font-size:14px">${esc(p.n[0]||'')}</span><div class="grow"><div class="t">${esc(p.n)}</div><div class="muted">${PP.done.includes(p.n)?'Profil skapad i dag':'Ingen profil ännu'}</div></div>${PP.done.includes(p.n)?pill(ic('check','s')+'Klar','grey'):''}<span class="chev">${ic('right','s')}</span></div>`).join('')}</div>
+  <div class="card row" style="gap:12px;align-items:flex-start;box-shadow:none;background:var(--hover)">${ic('alert')}<div class="muted" style="color:var(--ink2)"><b>Så hanteras uppgifterna.</b> Observationerna och profilen sparas inte i appen. De finns bara tills PDF:en är skapad. Skriv inget om hälsa eller diagnoser. Profilen är inget betyg och ingen ranking.</div></div>`;
+}
+function spStart(i){spReset(true);PP.pi=i;spGo('q')}
+
+function spQ(){
+  const list=spSkills(),s=list[PP.qi],total=list.length,fn=spName();
+  const q=(spAge().band===1&&s.qy)?s.qy:s.q,cur=PP.ratings[s.id];
+  return `<div class="row between" style="margin-bottom:8px"><button class="btn text small" onclick="PP.qi?(PP.qi--,render()):(spLeave()&&(spReset(true),spGo('list')))">${ic('left','s')}Tillbaka</button><span class="muted">${esc(fn)} · ${PP.qi+1} av ${total}</span></div>
+  ${spSteps(0)}<div class="bar"><i style="width:${PP.qi/total*100}%"></i></div>
+  <div class="muted" style="margin-top:18px;text-transform:uppercase;letter-spacing:.6px;font-size:12px;font-weight:600">${CATS[s.cat]}</div>
+  <h1 class="page" style="margin-top:4px">${esc(s.name)}</h1><p class="lead">${esc(q.replaceAll('{n}s',genitive(fn)).replaceAll('{n}',fn))}</p>
+  <div class="opts">${LEVELS.map(l=>`<button class="opt ${cur===l.v?'on':''}" onclick="spRate('${s.id}',${l.v})"><span class="lv">${[1,2,3,4].map(i=>`<i class="${i<=l.v?'f':''}"></i>`).join('')}</span><div><b>${l.t}</b><small>${l.d.replace('hen',esc(fn))}</small></div></button>`).join('')}
+  <button class="opt na ${cur===0?'on':''}" onclick="spRate('${s.id}',0)"><span class="lv"></span><div><b>Inte bedömt ännu</b><small>Jag har inte sett tillräckligt för att säga något</small></div></button></div>`;
+}
+function spRate(id,v){PP.ratings[id]=v;ppBlob=null;render();setTimeout(()=>{if(PP.qi<spSkills().length-1){PP.qi++;render();scrollTo(0,0)}else{spAutoPick();spGo('voice')}},200)}
+
+function spVoice(){const fn=spName();
+  return `<div class="row between" style="margin-bottom:8px"><button class="btn text small" onclick="spGo('q')">${ic('left','s')}Tillbaka</button><span class="muted">${esc(fn)}</span></div>${spSteps(1)}
+  <h1 class="page" style="margin-top:18px">Det här tycker ${esc(fn)}</h1><p class="lead">${spAge().band===1?'Frivilligt. Prata en stund med spelaren och skriv ner svaren med spelarens egna ord.':'Frivilligt. Låt spelaren svara själv, gärna i samtal med dig.'} Svaren hamnar i PDF:en.</p>
+  <div class="card"><label style="margin-top:0">Vad tycker du är roligast med fotboll?</label><input value="${esc(PP.voice.fun)}" oninput="PP.voice.fun=this.value;ppBlob=null" placeholder="T.ex. Att göra mål med kompisarna">
+  <label>Vad skulle du vilja bli bättre på?</label><input value="${esc(PP.voice.better)}" oninput="PP.voice.better=this.value;ppBlob=null" placeholder="T.ex. Att skjuta hårdare">
+  <label>Finns det något du är extra stolt över?</label><input value="${esc(PP.voice.proud)}" oninput="PP.voice.proud=this.value;ppBlob=null" placeholder="T.ex. Att jag vågade stå i mål"></div>
+  <div style="display:grid;gap:8px"><button class="btn block" onclick="spGo('sum')">Fortsätt</button><button class="btn text block" onclick="PP.voice={fun:'',better:'',proud:''};spGo('sum')">Hoppa över</button></div>`}
+
+function spAutoPick(){const obs=spObserved();
+  PP.str=obs.filter(s=>PP.ratings[s.id]>=3).sort((a,b)=>PP.ratings[b.id]-PP.ratings[a.id]).slice(0,3).map(s=>s.id);
+  const cand=obs.filter(s=>!PP.str.includes(s.id)).sort((a,b)=>PP.ratings[a.id]-PP.ratings[b.id]);
+  PP.goals=cand.filter(s=>PP.ratings[s.id]<=2).slice(0,spBand().goals).map(s=>s.id);
+  if(!PP.goals.length&&cand.length)PP.goals=[cand[0].id];
+  PP.strText={};PP.goalText={};PP.str.forEach(id=>PP.strText[id]=byId(id).s);PP.goals.forEach(id=>PP.goalText[id]=byId(id).g);
+  spPickEx();if(!PP.note)PP.note=`Hej ${spName()}!\nDet är roligt att träna dig. Fortsätt att ha kul med bollen och våga testa nya saker – jag ser fram emot att se dig utvecklas vidare tillsammans med laget!`}
+function spPickEx(){const max=spBand().ex,lists=PP.goals.map(id=>byId(id).ex),out=[];
+  for(let i=0;out.length<Math.min(max,2*PP.goals.length||0)&&i<3;i++)lists.forEach(l=>{if(l[i]&&!out.includes(l[i])&&out.length<max)out.push(l[i])});
+  PP.ex=out.slice(0,PP.goals.length===1?Math.min(2,max):max)}
+function spToggleStr(id){if(PP.str.includes(id))PP.str=PP.str.filter(x=>x!==id);else{if(PP.str.length>=3)return toast('Högst tre styrkor. Ta bort en först.');PP.str.push(id);PP.strText[id]=PP.strText[id]||byId(id).s;PP.goals=PP.goals.filter(x=>x!==id);spPickEx()}ppBlob=null;render()}
+function spToggleGoal(id){const B=spBand();if(PP.goals.includes(id))PP.goals=PP.goals.filter(x=>x!==id);else{if(PP.goals.length>=B.goals){if(B.goals===1)PP.goals=[];else return toast(`Högst ${B.goals} mål. Ta bort ett först.`)}PP.goals.push(id);PP.goalText[id]=PP.goalText[id]||byId(id).g}spPickEx();ppBlob=null;render()}
+function spToggleEx(id){const B=spBand();if(PP.ex.includes(id))PP.ex=PP.ex.filter(x=>x!==id);else{if(PP.ex.length>=B.ex)return toast(`Högst ${B.ex} övningar. Det ska kännas lagom.`);PP.ex.push(id)}ppBlob=null;render()}
+
+function spSum(){const obs=spObserved(),B=spBand(),fn=spName();
+  const strCand=obs.filter(s=>PP.ratings[s.id]>=3).sort((a,b)=>PP.ratings[b.id]-PP.ratings[a.id]);
+  const goalCand=obs.filter(s=>!PP.str.includes(s.id)).sort((a,b)=>PP.ratings[a.id]-PP.ratings[b.id]);
+  const shown=new Set();
+  return `<div class="row between" style="margin-bottom:8px"><button class="btn text small" onclick="spGo('voice')">${ic('left','s')}Tillbaka</button><span class="muted">${esc(fn)}</span></div>${spSteps(2)}
+  <h1 class="page" style="margin-top:18px">Granska profilen</h1><p class="lead">Appen har föreslagit utifrån dina observationer. Ändra fritt.</p>
+  <div class="sec"><h3>Styrkor</h3></div><div class="card">
+   <div class="muted">${strCand.length?'Bara det du markerat som "En styrka just nu" eller "Gör det ofta bra" kan väljas. Välj 2–3.':`Du har inte markerat något som styrka. Skriv en egen styrka som du har sett hos ${esc(fn)}.`}</div>
+   <div class="picks">${strCand.map(s=>`<button class="pk ${PP.str.includes(s.id)?'on':''}" onclick="spToggleStr('${s.id}')">${s.name}</button>`).join('')}</div>
+   ${PP.str.map(id=>`<label>${byId(id).name}</label><textarea rows="2" style="min-height:0" oninput="PP.strText['${id}']=this.value;ppBlob=null">${esc(PP.strText[id])}</textarea>`).join('')}
+   <label>Egen styrka (valfritt)</label><input value="${esc(PP.extraStr)}" oninput="PP.extraStr=this.value;ppBlob=null" placeholder="T.ex. Jag hjälper alltid till att bära in målen"></div>
+  <div class="sec"><h3>${B.goals>1?'Nästa steg i utvecklingen':'Nästa steg'}</h3></div><div class="card">
+   ${PP.voice.better.trim()?`<div class="wish"><b>${esc(fn)} vill själv bli bättre på:</b> ${esc(PP.voice.better.trim())}</div>`:''}
+   <div class="muted">${B.goals===1?'Ett mål i taget för de yngsta. Bestäm det gärna tillsammans med spelaren.':`Välj upp till ${B.goals} mål, gärna tillsammans med spelaren.`}</div>
+   <div class="picks">${goalCand.map(s=>`<button class="pk ${PP.goals.includes(s.id)?'on':''}" onclick="spToggleGoal('${s.id}')">${s.name}</button>`).join('')||'<span class="muted">Inga observerade områden kvar att välja.</span>'}</div>
+   ${PP.goals.map(id=>`<label>${byId(id).name}</label><textarea rows="2" style="min-height:0" oninput="PP.goalText['${id}']=this.value;ppBlob=null">${esc(PP.goalText[id])}</textarea>`).join('')}</div>
+  <div class="sec"><h3>Träna hemma</h3><span class="muted">${PP.ex.length} av högst ${B.ex}</span></div>
+  <div class="card flush">${PP.goals.length?PP.goals.map((gid,gi)=>{const ids=[...byId(gid).ex,...(gi===PP.goals.length-1?['egetval']:[])].filter(e=>!shown.has(e));ids.forEach(e=>shown.add(e));
+     return `<div class="li" style="cursor:default;padding-bottom:4px"><span class="muted" style="font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:600">${byId(gid).name}</span></div>`+ids.map(eid=>{const e=EX[eid],on=PP.ex.includes(eid);return `<div class="li" onclick="spToggleEx('${eid}')"><span class="cb ${on?'on':''}">${on?ic('check','s'):''}</span><div class="grow"><div class="t">${e.name}</div><div class="muted">${e.trains} · ${e.time}</div></div></div>`}).join('')}).join(''):'<div class="li"><div class="muted">Välj ett nästa steg ovan så föreslås övningar.</div></div>'}</div>
+  <div class="sec"><h3>Tränarens uppmuntran</h3></div><div class="card"><textarea style="min-height:110px" oninput="PP.note=this.value;ppBlob=null">${esc(PP.note)}</textarea></div>
+  <button class="btn block" onclick="spFinish()">Skapa profil</button>`}
+function spFinish(){if(!(PP.str.length+(PP.extraStr.trim()?1:0)))return toast('Lägg till minst en styrka. Profilen börjar alltid med det spelaren gör bra.');spGo('done')}
+
+/* PDF: block som fördelas på A4-sidor (samma layout som Spelarprofil) */
+const ICON_STAR='<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const ICON_GOAL=c=>`<svg class="ic" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="17" cy="17" r="9.5" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="17" cy="17" r="4" fill="${c}"/></svg>`;
+const initials=s=>(s||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'★';
+function spHeader(first){const date=new Date().toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'}),a=spAge(),name=spName();
+  const logo=`<div class="sh-logo"><span class="ini">${esc(S.team.short||initials(S.team.name))}</span></div>`;
+  if(!first)return `<div class="sh-hd small">${logo}<div><div class="kicker">Min spelarprofil</div><div class="name">${esc(name)}</div></div></div>`;
+  const meta=[S.team.name,a&&`${a.label} · ${a.form}`,date].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
+  return `<div class="sh-hd"><div class="bgnum">${esc(initials(name))}</div>${logo}<div style="position:relative"><div class="kicker">Min spelarprofil</div><div class="name">${esc(name)}</div><div class="sub">”Det här gör jag bra – och det här kan jag utveckla vidare.”</div><div class="meta">${meta}</div></div></div>`}
+function spBlocks(){const c1=S.team.color,out=[];
+  const strs=[...PP.str.map(id=>PP.strText[id]||byId(id).s),PP.extraStr].map(t=>t.trim()).filter(Boolean);
+  out.push(`<div><div class="sh-h">Mina styrkor</div><div class="strs">${strs.map(t=>`<div class="str"><span class="ic">${ICON_STAR}</span>${esc(t)}</div>`).join('')}</div></div>`);
+  const goals=PP.goals.map(id=>(PP.goalText[id]||byId(id).g).trim()).filter(Boolean);
+  if(goals.length)out.push(`<div><div class="sh-h">${goals.length>1?'Mina nästa utvecklingsmål':'Mitt nästa utvecklingsmål'}</div>${goals.map(g=>`<div class="goal">${ICON_GOAL(c1)}<span>${esc(g)}</span></div>`).join('')}</div>`);
+  PP.ex.forEach((id,i)=>{const e=EX[id];
+    const card=`<div class="exc"><div class="top"><span class="nm">${e.name}</span><span class="tm">Ca ${e.time}</span></div><div class="tr">Tränar på: ${e.trains.toLowerCase()}</div><div class="rw"><b>Så gör ni</b><span>${e.how}</span></div><div class="rw"><b>Gör det roligt</b><span>${e.fun}</span></div><div class="two"><div><b>Enklare</b>${e.easy}</div><div><b>Svårare</b>${e.hard}</div></div></div>`;
+    out.push(i===0?`<div><div class="sh-h">Mina övningar hemma</div><p class="sh-intro">Helt frivilligt! Välj det som verkar roligt och gör det när lusten finns. Några minuter då och då räcker gott. Uppmuntra försök och initiativ hellre än att rätta – det viktigaste är att det är kul. Fri lek och andra idrotter räknas också.</p>${card}</div>`:card)});
+  const v=PP.voice,vq=[['Det roligaste med fotboll',v.fun],['Det här vill jag bli bättre på',v.better],['Det här är jag extra stolt över',v.proud]].filter(x=>x[1].trim());
+  if(vq.length)out.push(`<div><div class="sh-h">Det här tycker jag</div><div class="voice">${vq.map(([l,t])=>`<div class="vq"><small>${l}</small>${esc(t.trim())}</div>`).join('')}</div></div>`);
+  if(PP.note.trim())out.push(`<div><div class="sh-h">Tränarens uppmuntran</div><div class="note">${esc(PP.note.trim())}<div class="sig">– ${esc(S.team.leader)}</div></div></div>`);
+  out.push(`<div class="disc"><p>Den här profilen är en ögonblicksbild av spelarens utveckling, baserad på tränarens observationer under ${season()}. Barn utvecklas i olika takt och profilen är till för att uppmuntra, vägleda och skapa spelglädje – inte jämföra eller rangordna.</p><p>Den här spelarprofilen är ett stöd för individuell utveckling. Den är inte ett betyg, en ranking eller en bedömning av spelarens framtida potential. Extra träning är frivillig och ska utgå från barnets egen motivation och glädje.</p></div>`);
+  return out}
+function spLayout(host){host.innerHTML='';const pages=[];
+  const newPage=()=>{const p=document.createElement('div');p.className='pp';p.style.cssText=`--c1:${S.team.color};--c2:${S.team.color2};--ink1:${inkFor(S.team.color)};--c1t08:${tint(S.team.color,.08)};--acc:${S.team.color2}`;p.innerHTML=spHeader(pages.length===0)+'<div class="sh-body"></div><div class="sh-ft"><span class="pg"></span><span>'+esc(S.team.name)+'</span></div>';host.appendChild(p);pages.push(p);return p};
+  let page=newPage();const LIMIT=1123-52;
+  for(const html of spBlocks()){const body=page.querySelector('.sh-body');const tmp=document.createElement('div');tmp.innerHTML=html;const el=tmp.firstElementChild;body.appendChild(el);
+    if(body.offsetTop+body.scrollHeight>LIMIT&&body.children.length>1){el.remove();page=newPage();page.querySelector('.sh-body').appendChild(el)}}
+  pages.forEach((p,i)=>p.querySelector('.pg').textContent=`Tränarens observationer, ${season()}`+(pages.length>1?` · Sida ${i+1} av ${pages.length}`:''));
+  return pages}
+function spDone(){const fn=spName();setTimeout(spBuild,0);
+  return `${spSteps(3)}<h1 class="page" style="margin-top:18px">${esc(genitive(fn))} profil är klar</h1><p class="lead">Dela PDF:en med familjen. Den sparas inte i appen.</p>
+  <div id="pvWrap" class="pv"></div>
+  <div style="display:grid;gap:8px;margin-top:16px"><button class="btn block" id="spShare" disabled onclick="spShare()">Skapar PDF …</button><button class="btn ghost block" id="spDl" disabled onclick="spDownload()">${ic('download','s')}Ladda ner PDF</button>
+  <button class="btn text block" onclick="spNext()">Nästa spelare</button></div>`}
+async function spBuild(){
+  const host=document.getElementById('render-host');
+  try{await document.fonts.ready}catch(e){}
+  const pages=spLayout(host);const wrap=$('#pvWrap');if(!wrap)return;
+  wrap.innerHTML=pages.map(p=>`<div class="pv-page"><div>${p.outerHTML}</div></div>`).join('');spFit();
+  try{if(!ppBlob)ppBlob=await spPdf(pages);if(!PP.done.includes(spName()))PP.done.push(spName())}
+  catch(err){console.error(err);toast(typeof jspdf==='undefined'?'PDF-verktyget laddades inte. Ladda om sidan.':'Kunde inte skapa PDF. Försök igen.')}
+  host.innerHTML='';
+  const b=$('#spShare'),d=$('#spDl');if(b&&ppBlob){b.disabled=false;d.disabled=false;b.innerHTML=ic('send','s')+'Skicka till familjen'}}
+function spFit(){const w=$('#pvWrap');if(!w)return;const k=w.clientWidth/794;w.querySelectorAll('.pv-page').forEach(p=>{p.style.height=(1123*k)+'px';p.firstElementChild.style.transform=`scale(${k})`})}
+addEventListener('resize',()=>{if(view==='profil'&&PP.step==='done')spFit()});
+async function spPdf(pages){
+  const pdf=new jspdf.jsPDF({unit:'pt',format:'a4',compress:true});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
+  pdf.setProperties({title:`Min spelarprofil – ${spName()}`,creator:'Lagledaren'});
+  for(let i=0;i<pages.length;i++){const c=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,pw,ph)}
+  return pdf.output('blob')}
+const spFile=()=>`Spelarprofil-${spName().replace(/\s+/g,'-').replace(/[^\wåäöÅÄÖ-]/g,'')}.pdf`;
+function spDownload(){if(!ppBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(ppBlob);a.download=spFile();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function spMail(){const fn=spName();return `Hej!\n\nHär kommer ${genitive(fn)} spelarprofil från ${S.team.name}. Den lyfter det ${fn} gör bra just nu och ett nästa steg att utvecklas vidare mot. Övningarna för hemmabruk är helt frivilliga – gör dem bara om det känns roligt.\n\nHör gärna av er om ni har frågor!\n\nHälsningar\n${S.team.leader}`}
+async function spShare(){if(!ppBlob)return;const file=new File([ppBlob],spFile(),{type:'application/pdf'}),subject=`Spelarprofil – ${spName()}`;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:subject,text:spMail()})}catch(e){if(e.name!=='AbortError')toast('Delningen avbröts')}return}
+  spDownload();toast('PDF:en är nedladdad. Bifoga den i mejlet.');setTimeout(()=>{location.href=`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(spMail())}`},600)}
+function spNext(){spReset(true);spGo('list')}
+const hexRgb=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16))};
+const lum=h=>{const [r,g,b]=hexRgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const tint=(h,a)=>'#'+hexRgb(h).map(v=>Math.round(255-(255-v)*a).toString(16).padStart(2,'0')).join('');
+const inkFor=h=>lum(h)>.45?'#14171c':'#ffffff';
 
 /* ---------- Inställningar ---------- */
 function openSettings(){const T=S.team;
