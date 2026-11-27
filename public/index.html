@@ -7,69 +7,107 @@
 <title>Lagledaren</title>
 <style>
 :root{
-  --bg:#f4f6f3; --card:#fff; --ink:#15201a; --muted:#64736a; --line:#e2e7e1;
-  --green:#127a3e; --green-soft:#e3f3e9; --amber:#b86e00; --amber-soft:#fff2dc;
-  --red:#b3261e; --red-soft:#fde8e6; --blue:#1f5fbf; --blue-soft:#e6eefb; --violet:#6b3fb8; --violet-soft:#efe8fb;
+  --bg:#f6f6f3; --card:#fff; --ink:#111814; --ink2:#3d4a43; --muted:#77837c; --line:#ebede8; --hover:#f2f3ef;
+  --green:#127a3e; --green-soft:#e8f4ec; --amber:#a86400; --amber-soft:#fdf1df;
+  --red:#b3261e; --red-soft:#fcebe9; --blue:#2058b8; --blue-soft:#e9effa; --violet:#6a3fb5; --violet-soft:#f0eafa;
   --team:#127a3e; --team2:#f5c400;
+  --r:16px; --shadow:0 1px 2px rgba(17,24,20,.04),0 4px 16px rgba(17,24,20,.04);
 }
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
-header{background:var(--team);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5}
-header h1{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
-header .logo{width:34px;height:34px;border-radius:50%;background:var(--team2);color:var(--team);display:grid;place-items:center;font-weight:800;font-size:14px}
-header small{opacity:.85;font-size:13px}
-main{max-width:760px;margin:0 auto;padding:14px 16px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
-nav button{flex:1;border:0;background:none;font-size:11px;color:var(--muted);padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-nav button span{font-size:20px;line-height:1}
-nav button.on{color:var(--green);font-weight:700}
-h2{font-size:18px;margin:6px 0 10px}
-h3{font-size:15px;margin:0 0 6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.row{display:flex;gap:10px;align-items:center}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:88px;-webkit-font-smoothing:antialiased}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:16px;height:16px}
+header{background:rgba(246,246,243,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.hwrap{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.badge{width:36px;height:36px;border-radius:10px;background:var(--team);color:var(--team2);display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.3px;flex:none}
+.htxt{flex:1;min-width:0}.htxt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.htxt small{color:var(--muted);font-size:12.5px}
+.iconbtn{width:38px;height:38px;border-radius:10px;border:0;background:transparent;color:var(--ink2);display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{background:var(--hover)}
+main{max-width:760px;margin:0 auto;padding:20px 16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;max-width:96px;border:0;background:none;font-size:11px;font-weight:500;color:var(--muted);padding:6px 0 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border-radius:10px}
+nav button.on{color:var(--ink)} nav button.on svg.i{stroke-width:2.2;color:var(--green)}
+h1.page{font-size:26px;letter-spacing:-.4px;margin:0 0 4px;font-weight:700}
+.lead{color:var(--muted);margin:0 0 20px}
+h2{font-size:17px;margin:0 0 12px;font-weight:650;letter-spacing:-.1px}
+h3{font-size:13px;margin:0 0 10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.sec{margin:26px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.sec h3{margin:0}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card.flush{padding:4px 0}
+.card.alert{background:var(--red-soft);box-shadow:none;color:var(--red);display:flex;gap:10px;align-items:flex-start}
+.row{display:flex;gap:10px;align-items:center}.wrap{flex-wrap:wrap}
 .between{justify-content:space-between}
-.muted{color:var(--muted);font-size:13px}
-.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--green-soft);color:var(--green);font-weight:600}
+.muted{color:var(--muted);font-size:13.5px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--green-soft);color:var(--green);font-weight:600;white-space:nowrap}
 .pill.amber{background:var(--amber-soft);color:var(--amber)} .pill.red{background:var(--red-soft);color:var(--red)}
-.pill.blue{background:var(--blue-soft);color:var(--blue)} .pill.violet{background:var(--violet-soft);color:var(--violet)}
-.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;background:var(--green);color:#fff;cursor:pointer}
-.btn.ghost{background:var(--green-soft);color:var(--green)} .btn.small{padding:6px 10px;font-size:13px}
-.btn.wa{background:#25d366;color:#08331a}
-input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-textarea{min-height:90px;resize:vertical}
-label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
+.pill.blue{background:var(--blue-soft);color:var(--blue)} .pill.violet{background:var(--violet-soft);color:var(--violet)} .pill.grey{background:var(--hover);color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:11px 16px;font-weight:600;font-size:14.5px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;transition:transform .08s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--hover);color:var(--ink)} .btn.small{padding:8px 12px;font-size:13.5px;border-radius:10px}
+.btn.wa{background:#1fae54;color:#fff} .btn.block{width:100%}
+.btn.text{background:none;color:var(--ink2);padding:8px 6px}.btn.danger{background:none;color:var(--red)}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--ink2);box-shadow:0 0 0 3px rgba(17,24,20,.06)}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin:12px 0 6px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.list>div{padding:10px 0;border-bottom:1px solid var(--line)} .list>div:last-child{border-bottom:0}
-.todo{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)} .todo:last-child{border-bottom:0}
-.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
-.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap;cursor:pointer;color:var(--ink)}
-.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal .h{font-size:11px;text-align:center;color:var(--muted)}
-.cal .d{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:58px;padding:4px;font-size:11px;cursor:pointer}
-.cal .d.out{opacity:.35} .cal .d.today{border-color:var(--green);border-width:2px}
-.cal .ev{display:block;border-radius:4px;padding:1px 3px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
-.score{font-size:22px;font-weight:800}
-.money{font-variant-numeric:tabular-nums;font-weight:700}
-.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.post{aspect-ratio:9/16;border-radius:12px;overflow:hidden;position:relative;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:10px;background:linear-gradient(160deg,var(--team),#0b3d20)}
-.post .lg{width:28px;height:28px;border-radius:50%;background:var(--team2);color:var(--team);display:grid;place-items:center;font-weight:800;font-size:11px}
-.post .t{font-weight:900;font-size:18px;line-height:1.05;text-transform:uppercase}
-.post .slot{border:1.5px dashed rgba(255,255,255,.55);border-radius:8px;flex:1;margin:8px 0;display:grid;place-items:center;font-size:11px;opacity:.85}
-.post .n{font-size:10px;opacity:.8}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;opacity:0;transition:.2s;pointer-events:none}
-.toast.show{opacity:1}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:15}
+.li{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer;color:inherit;text-decoration:none}
+.li:last-child{border-bottom:0} .li:hover{background:#fafaf8}
+.li .grow{flex:1;min-width:0} .li .chev{color:#b9c0bb}
+.li .t{font-weight:600}
+.ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--hover);color:var(--ink2)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.seg{display:flex;gap:4px;background:#ecede8;border-radius:12px;padding:3px;margin-bottom:16px;overflow-x:auto}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px 12px;font-size:13.5px;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal .h{font-size:11px;text-align:center;color:var(--muted);padding-bottom:6px;font-weight:500}
+.cal .d{border-radius:10px;min-height:64px;padding:5px;font-size:12px;cursor:pointer}
+.cal .d:hover{background:var(--hover)}
+.cal .d b{font-weight:500;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%}
+.cal .d.out{opacity:.3} .cal .d.today b{background:var(--ink);color:#fff}
+.cal .ev{display:block;border-radius:5px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;font-weight:500}
+.big{font-size:30px;font-weight:700;letter-spacing:-.6px}
+.money{font-variant-numeric:tabular-nums}
+.tpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.post{aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:10px;background:linear-gradient(165deg,var(--team),#0a2e19);transition:transform .15s}
+.post:hover{transform:translateY(-2px)}
+.post .lg{width:26px;height:26px;border-radius:7px;background:var(--team2);color:var(--team);display:grid;place-items:center;font-weight:800;font-size:10px}
+.post .t{font-weight:800;font-size:17px;line-height:1.05;text-transform:uppercase;letter-spacing:-.2px}
+.post .slot{border:1.5px dashed rgba(255,255,255,.4);border-radius:9px;flex:1;margin:8px 0;display:grid;place-items:center;font-size:11px;opacity:.85;text-align:center;padding:6px}
+.post .n{font-size:10px;opacity:.75}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,8px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:.2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(10,15,12,.35);display:none;align-items:flex-end;justify-content:center;z-index:15}
 .modal.show{display:flex}
-.sheet{background:#fff;width:100%;max-width:760px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px 28px}
-pre.msg{white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:10px;padding:12px;margin:8px 0}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden} .bar i{display:block;height:100%;background:var(--green)}
-@media (min-width:700px){ .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px} .cols>.card{margin-bottom:0} }
+.sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:8px 20px 28px;animation:up .22s ease-out}
+.sheet .grab{width:38px;height:4px;border-radius:9px;background:#dfe2dd;margin:0 auto 14px}
+.sheet h2{font-size:20px;margin-bottom:6px}
+@keyframes up{from{transform:translateY(30px);opacity:.6}}
+@media (min-width:700px){.modal{align-items:center}.sheet{border-radius:22px}}
+pre.msg{white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:12px;padding:12px;margin:8px 0}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 8px} .bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.stat .muted{font-size:12.5px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin:0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days label{margin:0}.days input{display:none}
+.days span{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--hover);font-size:13.5px;cursor:pointer;color:var(--ink2)}
+.days input:checked+span{background:var(--ink);color:#fff}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+.sp{height:8px}
 </style>
 </head>
 <body>
-<header><h1><span class="logo" id="hLogo">IFK</span><span><span id="hTeam">Lag</span><br><small id="hSub"></small></span></h1></header>
+<header><div class="hwrap">
+  <button class="iconbtn" id="hBack" style="display:none" onclick="go('mer')" aria-label="Tillbaka"></button>
+  <span class="badge" id="hLogo">IFK</span>
+  <div class="htxt"><b id="hTeam">Lag</b><small id="hSub"></small></div>
+  <button class="iconbtn" id="hSet" onclick="openSettings()" aria-label="Laginställningar"></button>
+</div></header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div class="toast" id="toast"></div>
@@ -128,7 +166,32 @@ let S; try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const id=()=>++S.seq;
 
-/* ---------- Helpers ---------- */
+/* ---------- Ikoner (linjeikoner, inga emojis) ---------- */
+const P={
+ home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ ball:'<circle cx="12" cy="12" r="8.5"/><path d="m12 7.5 4 2.9-1.5 4.7h-5L8 10.4z"/><path d="M12 7.5V3.5M16 10.4l3.9-1.3M14.5 15.1l2.4 3.3M9.5 15.1l-2.4 3.3M8 10.4 4.1 9.1"/>',
+ send:'<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/>',
+ more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
+ wallet:'<rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M16.5 15h1.5"/><path d="M6 6V4.5h11V6"/>',
+ image:'<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.8"/><path d="m20.5 15-4.5-4.5L5 20.5"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+ spark:'<path d="M12 3.5c.6 4.3 2.7 6.4 7 7-4.3.6-6.4 2.7-7 7-.6-4.3-2.7-6.4-7-7 4.3-.6 6.4-2.7 7-7z"/>',
+ camera:'<path d="M4 8h3l1.8-2.5h6.4L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
+ chat:'<path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 20.5 11.5z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+ copy:'<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/>',
+ download:'<path d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/>', alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
+ clip:'<path d="M12 3.5v17M3.5 12h17" opacity=".0"/><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
+ trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13"/>', pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'
+};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+
+/* ---------- Hjälpare ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kr=n=>new Intl.NumberFormat('sv-SE').format(n)+' kr';
@@ -138,83 +201,92 @@ const fmt=d=>{const x=new Date(d);return DOW[x.getDay()]+' '+x.getDate()+' '+MON
 const TYPE={träning:['Träning','green'],match:['Match','red'],plan:['Plan/hall','blue'],aktivitet:['Aktivitet','violet'],möte:['Möte','amber']};
 const TCOL={green:['var(--green-soft)','var(--green)'],red:['var(--red-soft)','var(--red)'],blue:['var(--blue-soft)','var(--blue)'],violet:['var(--violet-soft)','var(--violet)'],amber:['var(--amber-soft)','var(--amber)']};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
-function openModal(h){$('#sheet').innerHTML=h;$('#modal').classList.add('show')}
+function openModal(h){$('#sheet').innerHTML='<div class="grab"></div>'+h;$('#modal').classList.add('show')}
 function closeModal(){$('#modal').classList.remove('show')}
-function copy(t){navigator.clipboard?.writeText(t).then(()=>toast('Kopierat – klistra in i WhatsApp eller mejl'),()=>toast('Kunde inte kopiera'))}
+function copy(t){navigator.clipboard?.writeText(t).then(()=>toast('Kopierat. Klistra in i WhatsApp eller mejl.'),()=>toast('Kunde inte kopiera'))}
 const waLink=(tel,txt)=>'https://wa.me/'+String(tel||'').replace(/\D/g,'').replace(/^0/,'46')+'?text='+encodeURIComponent(txt);
 const upcoming=()=>S.events.filter(e=>e.date>=iso(today)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+const pill=(t,c='')=>`<span class="pill ${c}">${t}</span>`;
+const typePill=e=>pill(TYPE[e.type][0],TYPE[e.type][1]);
+const sheetHead=(t,sub)=>`<h2>${t}</h2>${sub?`<div class="muted" style="margin-bottom:4px">${sub}</div>`:''}`;
 
 /* ---------- Navigation ---------- */
-const VIEWS=[['veckan','🏠','Veckan'],['kalender','📅','Kalender'],['matcher','⚽','Matcher'],['meddelanden','✉️','Utskick'],['foraldrar','👪','Föräldrar'],['kassa','💰','Kassa'],['some','📱','SoMe']];
+const NAV=[['veckan','home','Översikt'],['kalender','cal','Kalender'],['matcher','ball','Matcher'],['meddelanden','send','Utskick'],['mer','more','Mer']];
+const SUB={foraldrar:'Föräldrar',kassa:'Lagkassa',some:'Sociala medier'};
 let view='veckan';
 function go(v){view=v;render();scrollTo(0,0)}
 function render(){
-  document.documentElement.style.setProperty('--team',S.team.color);document.documentElement.style.setProperty('--team2',S.team.color2);
+  const r=document.documentElement.style;r.setProperty('--team',S.team.color);r.setProperty('--team2',S.team.color2);
   $('#hTeam').textContent=S.team.name;$('#hLogo').textContent=S.team.short;$('#hSub').textContent=S.team.format+' · '+S.team.home;
-  $('#nav').innerHTML=VIEWS.map(([k,i,t])=>`<button class="${k===view?'on':''}" onclick="go('${k}')"><span>${i}</span>${t}</button>`).join('');
+  $('#hSet').innerHTML=ic('gear');$('#hBack').innerHTML=ic('left');
+  const sub=!!SUB[view];$('#hBack').style.display=sub?'grid':'none';$('#hLogo').style.display=sub?'none':'grid';
+  $('#nav').innerHTML=NAV.map(([k,i,t])=>`<button class="${k===view||(sub&&k==='mer')?'on':''}" onclick="go('${k}')">${ic(i)}${t}</button>`).join('');
   $('#app').innerHTML=R[view]();
 }
 const R={};
+const pageHead=(t,lead,action)=>`<div class="row between" style="align-items:flex-start"><div><h1 class="page">${t}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${action||''}</div>`;
 
-/* ---------- Veckan ---------- */
+/* ---------- Översikt ---------- */
 function todos(){
   const t=[];
   upcoming().slice(0,6).forEach(e=>{
-    if((e.type==='match'||e.type==='träning')&&!e.sent&&e.date<=iso(addDays(today,7)))t.push(['red',`Kallelse ej skickad: ${e.title} (${fmt(e.date)})`,`openKallelse(${e.id})`]);
-    if(e.type==='match'&&e.home&&!e.referee)t.push(['amber',`Domare saknas till ${e.title}`,`markRef(${e.id})`]);
+    if((e.type==='match'||e.type==='träning')&&!e.sent&&e.date<=iso(addDays(today,7)))t.push(['red','Skicka kallelse',`${e.title}, ${fmt(e.date)}`,`openKallelse(${e.id})`]);
+    if(e.type==='match'&&e.home&&!e.referee)t.push(['amber','Ordna domare',`${e.title}, ${fmt(e.date)}`,`markRef(${e.id})`]);
   });
-  const unpaid=S.players.filter(p=>!p.paid);if(unpaid.length)t.push(['amber',`${unpaid.length} obetalda avgifter (${unpaid.map(p=>p.n).join(', ')})`,"go('kassa')"]);
-  const q=S.questions.filter(q=>!q.a).length;if(q)t.push(['blue',`${q} obesvarade föräldrafrågor`,"go('foraldrar')"]);
-  const m=S.inbox.filter(a=>a.score>=70&&!a.replied).length;if(m)t.push(['green',`${m} matchförslag som passar er`,"go('matcher')"]);
-  const nophoto=S.players.filter(p=>!p.photo).length;if(nophoto)t.push(['violet',`${nophoto} spelare saknar bildsamtycke – tänk på det vid inlägg`,"go('foraldrar')"]);
+  const unpaid=S.players.filter(p=>!p.paid);if(unpaid.length)t.push(['amber',`${unpaid.length} obetalda avgifter`,unpaid.map(p=>p.n).join(', '),"go('kassa')"]);
+  const q=S.questions.filter(q=>!q.a).length;if(q)t.push(['blue',`Svara på ${q} frågor`,'Från föräldrar',"fTab='fragor';go('foraldrar')"]);
+  const m=S.inbox.filter(a=>a.score>=70&&!a.replied).length;if(m)t.push(['green',`${m} matchförslag passar er`,'Svara innan någon annan gör det',"go('matcher')"]);
   return t;
 }
 R.veckan=()=>{
   const nx=upcoming().find(e=>e.type!=='plan')||upcoming()[0];const tt=todos();const bal=S.cash.reduce((a,c)=>a+c.amt,0);
-  const wk=upcoming().filter(e=>e.date<=iso(addDays(today,7)));
-  return `<h2>Hej ${esc(S.team.leader)} 👋</h2>
-  ${nx?`<div class="card"><div class="muted">Nästa</div><div class="row between"><h3 style="margin:4px 0">${esc(nx.title)}</h3><span class="pill ${TYPE[nx.type][1]}">${TYPE[nx.type][0]}</span></div>
-  <div class="muted">${fmt(nx.date)} kl ${nx.time} · ${esc(nx.place)}</div>
-  ${nx.type==='match'||nx.type==='träning'?`<div style="margin-top:10px" class="row"><button class="btn small" onclick="openKallelse(${nx.id})">${nx.sent?'Skicka igen':'Skicka kallelse'}</button>${nx.sent?'<span class="pill">Kallelse skickad</span>':'<span class="pill red">Ej skickad</span>'}</div>`:''}</div>`:''}
-  <div class="card"><h3>Att göra (${tt.length})</h3>${tt.length?tt.map(([c,t,a])=>`<div class="todo"><span class="dot" style="background:${TCOL[c][1]}"></span><div style="flex:1">${esc(t)}</div><button class="btn small ghost" onclick="${a}">Fixa</button></div>`).join(''):'<div class="muted">Allt klart. Snyggt!</div>'}</div>
-  <div class="cols">
-   <div class="card"><h3>Kommande 7 dagar</h3><div class="list">${wk.map(e=>`<div><span class="pill ${TYPE[e.type][1]}">${TYPE[e.type][0]}</span> <b>${esc(e.title)}</b><div class="muted">${fmt(e.date)} ${e.time}</div></div>`).join('')||'<div class="muted">Inget inbokat</div>'}</div></div>
-   <div class="card"><h3>Lagkassan</h3><div class="score money">${kr(bal)}</div><div class="muted">${S.cash.length} poster · ${S.players.filter(p=>!p.paid).length} obetalda</div><button class="btn small ghost" style="margin-top:10px" onclick="go('kassa')">Öppna kassan</button></div>
-  </div>
-  <div class="card"><h3>Snabbt</h3><div class="row" style="flex-wrap:wrap">
-   <button class="btn small" onclick="go('matcher')">+ Klistra in matchannons</button>
-   <button class="btn small ghost" onclick="newEvent()">+ Ny händelse</button>
-   <button class="btn small ghost" onclick="go('meddelanden')">Skicka utskick</button>
-   <button class="btn small ghost" onclick="openSettings()">⚙️ Laginställningar</button></div></div>`;
+  const wk=upcoming().filter(e=>e.date<=iso(addDays(today,7)));const paid=S.players.filter(p=>p.paid).length;
+  const h=new Date().getHours();const hi=h<10?'God morgon':h<18?'Hej':'God kväll';
+  return `${pageHead(`${hi}, ${esc(S.team.leader)}`,`${fmt(today)[0].toUpperCase()+fmt(today).slice(1)} · ${tt.length?tt.length+' saker att göra':'Allt är klart'}`)}
+  ${nx?`<div class="card" style="cursor:pointer" onclick="showEvent(${nx.id})">
+    <div class="row between"><span class="muted">Nästa</span>${typePill(nx)}</div>
+    <div style="font-size:19px;font-weight:650;margin:6px 0 8px;letter-spacing:-.2px">${esc(nx.title)}</div>
+    <div class="row wrap muted" style="gap:14px"><span class="row" style="gap:6px">${ic('clock','s')}${fmt(nx.date)} ${nx.time}</span><span class="row" style="gap:6px">${ic('pin','s')}${esc(nx.place)}</span></div>
+    ${nx.type==='match'||nx.type==='träning'?`<div class="row between" style="margin-top:14px">${nx.sent?pill(ic('check','s')+'Kallelse skickad'):pill('Kallelse ej skickad','red')}<button class="btn small" onclick="event.stopPropagation();openKallelse(${nx.id})">${nx.sent?'Skicka igen':'Skicka kallelse'}</button></div>`:''}
+  </div>`:''}
+  <div class="sec"><h3>Att göra</h3></div>
+  <div class="card flush">${tt.length?tt.map(([c,t,s,a])=>`<div class="li" onclick="${a}"><span class="dot" style="background:${TCOL[c][1]}"></span><div class="grow"><div class="t">${esc(t)}</div><div class="muted">${esc(s)}</div></div><span class="chev">${ic('right','s')}</span></div>`).join(''):'<div class="li"><div class="muted">Inget just nu.</div></div>'}</div>
+  <div class="sec"><h3>Kommande 7 dagar</h3><button class="btn text small" onclick="go('kalender')">Kalender</button></div>
+  <div class="card flush">${wk.map(e=>`<div class="li" onclick="showEvent(${e.id})"><div style="width:44px;text-align:center"><div class="muted" style="font-size:11.5px;text-transform:uppercase">${DOW[new Date(e.date).getDay()]}</div><div style="font-weight:700;font-size:18px">${new Date(e.date).getDate()}</div></div><div class="grow"><div class="t">${esc(e.title)}</div><div class="muted">${e.time} · ${esc(e.place)}</div></div>${typePill(e)}</div>`).join('')||'<div class="li"><div class="muted">Inget inbokat</div></div>'}</div>
+  <div class="stats" style="margin-top:12px">
+   <div class="stat" style="cursor:pointer" onclick="go('kassa')"><div class="muted">Lagkassan</div><div class="big money">${kr(bal)}</div><div class="muted">${paid}/${S.players.length} har betalat</div></div>
+   <div class="stat" style="cursor:pointer" onclick="go('matcher')"><div class="muted">Matchförslag</div><div class="big">${S.inbox.filter(a=>a.score>=70).length}</div><div class="muted">som passar er profil</div></div>
+  </div>`;
 };
 function markRef(i){const e=S.events.find(x=>x.id===i);e.referee=true;save();render();toast('Domare markerad som ordnad')}
 
 /* ---------- Kalender ---------- */
 let calMonth=new Date(today.getFullYear(),today.getMonth(),1), calFilter='alla';
+const MONTHS=['Januari','Februari','Mars','April','Maj','Juni','Juli','Augusti','September','Oktober','November','December'];
 R.kalender=()=>{
   const first=new Date(calMonth);const start=addDays(first,-((first.getDay()+6)%7));
   let cells='';for(let i=0;i<42;i++){const d=addDays(start,i);const ds=iso(d);
     const evs=S.events.filter(e=>e.date===ds&&(calFilter==='alla'||e.type===calFilter));
     cells+=`<div class="d ${d.getMonth()!==calMonth.getMonth()?'out':''} ${ds===iso(today)?'today':''}" onclick="newEvent('${ds}')"><b>${d.getDate()}</b>${evs.map(e=>{const c=TCOL[TYPE[e.type][1]];return `<span class="ev" style="background:${c[0]};color:${c[1]}" onclick="event.stopPropagation();showEvent(${e.id})">${e.time} ${esc(e.title)}</span>`}).join('')}</div>`}
   const crashes=[];const by={};S.events.forEach(e=>{if(e.type==='plan')return;const k=e.date+e.time;(by[k]=by[k]||[]).push(e)});Object.values(by).forEach(a=>a.length>1&&crashes.push(a));
-  return `<div class="row between"><h2>Kalender</h2><button class="btn small" onclick="newEvent()">+ Ny</button></div>
-  <div class="tabs">${['alla',...Object.keys(TYPE)].map(k=>`<button class="${calFilter===k?'on':''}" onclick="calFilter='${k}';render()">${k==='alla'?'Alla':TYPE[k][0]}</button>`).join('')}</div>
-  ${crashes.map(a=>`<div class="card" style="border-color:var(--red)"><b style="color:var(--red)">Krock:</b> ${a.map(e=>esc(e.title)).join(' och ')} – ${fmt(a[0].date)} ${a[0].time}</div>`).join('')}
-  <div class="card"><div class="row between" style="margin-bottom:8px"><button class="btn small ghost" onclick="calMonth.setMonth(calMonth.getMonth()-1);render()">‹</button><b>${['Januari','Februari','Mars','April','Maj','Juni','Juli','Augusti','September','Oktober','November','December'][calMonth.getMonth()]} ${calMonth.getFullYear()}</b><button class="btn small ghost" onclick="calMonth.setMonth(calMonth.getMonth()+1);render()">›</button></div>
+  return `${pageHead('Kalender','',`<button class="btn small" onclick="newEvent()">${ic('plus','s')}Ny</button>`)}
+  <div class="seg">${['alla',...Object.keys(TYPE)].map(k=>`<button class="${calFilter===k?'on':''}" onclick="calFilter='${k}';render()">${k==='alla'?'Alla':TYPE[k][0]}</button>`).join('')}</div>
+  ${crashes.map(a=>`<div class="card alert">${ic('alert')}<div><b>Krock</b><br>${a.map(e=>esc(e.title)).join(' och ')}, ${fmt(a[0].date)} ${a[0].time}</div></div>`).join('')}
+  <div class="card"><div class="row between" style="margin-bottom:12px"><button class="iconbtn" onclick="calMonth.setMonth(calMonth.getMonth()-1);render()" aria-label="Föregående">${ic('left')}</button><b style="font-size:16px">${MONTHS[calMonth.getMonth()]} ${calMonth.getFullYear()}</b><button class="iconbtn" onclick="calMonth.setMonth(calMonth.getMonth()+1);render()" aria-label="Nästa">${ic('right')}</button></div>
   <div class="cal">${['Mån','Tis','Ons','Tor','Fre','Lör','Sön'].map(d=>`<div class="h">${d}</div>`).join('')}${cells}</div></div>
-  <div class="card"><h3>Dela med föräldrar</h3><div class="muted">I riktiga appen: en prenumerationslänk (iCal) så lagets kalender syns i föräldrarnas egna telefoner.</div><button class="btn small ghost" style="margin-top:8px" onclick="exportIcs()">Ladda ner kalenderfil (.ics)</button></div>`;
+  <div class="card row between"><div><b>Dela med föräldrar</b><div class="muted">Lagets kalender direkt i föräldrarnas telefoner.</div></div><button class="btn ghost small" onclick="exportIcs()">${ic('download','s')}Kalenderfil</button></div>`;
 };
 function showEvent(i){const e=S.events.find(x=>x.id===i);
-  openModal(`<span class="pill ${TYPE[e.type][1]}">${TYPE[e.type][0]}</span><h2>${esc(e.title)}</h2><div class="muted">${fmt(e.date)} kl ${e.time} · ${esc(e.place)}</div>
-  <div class="row" style="margin-top:14px;flex-wrap:wrap">${e.type==='match'||e.type==='träning'?`<button class="btn" onclick="openKallelse(${e.id})">Skicka kallelse</button><button class="btn ghost" onclick="closeModal();cancelEvent(${e.id})">Ställ in</button>`:''}
-  <button class="btn ghost" onclick="addMeeting('${esc(e.title)} (${fmt(e.date)})')">Ta upp på föräldramöte</button>
-  <button class="btn ghost" style="color:var(--red)" onclick="S.events=S.events.filter(x=>x.id!==${e.id});save();closeModal();render()">Ta bort</button></div>`)}
+  openModal(`${typePill(e)}<div class="sp"></div>${sheetHead(esc(e.title),`${fmt(e.date)} kl ${e.time} · ${esc(e.place)}`)}
+  <div style="display:grid;gap:8px;margin-top:18px">${e.type==='match'||e.type==='träning'?`<button class="btn block" onclick="openKallelse(${e.id})">${ic('send','s')}Skicka kallelse</button><button class="btn ghost block" onclick="closeModal();cancelEvent(${e.id})">Ställ in</button>`:''}
+  <button class="btn ghost block" onclick="addMeeting('${esc(e.title)} (${fmt(e.date)})')">Ta upp på föräldramötet</button>
+  <button class="btn danger block" onclick="S.events=S.events.filter(x=>x.id!==${e.id});save();closeModal();render()">Ta bort</button></div>`)}
 function newEvent(date){
-  openModal(`<h2>Ny händelse</h2><label>Typ</label><select id="ne_t">${Object.keys(TYPE).map(k=>`<option value="${k}">${TYPE[k][0]}</option>`).join('')}</select>
+  openModal(`${sheetHead('Ny händelse')}<label>Typ</label><select id="ne_t">${Object.keys(TYPE).map(k=>`<option value="${k}">${TYPE[k][0]}</option>`).join('')}</select>
   <label>Titel</label><input id="ne_ti" placeholder="T.ex. Träning eller Match mot …">
   <div class="grid2"><div><label>Datum</label><input type="date" id="ne_d" value="${date||iso(today)}"></div><div><label>Tid</label><input type="time" id="ne_h" value="17:30"></div></div>
   <label>Plats</label><input id="ne_p" value="${esc(S.team.home)}">
-  <div style="margin-top:14px"><button class="btn" onclick="saveEvent()">Spara</button></div>`)}
+  <button class="btn block" style="margin-top:20px" onclick="saveEvent()">Spara</button>`)}
 function saveEvent(){const t=$('#ne_t').value;S.events.push({id:id(),type:t,title:$('#ne_ti').value||TYPE[t][0],date:$('#ne_d').value,time:$('#ne_h').value,place:$('#ne_p').value,sent:false,home:true,referee:false});save();closeModal();render();toast('Händelse sparad')}
 function cancelEvent(i){const e=S.events.find(x=>x.id===i);e.title='INSTÄLLT: '+e.title.replace(/^INSTÄLLT: /,'');save();openTemplate('installt',e)}
 function exportIcs(){
@@ -234,33 +306,34 @@ Södertälje IK P2016 bjuder in till match lör ${dm(s2)} 11:00, Södertälje. N
 Vällingby IF P2016 söker match lördag ${dm(s3)} kl 09:30 i Vällingby, 7 mot 7, medel. Sara 0705556677
 
 Bromma IF P2015 söker match lördag ${dm(s3)} kl 09:30 Brommavallen 9 mot 9. Sara 0705556677`;
-R.matcher=()=>{const P=S.profile;
-  const list=[...S.inbox].sort((a,b)=>b.score-a.score);
-  return `<h2>Matcher</h2>
-  <div class="card"><div class="row between"><h3>Vår matchprofil</h3><button class="btn small ghost" onclick="editProfile()">Ändra</button></div>
-  <div class="muted">${esc(S.team.age)} · ${esc(S.team.format)} · ${P.days.join(', ')} ${P.from}–${P.to} · inom ${P.radius} km · ${P.where==='båda'?'hemma eller borta':P.where} · nivå ${P.level}</div></div>
-  <div class="card"><h3>Klistra in annonser från WhatsApp</h3>
-  <div class="muted">Kopiera en eller flera matchannonser från gruppen och klistra in. AI tolkar dem och jämför med er profil och kalender.</div>
-  <textarea id="ad" placeholder="Klistra in här…" style="margin-top:8px"></textarea>
-  <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn" onclick="parseAds()">Hitta matchningar</button><button class="btn ghost small" onclick="$('#ad').value=SAMPLE">Fyll med exempel</button></div>
-  <div class="muted" style="margin-top:8px">I riktiga appen: tryck länge på annonsen i WhatsApp → <b>Dela</b> → Lagledaren. Ingen kopiering behövs.</div></div>
-  ${list.length?`<h3>Förslag (${list.length})</h3>`+list.map(a=>`<div class="card" style="${a.score<50?'opacity:.6':''}">
-    <div class="row between"><div><b>${esc(a.team||'Okänt lag')}</b> <span class="muted">${esc(a.age||'')}</span></div><span class="pill ${a.score>=70?'':a.score>=50?'amber':'red'}">${a.score}% match</span></div>
-    <div class="muted">${a.date?fmt(a.date):'datum?'} ${a.time||''} · ${esc(a.place||'plats?')}${a.km!=null?' ('+a.km+' km)':''} · ${esc(a.format||'spelform?')} · nivå ${esc(a.level||'?')}</div>
-    <div style="margin:6px 0">${a.reasons.map(r=>`<span class="pill ${r[0]?'':'red'}" style="margin:2px 4px 2px 0">${r[0]?'✓':'✕'} ${esc(r[1])}</span>`).join('')}</div>
-    <details><summary class="muted">Originalannons</summary><pre class="msg">${esc(a.raw)}</pre></details>
-    <div class="row" style="margin-top:8px;flex-wrap:wrap">${a.replied?'<span class="pill">Svar skickat</span>':`<button class="btn wa small" onclick="replyAd(${a.id})">Svara via WhatsApp</button>`}
-    ${a.replied&&!a.booked?`<button class="btn small" onclick="bookAd(${a.id})">Bekräftad – boka in</button>`:''}${a.booked?'<span class="pill blue">Inbokad i kalendern</span>':''}
-    <button class="btn small ghost" onclick="S.inbox=S.inbox.filter(x=>x.id!==${a.id});save();render()">Ta bort</button></div></div>`).join(''):''}`;
+R.matcher=()=>{const Pr=S.profile;
+  const list=[...S.inbox].sort((a,b)=>b.score-a.score);const good=list.filter(a=>a.score>=70),rest=list.filter(a=>a.score<70);
+  const card=a=>`<div class="card" style="${a.score<50?'opacity:.65':''}">
+    <div class="row between"><div><div style="font-weight:650;font-size:16px">${esc(a.team||'Okänt lag')}</div><div class="muted">${a.date?fmt(a.date):'Datum saknas'}${a.time?' · '+a.time:''} · ${esc(a.place||'Plats saknas')}${a.km!=null?' ('+a.km+' km)':''}</div></div>
+    <div style="text-align:right"><div style="font-size:20px;font-weight:700;color:${a.score>=70?'var(--green)':a.score>=50?'var(--amber)':'var(--muted)'}">${a.score}%</div><div class="muted" style="font-size:11.5px">matchning</div></div></div>
+    <div class="row wrap" style="gap:6px;margin:12px 0">${a.reasons.map(r=>pill(ic(r[0]?'check':'x','s')+esc(r[1]),r[0]?'grey':'red')).join('')}</div>
+    <details><summary class="muted" style="font-size:13px">Visa annonsen</summary><pre class="msg">${esc(a.raw)}</pre></details>
+    <div class="row wrap" style="margin-top:12px">${a.replied?pill(ic('check','s')+'Svar skickat'):`<button class="btn wa small" onclick="replyAd(${a.id})">${ic('chat','s')}Svara</button>`}
+    ${a.replied&&!a.booked?`<button class="btn small" onclick="bookAd(${a.id})">Bekräftad, boka in</button>`:''}${a.booked?pill('Inbokad','blue'):''}
+    <button class="btn text small" style="margin-left:auto" onclick="S.inbox=S.inbox.filter(x=>x.id!==${a.id});save();render()">Ta bort</button></div></div>`;
+  return `${pageHead('Matcher','Klistra in annonser från WhatsApp-grupperna. Appen hittar de som passar er.')}
+  <div class="card li" style="padding:14px 16px" onclick="editProfile()"><span class="ico">${ic('list')}</span><div class="grow"><div class="t">Er matchprofil</div><div class="muted">${Pr.days.join(', ')} ${Pr.from}–${Pr.to} · ${esc(S.team.format)} · inom ${Pr.radius} km · nivå ${Pr.level}</div></div><span class="chev">${ic('right','s')}</span></div>
+  <div class="card">
+  <textarea id="ad" placeholder="Klistra in en eller flera annonser här"></textarea>
+  <div class="row wrap" style="margin-top:10px"><button class="btn" onclick="parseAds()">${ic('spark','s')}Hitta matchningar</button><button class="btn text small" onclick="$('#ad').value=SAMPLE">Fyll med exempel</button></div>
+  <div class="muted" style="margin-top:10px">I den färdiga appen delar du annonsen direkt från WhatsApp, utan att kopiera.</div></div>
+  ${good.length?`<div class="sec"><h3>Passar er (${good.length})</h3></div>${good.map(card).join('')}`:''}
+  ${rest.length?`<div class="sec"><h3>Passar sämre (${rest.length})</h3></div>${rest.map(card).join('')}`:''}`;
 };
-function editProfile(){const P=S.profile;
-  openModal(`<h2>Matchprofil</h2><label>Dagar</label><div class="row" style="flex-wrap:wrap">${DOW.map(d=>`<label style="margin:0;color:var(--ink)"><input type="checkbox" style="width:auto" value="${d}" class="pd" ${P.days.includes(d)?'checked':''}> ${d}</label>`).join('')}</div>
-  <div class="grid2"><div><label>Från</label><input type="time" id="pf" value="${P.from}"></div><div><label>Till</label><input type="time" id="pt" value="${P.to}"></div></div>
-  <label>Radie från hemmaplan: <b id="rv">${P.radius}</b> km</label><input type="range" min="5" max="80" id="pr" value="${P.radius}" oninput="$('#rv').textContent=this.value">
-  <div class="grid2"><div><label>Hemma/borta</label><select id="pw">${['båda','hemma','borta'].map(x=>`<option ${P.where===x?'selected':''}>${x}</option>`).join('')}</select></div>
-  <div><label>Nivå</label><select id="pl">${['svag','medel','stark'].map(x=>`<option ${P.level===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
-  <div style="margin-top:14px"><button class="btn" onclick="saveProfile()">Spara</button></div>`)}
-function saveProfile(){const P=S.profile;P.days=[...document.querySelectorAll('.pd:checked')].map(x=>x.value);P.from=$('#pf').value;P.to=$('#pt').value;P.radius=+$('#pr').value;P.where=$('#pw').value;P.level=$('#pl').value;
+function editProfile(){const Pr=S.profile;
+  openModal(`${sheetHead('Matchprofil','Används för att sortera fram rätt matcher.')}
+  <label>Dagar</label><div class="days">${DOW.map(d=>`<label><input type="checkbox" value="${d}" class="pd" ${Pr.days.includes(d)?'checked':''}><span>${d}</span></label>`).join('')}</div>
+  <div class="grid2"><div><label>Från</label><input type="time" id="pf" value="${Pr.from}"></div><div><label>Till</label><input type="time" id="pt" value="${Pr.to}"></div></div>
+  <label>Max avstånd från hemmaplan: <b id="rv">${Pr.radius}</b> km</label><input type="range" min="5" max="80" id="pr" value="${Pr.radius}" oninput="$('#rv').textContent=this.value" style="padding:0;border:0;accent-color:var(--ink)">
+  <div class="grid2"><div><label>Hemma/borta</label><select id="pw">${['båda','hemma','borta'].map(x=>`<option ${Pr.where===x?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div><label>Nivå</label><select id="pl">${['svag','medel','stark'].map(x=>`<option ${Pr.level===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+  <button class="btn block" style="margin-top:20px" onclick="saveProfile()">Spara</button>`)}
+function saveProfile(){const Pr=S.profile;Pr.days=[...document.querySelectorAll('.pd:checked')].map(x=>x.value);Pr.from=$('#pf').value;Pr.to=$('#pt').value;Pr.radius=+$('#pr').value;Pr.where=$('#pw').value;Pr.level=$('#pl').value;
   S.inbox.forEach(a=>Object.assign(a,score(a)));save();closeModal();render()}
 
 /* Prototyp-"AI": regelbaserad tolkning. I riktiga appen ersätts parseAd() av ett anrop till Claude. */
@@ -279,46 +352,46 @@ function parseAd(raw){
   const name=raw.match(/(?:\/|hör av er till|kontakt:?)\s*([A-ZÅÄÖ][a-zåäö]+)/i)||raw.match(/\b([A-ZÅÄÖ][a-zåäö]+)\s+(?:\+46|0)7/);a.contact=name?name[1]:'';
   return Object.assign(a,score(a));
 }
-function score(a){const P=S.profile,r=[];let s=0;
+function score(a){const Pr=S.profile,r=[];let s=0;
   const fmtOk=!a.format||a.format===S.team.format;r.push([fmtOk,a.format?a.format:'spelform okänd']);s+=fmtOk?20:0;
-  const ageOk=!a.age||Math.abs(+a.age.slice(1)-+S.team.age.slice(1))<=0&&a.age[0]===S.team.age[0];r.push([ageOk,a.age||'ålder okänd']);s+=ageOk?20:0;
-  if(a.date){const dw=DOW[new Date(a.date).getDay()];const ok=P.days.includes(dw);r.push([ok,dw+'dag']);s+=ok?15:0;
+  const ageOk=!a.age||(a.age===S.team.age);r.push([ageOk,a.age||'ålder okänd']);s+=ageOk?20:0;
+  if(a.date){const dw=DOW[new Date(a.date).getDay()];const ok=Pr.days.includes(dw);r.push([ok,dw+'dag']);s+=ok?15:0;
     const busy=S.events.some(e=>e.date===a.date&&(e.type==='match'||e.type==='aktivitet'));r.push([!busy,busy?'krockar med kalendern':'ledig i kalendern']);s+=busy?0:15}
-  if(a.time){const ok=a.time>=P.from&&a.time<=P.to;r.push([ok,'kl '+a.time]);s+=ok?10:0}
-  if(a.km!=null){const ok=a.km<=P.radius;r.push([ok,a.km+' km']);s+=ok?10:0}else s+=5;
-  if(a.level){const ok=a.level===P.level;r.push([ok,'nivå '+a.level]);s+=ok?10:3}else s+=5;
+  if(a.time){const ok=a.time>=Pr.from&&a.time<=Pr.to;r.push([ok,'kl '+a.time]);s+=ok?10:0}
+  if(a.km!=null){const ok=a.km<=Pr.radius;r.push([ok,a.km+' km']);s+=ok?10:0}else s+=5;
+  if(a.level){const ok=a.level===Pr.level;r.push([ok,'nivå '+a.level]);s+=ok?10:3}else s+=5;
   // Krav som inte uppfylls (fel ålder/spelform/dag, krock, för långt bort) ger aldrig ett högt betyg
   if(r.some(x=>!x[0]&&!/^nivå|^kl /.test(x[1])))s=Math.min(s,45);
   return{score:Math.min(100,s),reasons:r}}
 function parseAds(){const raw=$('#ad').value.trim();if(!raw)return toast('Klistra in minst en annons');
   const parts=raw.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
-  parts.forEach(p=>S.inbox.push({id:id(),...parseAd(p)}));save();render();toast(parts.length+' annons(er) tolkade')}
+  parts.forEach(p=>S.inbox.push({id:id(),...parseAd(p)}));save();render();toast(parts.length+' annonser tolkade')}
 function replyAd(i){const a=S.inbox.find(x=>x.id===i);
   const txt=`Hej${a.contact?' '+a.contact:''}! Jag är lagledare för ${S.team.name} (${S.team.format}). Vi skulle gärna möta er${a.date?' '+fmt(a.date):''}${a.time?' kl '+a.time:''}${a.place?' i '+a.place:''}. Vi är ett lag på ${S.profile.level}nivå. Passar det? Hälsningar ${S.team.leader}`;
-  openModal(`<h2>Svar till ${esc(a.team||'laget')}</h2><textarea id="rt" style="min-height:140px">${esc(txt)}</textarea>
-  <div class="row" style="margin-top:10px;flex-wrap:wrap">${a.tel?`<a class="btn wa" target="_blank" rel="noopener" href="#" onclick="this.href=waLink('${a.tel}',$('#rt').value);markReplied(${a.id})">Öppna i WhatsApp</a>`:'<span class="muted">Inget telefonnummer hittades i annonsen.</span>'}
-  <button class="btn ghost" onclick="copy($('#rt').value);markReplied(${a.id})">Kopiera</button></div>
-  <div class="muted" style="margin-top:8px">WhatsApp öppnas med texten ifylld – du trycker bara Skicka.</div>`)}
+  openModal(`${sheetHead('Svara '+esc(a.team||'laget'),'WhatsApp öppnas med texten ifylld. Du trycker bara Skicka.')}<textarea id="rt" style="min-height:150px;margin-top:10px">${esc(txt)}</textarea>
+  <div style="display:grid;gap:8px;margin-top:14px">${a.tel?`<a class="btn wa block" target="_blank" rel="noopener" href="#" onclick="this.href=waLink('${a.tel}',$('#rt').value);markReplied(${a.id})">${ic('chat','s')}Öppna i WhatsApp</a>`:'<div class="muted">Inget telefonnummer hittades i annonsen.</div>'}
+  <button class="btn ghost block" onclick="copy($('#rt').value);markReplied(${a.id})">${ic('copy','s')}Kopiera text</button></div>`)}
 function markReplied(i){const a=S.inbox.find(x=>x.id===i);a.replied=true;save();setTimeout(()=>{closeModal();render()},300)}
 function bookAd(i){const a=S.inbox.find(x=>x.id===i);a.booked=true;
   S.events.push({id:id(),type:'match',title:'Match mot '+(a.team||'motståndare'),date:a.date||iso(sat),time:a.time||'10:00',place:a.place||'',opp:a.team,home:(a.place||'').toLowerCase().includes('exempel'),sent:false,referee:false});
-  save();render();toast('Inbokad! Kallelse ligger nu som att-göra')}
+  save();render();toast('Inbokad. Kallelsen ligger under Att göra.')}
 
-/* ---------- Meddelanden / mallar ---------- */
+/* ---------- Utskick / mallar ---------- */
 const TPL={
- kallelse_match:['Kallelse match','Hej alla!\n\n{lag} spelar match mot {motstandare} {datum}.\n\n⏰ Samling: {samling}\n⚽ Avspark: {tid}\n📍 Plats: {plats}\n\n👕 Ta med: {klader}\n\nSvara senast dagen innan om ditt barn INTE kan. Föräldrar som kan köra – hör av er!\n\nHälsningar {ledare}'],
+ kallelse_match:['Kallelse match','Hej alla!\n\n{lag} spelar match mot {motstandare} {datum}.\n\nSamling: {samling}\nAvspark: {tid}\nPlats: {plats}\n\nTa med: {klader}\n\nSvara senast dagen innan om ditt barn inte kan. Föräldrar som kan köra får gärna höra av sig.\n\nHälsningar {ledare}'],
  kallelse_traning:['Kallelse träning','Hej!\n\nTräning {datum} kl {tid} på {plats}.\n\nTa med: {klader}\n\nMeddela om ditt barn inte kan komma. /{ledare}'],
- klader:['Kläder & utrustning','Hej föräldrar!\n\nInför träning och match behöver barnen:\n• Benskydd (alltid, även träning)\n• Fotbollsskor – konstgrässkor eller grus/inne beroende på plan\n• Vattenflaska med namn\n• Kläder efter väder – hellre ett lager för mycket\n• Matchställ delas ut vid samling, lämnas tillbaka efter matchen\n\nTack! /{ledare}'],
- installt:['Inställt','Hej alla!\n\n❌ {aktivitet} {datum} kl {tid} är INSTÄLLD.\n\nAnledning: {anledning}\n\nVi ses nästa gång enligt schemat. /{ledare}'],
- ny_sasong:['Ny säsong','Hej och välkomna till en ny säsong med {lag}! ⚽\n\nTräningar: {traningstider}\nPlan: {plats}\nSäsongsavgift: {avgift} – betalas till {betalning} senast {sista}.\n\nKalendern hittar ni här: {kalenderlank}\n\nVi ser fram emot en rolig säsong! /{ledare}'],
- ny_plan:['Ny plan / ny tid','Hej!\n\nFrån och med {datum} tränar vi på {plats} kl {tid}.\n\nParkering: {parkering}\n\nHör av er om ni har frågor. /{ledare}'],
- avgift:['Påminnelse avgift','Hej!\n\nVänlig påminnelse om säsongsavgiften på {avgift} till {betalning}. Märk betalningen med barnets namn.\n\nHar ni redan betalat – tack och bortse från detta! /{ledare}'],
- cup:['Cup-information','Hej alla!\n\n🏆 {lag} är anmälda till {cup} {datum}.\n\n📍 {plats}\n💰 Kostnad: {avgift} per spelare\n🍌 Ta med: matsäck, vatten, extra strumpor\n\nSchema skickas veckan innan. /{ledare}'],
- foraldramote:['Kallelse föräldramöte','Hej föräldrar!\n\nVälkomna till föräldramöte {datum} kl {tid} i {plats}.\n\nDagordning:\n{dagordning}\n\nMinst en förälder per spelare – tack! /{ledare}'],
- tack:['Tack för säsongen','Tack för en fantastisk säsong! 💛\n\nTack till alla barn som kämpat, och till alla föräldrar som kört, stått i kiosken och hejat.\n\nVi hörs inför nästa säsong! /{ledare}']
+ klader:['Kläder och utrustning','Hej föräldrar!\n\nInför träning och match behöver barnen:\n– Benskydd (alltid, även på träning)\n– Fotbollsskor för den plan vi spelar på\n– Vattenflaska med namn\n– Kläder efter väder, hellre ett lager för mycket\n– Matchställ delas ut vid samling och lämnas tillbaka efter matchen\n\nTack! /{ledare}'],
+ installt:['Inställt','Hej alla!\n\n{aktivitet} {datum} kl {tid} är INSTÄLLD.\n\nAnledning: {anledning}\n\nVi ses nästa gång enligt schemat. /{ledare}'],
+ ny_sasong:['Ny säsong','Hej och välkomna till en ny säsong med {lag}!\n\nTräningar: {traningstider}\nPlan: {plats}\nSäsongsavgift: {avgift}, betalas till {betalning} senast {sista}.\n\nKalendern hittar ni här: {kalenderlank}\n\nVi ser fram emot en rolig säsong! /{ledare}'],
+ ny_plan:['Ny plan eller ny tid','Hej!\n\nFrån och med {datum} tränar vi på {plats} kl {tid}.\n\nParkering: {parkering}\n\nHör av er om ni har frågor. /{ledare}'],
+ avgift:['Påminnelse om avgift','Hej!\n\nVänlig påminnelse om säsongsavgiften på {avgift} till {betalning}. Märk betalningen med barnets namn.\n\nHar ni redan betalat? Tack, och bortse från detta. /{ledare}'],
+ cup:['Cupinformation','Hej alla!\n\n{lag} är anmälda till {cup} {datum}.\n\nPlats: {plats}\nKostnad: {avgift} per spelare\nTa med: matsäck, vatten och extra strumpor\n\nSchemat skickas veckan innan. /{ledare}'],
+ foraldramote:['Kallelse föräldramöte','Hej föräldrar!\n\nVälkomna till föräldramöte {datum} kl {tid} i {plats}.\n\nDagordning:\n{dagordning}\n\nMinst en förälder per spelare, tack! /{ledare}'],
+ tack:['Tack för säsongen','Tack för en fantastisk säsong!\n\nTack till alla barn som kämpat, och till alla föräldrar som kört, stått i kiosken och hejat.\n\nVi hörs inför nästa säsong! /{ledare}']
 };
-R.meddelanden=()=>`<h2>Utskick</h2><div class="muted" style="margin-bottom:10px">Välj en mall. Det som går fylls i automatiskt från kalendern och laginställningarna.</div>
-  ${Object.entries(TPL).map(([k,[t,b]])=>`<div class="card" style="cursor:pointer" onclick="openTemplate('${k}')"><div class="row between"><b>${t}</b><span class="muted">›</span></div><div class="muted">${esc(b.split('\n').filter(Boolean)[1]||b).slice(0,80)}…</div></div>`).join('')}`;
+const TPLGROUPS=[['Inför träning och match',['kallelse_match','kallelse_traning','klader']],['Ändringar',['installt','ny_plan']],['Säsongen',['ny_sasong','avgift','cup','foraldramote','tack']]];
+R.meddelanden=()=>`${pageHead('Utskick','Välj en mall. Datum, tider och platser fylls i från kalendern.')}
+  ${TPLGROUPS.map(([g,ks])=>`<div class="sec"><h3>${g}</h3></div><div class="card flush">${ks.map(k=>`<div class="li" onclick="openTemplate('${k}')"><span class="ico">${ic(k==='installt'?'x':k==='avgift'?'wallet':k.startsWith('kallelse')||k==='foraldramote'?'send':'mail','s')}</span><div class="grow"><div class="t">${TPL[k][0]}</div><div class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(TPL[k][1].split('\n').filter(Boolean)[1]||'')}</div></div><span class="chev">${ic('right','s')}</span></div>`).join('')}</div>`).join('')}`;
 function fill(body,e){const n=e||upcoming().find(x=>x.type==='match')||{};
   const map={lag:S.team.name,ledare:S.team.leader,motstandare:n.opp||'{motstandare}',datum:n.date?fmt(n.date):'{datum}',tid:n.time||'{tid}',plats:n.place||S.team.home,
     samling:n.time?(()=>{const[h,m]=n.time.split(':');const d=new Date(0,0,0,+h,+m-30);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')})():'{samling}',
@@ -329,94 +402,109 @@ function openTemplate(k,e){const[t,b]=TPL[k];
   if(k==='foraldramote')e=S.events.find(x=>x.type==='möte');
   if(k==='kallelse_traning'&&!e)e=upcoming().find(x=>x.type==='träning');
   const txt=fill(b,e);const mails=S.players.map(p=>p.n.toLowerCase()+'.foralder@example.se').join(',');
-  openModal(`<h2>${t}</h2><div class="muted">Text inom {klamrar} fylls i av dig.</div><textarea id="mt" style="min-height:260px">${esc(txt)}</textarea>
-  <div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="btn small ghost" onclick="aiTone('kort')">✨ Kortare</button><button class="btn small ghost" onclick="aiTone('pepp')">✨ Mer peppig</button><button class="btn small ghost" onclick="toast('I riktiga appen översätter AI till valt språk')">✨ Översätt</button></div>
-  <div class="row" style="margin-top:12px;flex-wrap:wrap"><button class="btn wa" onclick="copy($('#mt').value);${e?`sentEv(${e.id})`:''}">Kopiera till WhatsApp-gruppen</button>
-  <a class="btn ghost" href="#" onclick="this.href='mailto:?bcc=${mails}&subject='+encodeURIComponent('${esc(t)} – ${esc(S.team.name)}')+'&body='+encodeURIComponent($('#mt').value);${e?`sentEv(${e.id})`:''}">Mejla alla (bcc)</a></div>`)}
+  openModal(`${sheetHead(t,'Text inom {klamrar} fyller du i själv.')}<textarea id="mt" style="min-height:270px;margin-top:10px">${esc(txt)}</textarea>
+  <div class="row wrap" style="margin-top:8px;gap:6px"><button class="btn ghost small" onclick="aiTone('kort')">${ic('spark','s')}Kortare</button><button class="btn ghost small" onclick="aiTone('pepp')">${ic('spark','s')}Mer peppig</button><button class="btn ghost small" onclick="toast('I den färdiga appen översätter AI till valt språk')">${ic('spark','s')}Översätt</button></div>
+  <div style="display:grid;gap:8px;margin-top:16px"><button class="btn wa block" onclick="copy($('#mt').value);${e?`sentEv(${e.id})`:''}">${ic('copy','s')}Kopiera till WhatsApp-gruppen</button>
+  <a class="btn ghost block" href="#" onclick="this.href='mailto:?bcc=${mails}&subject='+encodeURIComponent('${esc(t)} – ${esc(S.team.name)}')+'&body='+encodeURIComponent($('#mt').value);${e?`sentEv(${e.id})`:''}">${ic('mail','s')}Mejla alla föräldrar</a></div>`)}
 function openKallelse(i){const e=S.events.find(x=>x.id===i);openTemplate(e.type==='match'?'kallelse_match':'kallelse_traning',e)}
 function sentEv(i){const e=S.events.find(x=>x.id===i);if(e){e.sent=true;save();render()}}
 function aiTone(m){const el=$('#mt');let t=el.value;
   if(m==='kort')t=t.split('\n').filter(l=>l.trim()&&!/^(Svara|Föräldrar som|Hör av er|Tack!|Vi ses)/.test(l)).join('\n');
-  else t=t.replace(/^Hej( alla)?!?/,'Hej alla fotbollsstjärnor! 🔥').replace(/\/(\w+)$/,'Nu kör vi! 💪 /$1');
-  el.value=t;toast('Prototyp: enkel omskrivning. Riktiga appen använder AI.')}
+  else t=t.replace(/^Hej( alla)?!?/,'Hej alla fotbollsstjärnor!').replace(/\/(\w+)$/,'Nu kör vi! /$1');
+  el.value=t;toast('Prototyp: enkel omskrivning. Den färdiga appen använder AI.')}
+
+/* ---------- Mer ---------- */
+R.mer=()=>{const q=S.questions.filter(q=>!q.a).length,unpaid=S.players.filter(p=>!p.paid).length;
+  const row=(icn,t,s,a,badge)=>`<div class="li" onclick="${a}"><span class="ico">${ic(icn)}</span><div class="grow"><div class="t">${t}</div><div class="muted">${s}</div></div>${badge||''}<span class="chev">${ic('right','s')}</span></div>`;
+  return `${pageHead('Mer')}
+  <div class="card flush">
+   ${row('users','Föräldrar','Frågor, spelare och kontakter',"fTab='fragor';go('foraldrar')",q?pill(q+' nya','amber'):'')}
+   ${row('list','Föräldramöte',S.meeting.length+' punkter samlade',"fTab='mote';go('foraldrar')")}
+   ${row('wallet','Lagkassa',kr(S.cash.reduce((a,c)=>a+c.amt,0)),"go('kassa')",unpaid?pill(unpaid+' obetalda','amber'):'')}
+   ${row('image','Sociala medier','Mallar för inlägg och reels',"go('some')")}
+  </div>
+  <div class="card flush">${row('gear','Laginställningar','Namn, färger, spelform och hemmaplan','openSettings()')}</div>`};
 
 /* ---------- Föräldrar ---------- */
 let fTab='fragor';
-R.foraldrar=()=>`<h2>Föräldrar</h2><div class="tabs">${[['fragor','Frågor'],['lista','Spelare & föräldrar'],['mote','Föräldramöte']].map(([k,t])=>`<button class="${fTab===k?'on':''}" onclick="fTab='${k}';render()">${t}</button>`).join('')}</div>${F[fTab]()}`;
+R.foraldrar=()=>`${pageHead('Föräldrar')}<div class="seg">${[['fragor','Frågor'],['lista','Spelare'],['mote','Föräldramöte']].map(([k,t])=>`<button class="${fTab===k?'on':''}" onclick="fTab='${k}';render()">${t}</button>`).join('')}</div>${F[fTab]()}`;
 const F={
- fragor:()=>`<div class="card"><h3>Ny fråga</h3><div class="grid2"><input id="qf" placeholder="Från (t.ex. Lena, Isaks mamma)"><input id="qq" placeholder="Frågan"></div><button class="btn small" style="margin-top:8px" onclick="addQ()">Lägg till</button>
-   <div class="muted" style="margin-top:6px">I riktiga appen kan föräldrar ställa frågor direkt via en länk, och frågor från WhatsApp kan delas hit.</div></div>
-   ${S.questions.slice().reverse().map(q=>`<div class="card"><div class="row between"><b>${esc(q.from)}</b>${q.a?'<span class="pill">Besvarad</span>':'<span class="pill amber">Ny</span>'}</div><div style="margin:4px 0">${esc(q.q)}</div>
-   ${q.a?`<pre class="msg">${esc(q.a)}</pre>`:`<textarea id="qa${q.id}" placeholder="Ditt svar…" style="min-height:60px"></textarea><div class="row" style="margin-top:6px;flex-wrap:wrap"><button class="btn small" onclick="answerQ(${q.id})">Spara svar</button><button class="btn small ghost" onclick="suggestA(${q.id})">✨ Föreslå svar</button></div>`}
-   <div style="margin-top:6px"><label style="display:inline;color:var(--ink)"><input type="checkbox" style="width:auto" ${q.meeting?'checked':''} onchange="toggleQM(${q.id},this.checked)"> Ta upp på föräldramötet</label></div></div>`).join('')}
-   <div class="card"><h3>Vanliga frågor (byggs av besvarade)</h3><div class="list">${S.questions.filter(q=>q.a).map(q=>`<div><b>${esc(q.q)}</b><div class="muted">${esc(q.a)}</div></div>`).join('')||'<div class="muted">Inga ännu</div>'}</div></div>`,
- lista:()=>`<div class="card"><div class="row between"><h3>${S.players.length} spelare</h3><button class="btn small ghost" onclick="addPlayer()">+ Spelare</button></div><div class="list">${S.players.map((p,i)=>`<div class="row between"><div><b>${esc(p.n)}</b><div class="muted">${esc(p.p)} · ${esc(p.tel)}</div></div><div style="text-align:right">
-   <span class="pill ${p.photo?'':'red'}" style="cursor:pointer" onclick="S.players[${i}].photo=!S.players[${i}].photo;save();render()">${p.photo?'📷 Bild ok':'📷 Ej samtycke'}</span><br>
-   <span class="pill ${p.paid?'':'amber'}" style="cursor:pointer;margin-top:4px" onclick="S.players[${i}].paid=!S.players[${i}].paid;save();render()">${p.paid?'Betalt':'Ej betalt'}</span></div></div>`).join('')}</div>
-   <div class="muted" style="margin-top:8px">Allergier/medicin hanteras separat och krypterat i riktiga appen (känsliga uppgifter).</div></div>`,
+ fragor:()=>`${S.questions.slice().reverse().map(q=>`<div class="card"><div class="row between"><span class="muted">${esc(q.from)}</span>${q.a?pill('Besvarad','grey'):pill('Ny','amber')}</div><div style="margin:6px 0 10px;font-weight:600">${esc(q.q)}</div>
+   ${q.a?`<pre class="msg" style="margin:0">${esc(q.a)}</pre>`:`<textarea id="qa${q.id}" placeholder="Skriv ett svar" style="min-height:64px"></textarea><div class="row wrap" style="margin-top:8px"><button class="btn small" onclick="answerQ(${q.id})">Spara svar</button><button class="btn ghost small" onclick="suggestA(${q.id})">${ic('spark','s')}Föreslå svar</button></div>`}
+   <label class="chk" style="margin-top:12px"><input type="checkbox" ${q.meeting?'checked':''} onchange="toggleQM(${q.id},this.checked)">Ta upp på föräldramötet</label></div>`).join('')}
+   <div class="card"><b>Lägg till fråga</b><input id="qf" placeholder="Från, t.ex. Lena (Isaks mamma)" style="margin-top:10px"><input id="qq" placeholder="Frågan" style="margin-top:8px"><button class="btn small" style="margin-top:10px" onclick="addQ()">Lägg till</button>
+   <div class="muted" style="margin-top:10px">I den färdiga appen kan föräldrar ställa frågor via en länk.</div></div>
+   <div class="sec"><h3>Vanliga frågor</h3></div><div class="card flush">${S.questions.filter(q=>q.a).map(q=>`<div class="li" style="cursor:default;display:block"><div class="t">${esc(q.q)}</div><div class="muted">${esc(q.a)}</div></div>`).join('')||'<div class="li"><div class="muted">Inga ännu</div></div>'}</div>`,
+ lista:()=>`<div class="row between" style="margin-bottom:10px"><span class="muted">${S.players.length} spelare · tryck på en status för att ändra</span><button class="btn small" onclick="addPlayer()">${ic('plus','s')}Spelare</button></div>
+   <div class="card flush">${S.players.map((p,i)=>`<div class="li" style="cursor:default"><span class="ico" style="font-weight:700;font-size:14px">${esc(p.n[0]||'')}</span><div class="grow"><div class="t">${esc(p.n)}</div><div class="muted">${esc(p.p)} · ${esc(p.tel)}</div></div>
+   <div class="row" style="gap:6px;flex-direction:column;align-items:flex-end"><span style="cursor:pointer" onclick="S.players[${i}].paid=!S.players[${i}].paid;save();render()">${p.paid?pill('Betalt','grey'):pill('Ej betalt','amber')}</span>
+   <span style="cursor:pointer" onclick="S.players[${i}].photo=!S.players[${i}].photo;save();render()">${p.photo?pill(ic('camera','s')+'Ok','grey'):pill(ic('camera','s')+'Ej samtycke','red')}</span></div></div>`).join('')}</div>
+   <div class="muted">Allergier och medicin hanteras separat och krypterat i den färdiga appen, eftersom det är känsliga uppgifter.</div>`,
  mote:()=>{const m=S.events.find(e=>e.type==='möte');const bal=S.cash.reduce((a,c)=>a+c.amt,0);
-   return `<div class="card"><h3>Föräldramöte ${m?fmt(m.date)+' kl '+m.time:''}</h3><div class="muted">Markera saker under året med "Ta upp på föräldramötet" – de samlas här.</div>
-   <div class="list" style="margin-top:8px">${S.meeting.map((x,i)=>`<div class="row between"><span>${i+1}. ${esc(x)}</span><button class="btn small ghost" onclick="S.meeting.splice(${i},1);save();render()">✕</button></div>`).join('')}</div>
-   <div class="row" style="margin-top:8px"><input id="mi" placeholder="Ny punkt…"><button class="btn small" onclick="if($('#mi').value){addMeeting($('#mi').value)}">+</button></div></div>
-   <div class="card"><h3>Underlag som skapas automatiskt</h3><div class="list">
-   <div>📅 ${S.events.filter(e=>e.type==='match').length} matcher, ${S.events.filter(e=>e.type==='träning').length} träningar inbokade</div>
-   <div>💰 Kassa: <b class="money">${kr(bal)}</b> (${S.cash.length} poster)</div>
-   <div>👪 ${S.players.filter(p=>!p.paid).length} obetalda avgifter · ${S.players.filter(p=>!p.photo).length} utan bildsamtycke</div>
-   <div>❓ ${S.questions.filter(q=>q.meeting).length} frågor från föräldrar markerade</div></div>
-   <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn" onclick="openTemplate('foraldramote')">Skicka kallelse med dagordning</button></div></div>`}
+   return `<div class="card"><div class="muted">Nästa möte</div><div style="font-size:18px;font-weight:650;margin-top:2px">${m?fmt(m.date)+' kl '+m.time:'Inte inbokat'}</div><div class="muted">${m?esc(m.place):''}</div></div>
+   <div class="sec"><h3>Dagordning</h3></div>
+   <div class="card flush">${S.meeting.map((x,i)=>`<div class="li" style="cursor:default"><span class="muted" style="width:18px">${i+1}</span><div class="grow">${esc(x)}</div><button class="iconbtn" onclick="S.meeting.splice(${i},1);save();render()" aria-label="Ta bort">${ic('x','s')}</button></div>`).join('')}
+   <div class="li" style="cursor:default"><input id="mi" placeholder="Lägg till punkt" style="border:0;padding:4px 0;box-shadow:none" onkeydown="if(event.key==='Enter'&&this.value)addMeeting(this.value)"><button class="iconbtn" onclick="if($('#mi').value)addMeeting($('#mi').value)" aria-label="Lägg till">${ic('plus','s')}</button></div></div>
+   <div class="muted" style="margin:-4px 0 0">Punkter samlas också från hela appen via "Ta upp på föräldramötet".</div>
+   <div class="sec"><h3>Underlag</h3></div>
+   <div class="stats"><div class="stat"><div class="muted">Matcher / träningar</div><div class="big">${S.events.filter(e=>e.type==='match').length} / ${S.events.filter(e=>e.type==='träning').length}</div></div>
+   <div class="stat"><div class="muted">Kassa</div><div class="big money">${kr(bal)}</div></div>
+   <div class="stat"><div class="muted">Obetalda avgifter</div><div class="big">${S.players.filter(p=>!p.paid).length}</div></div>
+   <div class="stat"><div class="muted">Frågor att ta upp</div><div class="big">${S.questions.filter(q=>q.meeting).length}</div></div></div>
+   <button class="btn block" style="margin-top:16px" onclick="openTemplate('foraldramote')">${ic('send','s')}Skicka kallelse med dagordning</button>`}
 };
 function addQ(){if(!$('#qq').value)return;S.questions.push({id:id(),from:$('#qf').value||'Förälder',q:$('#qq').value,a:'',meeting:false});save();render()}
-function answerQ(i){const v=$('#qa'+i).value.trim();if(!v)return;S.questions.find(q=>q.id===i).a=v;save();render();toast('Svar sparat – kopiera och skicka')}
+function answerQ(i){const v=$('#qa'+i).value.trim();if(!v)return;S.questions.find(q=>q.id===i).a=v;save();render();toast('Svar sparat')}
 function suggestA(i){const q=S.questions.find(x=>x.id===i).q.toLowerCase();let a='Bra fråga! Jag återkommer så snart jag vet mer. /'+S.team.leader;
-  if(/benskydd|kläder|ha på|skor/.test(q))a='Ja, benskydd alltid – även på träning. Övrigt: fotbollsskor, vattenflaska och kläder efter väder. /'+S.team.leader;
-  if(/cup/.test(q))a='Vi planerar en cup i juni – det tas upp på föräldramötet '+(S.events.find(e=>e.type==='möte')?fmt(S.events.find(e=>e.type==='möte').date):'')+'. /'+S.team.leader;
+  if(/benskydd|kläder|ha på|skor/.test(q))a='Ja, benskydd alltid, även på träning. I övrigt fotbollsskor, vattenflaska och kläder efter väder. /'+S.team.leader;
+  if(/cup/.test(q)){const m=S.events.find(e=>e.type==='möte');a='Vi planerar en cup i juni. Det tas upp på föräldramötet'+(m?' '+fmt(m.date):'')+'. /'+S.team.leader}
   if(/parker/.test(q))a='Parkering finns bakom ishallen. /'+S.team.leader;
-  $('#qa'+i).value=a;toast('Förslag från lagets info – prototyp')}
+  $('#qa'+i).value=a;toast('Förslag utifrån lagets info')}
 function toggleQM(i,on){const q=S.questions.find(x=>x.id===i);q.meeting=on;if(on)addMeeting('Fråga: '+q.q);else save()}
 function addMeeting(t){S.meeting.push(t);save();toast('Tillagd på föräldramötet');if(view==='foraldrar')render()}
-function addPlayer(){openModal(`<h2>Ny spelare</h2><label>Spelarens förnamn</label><input id="pn"><label>Förälder</label><input id="pp"><label>Telefon</label><input id="pte" type="tel"><div style="margin-top:12px"><button class="btn" onclick="S.players.push({n:$('#pn').value,p:$('#pp').value,tel:$('#pte').value,photo:false,paid:false});save();closeModal();render()">Spara</button></div>`)}
+function addPlayer(){openModal(`${sheetHead('Ny spelare')}<label>Spelarens förnamn</label><input id="pn"><label>Förälder</label><input id="pp"><label>Telefon</label><input id="pte" type="tel"><button class="btn block" style="margin-top:20px" onclick="S.players.push({n:$('#pn').value,p:$('#pp').value,tel:$('#pte').value,photo:false,paid:false});save();closeModal();render()">Spara</button>`)}
 
 /* ---------- Kassa ---------- */
 const WHERE=['Lagkonto','Föreningens konto','Swish','Kontanter'];
 R.kassa=()=>{const bal=S.cash.reduce((a,c)=>a+c.amt,0);const inn=S.cash.filter(c=>c.amt>0).reduce((a,c)=>a+c.amt,0);const ut=-S.cash.filter(c=>c.amt<0).reduce((a,c)=>a+c.amt,0);
   const paid=S.players.filter(p=>p.paid).length;
-  return `<h2>Lagkassan</h2>
-  <div class="card"><div class="muted">Saldo totalt</div><div class="score money">${kr(bal)}</div><div class="muted">In ${kr(inn)} · Ut ${kr(ut)}</div>
-  <div class="grid2" style="margin-top:10px">${WHERE.map(w=>`<div><div class="muted">${w}</div><b class="money">${kr(S.cash.filter(c=>c.where===w).reduce((a,c)=>a+c.amt,0))}</b></div>`).join('')}</div></div>
-  <div class="card"><div class="row between"><h3>Avgifter</h3><span class="muted">${paid}/${S.players.length} betalt</span></div><div class="bar"><i style="width:${paid/S.players.length*100}%"></i></div>
-  <div class="muted" style="margin-top:6px">Saknas: ${S.players.filter(p=>!p.paid).map(p=>esc(p.n)).join(', ')||'ingen 🎉'}</div><button class="btn small ghost" style="margin-top:8px" onclick="openTemplate('avgift')">Skicka påminnelse</button></div>
-  <div class="card"><h3>Ny post</h3><div class="grid2"><input id="ct" placeholder="Vad?"><input id="ca" type="number" placeholder="Belopp (minus = utgift)"></div>
+  return `${pageHead('Lagkassa')}
+  <div class="card"><div class="muted">Saldo</div><div class="big money" style="font-size:36px">${kr(bal)}</div><div class="row" style="gap:16px;margin-top:2px"><span class="muted">In <b style="color:var(--green)">${kr(inn)}</b></span><span class="muted">Ut <b style="color:var(--ink)">${kr(ut)}</b></span></div></div>
+  <div class="stats">${WHERE.map(w=>`<div class="stat"><div class="muted">${w}</div><div style="font-weight:650;font-size:17px" class="money">${kr(S.cash.filter(c=>c.where===w).reduce((a,c)=>a+c.amt,0))}</div></div>`).join('')}</div>
+  <div class="card" style="margin-top:12px"><div class="row between"><b>Avgifter</b><span class="muted">${paid} av ${S.players.length} har betalat</span></div><div class="bar"><i style="width:${paid/S.players.length*100}%"></i></div>
+  <div class="row between"><span class="muted">${S.players.filter(p=>!p.paid).map(p=>esc(p.n)).join(', ')||'Alla har betalat'}</span>${paid<S.players.length?`<button class="btn ghost small" onclick="openTemplate('avgift')">Påminn</button>`:''}</div></div>
+  <div class="sec"><h3>Ny post</h3></div>
+  <div class="card"><input id="ct" placeholder="Vad gäller det?"><div class="grid2" style="margin-top:8px"><input id="ca" type="number" inputmode="decimal" placeholder="Belopp"><select id="cd"><option value="1">Inbetalning</option><option value="-1">Utgift</option></select></div>
   <div class="grid2" style="margin-top:8px"><select id="cw">${WHERE.map(w=>`<option>${w}</option>`).join('')}</select><select id="cc">${['Avgift','Kiosk','Försäljning','Sponsor','Material','Cup','Aktivitet','Övrigt'].map(w=>`<option>${w}</option>`).join('')}</select></div>
-  <div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn" onclick="addCash()">Lägg till</button><button class="btn ghost small" onclick="toast('I riktiga appen: fota kvittot – AI läser belopp och datum')">📸 Fota kvitto</button></div></div>
-  <div class="card"><div class="row between"><h3>Händelser</h3><button class="btn small ghost" onclick="exportCsv()">Exportera CSV</button></div><div class="list">
-  ${S.cash.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>`<div class="row between"><div><b>${esc(c.text)}</b><div class="muted">${fmt(c.date)} · ${esc(c.where)} · ${esc(c.cat)}</div></div><span class="money" style="color:${c.amt<0?'var(--red)':'var(--green)'}">${c.amt>0?'+':''}${kr(c.amt)}</span></div>`).join('')}</div></div>`};
-function addCash(){const a=+$('#ca').value;if(!$('#ct').value||!a)return toast('Fyll i text och belopp');S.cash.push({id:id(),date:iso(today),text:$('#ct').value,amt:a,where:$('#cw').value,cat:$('#cc').value});save();render()}
+  <div class="row wrap" style="margin-top:12px"><button class="btn" onclick="addCash()">Lägg till</button><button class="btn ghost small" onclick="toast('I den färdiga appen fotar du kvittot och AI läser av belopp och datum')">${ic('camera','s')}Fota kvitto</button></div></div>
+  <div class="sec"><h3>Historik</h3><button class="btn text small" onclick="exportCsv()">${ic('download','s')}Exportera</button></div>
+  <div class="card flush">${S.cash.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>`<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(c.text)}</div><div class="muted">${fmt(c.date)} · ${esc(c.where)} · ${esc(c.cat)}</div></div><span class="money" style="font-weight:650;color:${c.amt<0?'var(--ink)':'var(--green)'}">${c.amt>0?'+':'−'}${kr(Math.abs(c.amt))}</span></div>`).join('')}</div>`};
+function addCash(){const a=Math.abs(+$('#ca').value)*(+$('#cd').value);if(!$('#ct').value||!a)return toast('Fyll i text och belopp');S.cash.push({id:id(),date:iso(today),text:$('#ct').value,amt:a,where:$('#cw').value,cat:$('#cc').value});save();render();toast('Post tillagd')}
 function exportCsv(){const rows=[['Datum','Text','Belopp','Var','Kategori'],...S.cash.map(c=>[c.date,c.text,c.amt,c.where,c.cat])];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'}));a.download='lagkassa.csv';a.click()}
 
-/* ---------- SoMe ---------- */
-const POSTS=[['Matchdag','Idag spelar vi!','Klipp: uppvärmning'],['Resultat','Slutresultat','Bild: lagbild'],['Målklipp','MÅL!','Klipp: målet (AI hittar)'],['Veckans höjdpunkter','Veckan i bilder','3–4 klipp'],['Träningsglimt','Träning','Klipp: övning'],['Veckans övning','Veckans övning','Klipp + förklaring'],['Laget','Vi är laget','Bild: lagbild'],['Ledarna','Våra ledare','Bilder: ledare'],['Cup-start','Nu kör vi cup!','Klipp: ankomst'],['Cup-sammanfattning','Cup-helgen','5–6 klipp'],['Tack sponsor','Tack!','Sponsorns logga'],['Inställt','Inställt','Infokort'],['Säsongsstart','Ny säsong','Klipp: första träningen'],['Säsongsavslutning','Tack för säsongen','Bästa klippen'],['Kiosk','Kom och handla!','Bild: kiosken'],['Födelsedag','Grattis!','Bild (bara förnamn)'],['Fair play','Fair play','Klipp: handskakning'],['Tack föräldrar','Tack alla föräldrar','Bilder: funktionärer'],['Nästa match','Snart match','Nedräkning'],['Före/efter','Så har vi växt','2 klipp: då & nu']];
+/* ---------- Sociala medier ---------- */
+const POSTS=[['Matchdag','Idag spelar vi','Klipp: uppvärmning'],['Resultat','Slutresultat','Bild: lagbild'],['Målklipp','Mål!','Klipp: målet (AI hittar)'],['Veckans höjdpunkter','Veckan i bilder','3–4 klipp'],['Träningsglimt','Träning','Klipp: övning'],['Veckans övning','Veckans övning','Klipp + förklaring'],['Laget','Vi är laget','Bild: lagbild'],['Ledarna','Våra ledare','Bilder: ledare'],['Cupstart','Nu kör vi cup','Klipp: ankomst'],['Cupsammanfattning','Cuphelgen','5–6 klipp'],['Tack sponsor','Tack!','Sponsorns logga'],['Inställt','Inställt','Infokort'],['Säsongsstart','Ny säsong','Klipp: första träningen'],['Säsongsavslutning','Tack för säsongen','Bästa klippen'],['Kiosk','Kom och handla','Bild: kiosken'],['Födelsedag','Grattis','Bild (bara förnamn)'],['Fair play','Fair play','Klipp: handskakning'],['Tack föräldrar','Tack alla föräldrar','Bilder: funktionärer'],['Nästa match','Snart match','Nedräkning'],['Före och efter','Så har vi växt','2 klipp: då och nu']];
 R.some=()=>{const nophoto=S.players.filter(p=>!p.photo);
-  return `<h2>Sociala medier</h2>
-  <div class="card"><div class="row between"><h3>Varumärkeskit</h3><button class="btn small ghost" onclick="openSettings()">Ändra</button></div>
-  <div class="row"><span class="logo" style="width:40px;height:40px;border-radius:50%;background:${S.team.color2};color:${S.team.color};display:grid;place-items:center;font-weight:800">${esc(S.team.short)}</span>
-  <span style="width:28px;height:28px;border-radius:6px;background:${S.team.color}"></span><span style="width:28px;height:28px;border-radius:6px;background:${S.team.color2}"></span><span class="muted">${esc(S.team.name)}</span></div></div>
-  ${nophoto.length?`<div class="card" style="border-color:var(--red)"><b style="color:var(--red)">Bildsamtycke saknas:</b> ${nophoto.map(p=>esc(p.n)).join(', ')}. Undvik att de syns i inlägg.</div>`:''}
-  <div class="muted" style="margin-bottom:8px">${POSTS.length} mallar. Tryck på en mall för att fylla i.</div>
+  return `${pageHead('Sociala medier','Välj en mall. Lagets logga och färger läggs på automatiskt.')}
+  <div class="card li" style="padding:14px 16px" onclick="openSettings()"><span class="badge">${esc(S.team.short)}</span><div class="grow"><div class="t">Lagets profil</div><div class="row" style="gap:6px;margin-top:4px"><span style="width:18px;height:18px;border-radius:5px;background:${S.team.color}"></span><span style="width:18px;height:18px;border-radius:5px;background:${S.team.color2}"></span><span class="muted">${esc(S.team.name)}</span></div></div><span class="chev">${ic('right','s')}</span></div>
+  ${nophoto.length?`<div class="card alert">${ic('camera')}<div><b>Bildsamtycke saknas</b><br>${nophoto.map(p=>esc(p.n)).join(', ')} ska inte synas i inlägg.</div></div>`:''}
+  <div class="sec"><h3>${POSTS.length} mallar</h3></div>
   <div class="tpl">${POSTS.map((p,i)=>`<div class="post" onclick="openPost(${i})"><div class="row between"><span class="lg">${esc(S.team.short)}</span><span class="n">${esc(p[0])}</span></div><div class="slot">${esc(p[2])}</div><div class="t">${esc(p[1])}</div></div>`).join('')}</div>`};
 function openPost(i){const p=POSTS[i];const m=upcoming().find(e=>e.type==='match');
-  const cap=`${p[1]} ⚽ ${m&&/Match|Nästa/.test(p[0])?m.title+' '+fmt(m.date)+' kl '+m.time+' 📍 '+m.place:''}\n\n#${S.team.club.replace(/\s/g,'')} #barnfotboll #${S.team.age}`;
-  openModal(`<h2>${esc(p[0])}</h2><div class="row" style="align-items:flex-start;gap:14px;flex-wrap:wrap"><div class="post" style="width:180px;cursor:default"><div class="row between"><span class="lg">${esc(S.team.short)}</span><span class="n">${esc(S.team.age)}</span></div><div class="slot">${esc(p[2])}</div><div class="t" id="pt2">${esc(p[1])}</div></div>
-  <div style="flex:1;min-width:200px"><label>Rubrik</label><input value="${esc(p[1])}" oninput="$('#pt2').textContent=this.value"><label>Klipp</label><input type="file" accept="video/*,image/*" multiple onchange="toast(this.files.length+' fil(er) vald – AI klipper i riktiga appen')">
-  <label>Bildtext (förslag)</label><textarea>${esc(cap)}</textarea></div></div>
-  <div class="muted" style="margin-top:10px">Riktiga appen: AI väljer bästa sekunderna ur klippen, lägger på mallens grafik i lagets färger och exporterar en färdig reel (9:16).</div>`)}
+  const cap=`${p[1]}${m&&/Match|Nästa/.test(p[0])?'. '+m.title+' '+fmt(m.date)+' kl '+m.time+', '+m.place:''}\n\n#${S.team.club.replace(/\s/g,'')} #barnfotboll #${S.team.age}`;
+  openModal(`${sheetHead(esc(p[0]))}<div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:10px"><div class="post" style="width:170px;cursor:default"><div class="row between"><span class="lg">${esc(S.team.short)}</span><span class="n">${esc(S.team.age)}</span></div><div class="slot">${esc(p[2])}</div><div class="t" id="pt2">${esc(p[1])}</div></div>
+  <div style="flex:1;min-width:200px"><label style="margin-top:0">Rubrik</label><input value="${esc(p[1])}" oninput="$('#pt2').textContent=this.value"><label>Klipp eller bilder</label><input type="file" accept="video/*,image/*" multiple onchange="toast(this.files.length+' filer valda. AI klipper i den färdiga appen.')">
+  <label>Bildtext</label><textarea>${esc(cap)}</textarea></div></div>
+  <div class="muted" style="margin-top:14px">I den färdiga appen väljer AI de bästa sekunderna ur klippen, lägger på mallens grafik och exporterar en färdig reel.</div>`)}
 
 /* ---------- Inställningar ---------- */
 function openSettings(){const T=S.team;
-  openModal(`<h2>Laginställningar</h2><label>Lagnamn</label><input id="sn" value="${esc(T.name)}"><div class="grid2"><div><label>Förkortning (logga)</label><input id="ss" maxlength="4" value="${esc(T.short)}"></div><div><label>Ditt namn</label><input id="sl" value="${esc(T.leader)}"></div></div>
+  openModal(`${sheetHead('Laginställningar')}<label>Lagnamn</label><input id="sn" value="${esc(T.name)}"><div class="grid2"><div><label>Förkortning</label><input id="ss" maxlength="4" value="${esc(T.short)}"></div><div><label>Ditt namn</label><input id="sl" value="${esc(T.leader)}"></div></div>
   <div class="grid2"><div><label>Ålder</label><input id="sa" value="${esc(T.age)}"></div><div><label>Spelform</label><select id="sf">${['3 mot 3','5 mot 5','7 mot 7','9 mot 9','11 mot 11'].map(x=>`<option ${T.format===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
-  <label>Hemmaplan</label><input id="sh" value="${esc(T.home)}"><div class="grid2"><div><label>Färg 1</label><input type="color" id="sc" value="${T.color}" style="height:44px"></div><div><label>Färg 2</label><input type="color" id="sc2" value="${T.color2}" style="height:44px"></div></div>
-  <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn" onclick="saveSettings()">Spara</button><button class="btn ghost" style="color:var(--red)" onclick="if(confirm('Återställa all exempeldata?')){S=seed();save();closeModal();render()}">Återställ exempeldata</button></div>`)}
+  <label>Hemmaplan</label><input id="sh" value="${esc(T.home)}"><div class="grid2"><div><label>Huvudfärg</label><input type="color" id="sc" value="${T.color}" style="height:46px;padding:4px"></div><div><label>Accentfärg</label><input type="color" id="sc2" value="${T.color2}" style="height:46px;padding:4px"></div></div>
+  <button class="btn block" style="margin-top:20px" onclick="saveSettings()">Spara</button>
+  <button class="btn danger block" style="margin-top:6px" onclick="if(confirm('Återställa all exempeldata?')){S=seed();save();closeModal();render()}">Återställ exempeldata</button>`)}
 function saveSettings(){Object.assign(S.team,{name:$('#sn').value,short:$('#ss').value,leader:$('#sl').value,age:$('#sa').value,format:$('#sf').value,home:$('#sh').value,color:$('#sc').value,color2:$('#sc2').value});save();closeModal();render()}
 
 render();
