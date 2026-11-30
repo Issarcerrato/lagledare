@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
 <title>Lagledaren</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f6f6f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lagledaren">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/html2canvas.min.js"></script>
@@ -496,7 +504,7 @@ R.mer=()=>{const q=S.questions.filter(q=>!q.a).length,unpaid=S.players.filter(p=
    ${row('star','Spelarprofiler','Positiv profil som PDF till familjen',"go('profil')")}
    ${row('image','Sociala medier','Mallar för inlägg och reels',"go('some')")}
   </div>
-  <div class="card flush">${row('gear','Laginställningar','Namn, färger, spelform och hemmaplan','openSettings()')}</div>`};
+  <div class="card flush">${isApp()?'':row('download','Lägg till på hemskärmen','Öppna Lagledaren som en app från mobilen','openInstall()')}${row('gear','Laginställningar','Namn, färger, spelform och hemmaplan','openSettings()')}</div>`};
 
 /* ---------- Föräldrar ---------- */
 let fTab='fragor';
@@ -948,6 +956,22 @@ function openSettings(){const T=S.team;
   <button class="btn block" style="margin-top:20px" onclick="saveSettings()">Spara</button>
   <button class="btn danger block" style="margin-top:6px" onclick="if(confirm('Återställa all exempeldata?')){S=seed();save();closeModal();render()}">Återställ exempeldata</button>`)}
 function saveSettings(){Object.assign(S.team,{name:$('#sn').value,short:$('#ss').value,leader:$('#sl').value,age:$('#sa').value,format:$('#sf').value,home:$('#sh').value,color:$('#sc').value,color2:$('#sc2').value});save();closeModal();render()}
+
+/* ---------- Hemskärm (PWA) ---------- */
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{installEvt=null;if(view==='mer')render()});
+function isApp(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
+function openInstall(){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const step=(n,t)=>`<div class="row" style="gap:12px;align-items:flex-start;margin:12px 0"><span class="badge" style="width:28px;height:28px;border-radius:50%;font-size:13px">${n}</span><div style="padding-top:3px">${t}</div></div>`;
+  let body;
+  if(installEvt) body=`<p class="muted">Lagledaren läggs som en ikon bland dina andra appar och öppnas i helskärm.</p><button class="btn block" style="margin-top:14px" onclick="doInstall()">${ic('download','s')} Lägg till på hemskärmen</button>`;
+  else if(ios) body=step(1,'Öppna sidan i <b>Safari</b>.')+step(2,'Tryck på <b>Dela</b>-knappen (fyrkanten med pilen uppåt).')+step(3,'Välj <b>Lägg till på hemskärmen</b> och tryck <b>Lägg till</b>.');
+  else body=step(1,'Öppna sidan i <b>Chrome</b>.')+step(2,'Tryck på menyn <b>⋮</b> uppe till höger.')+step(3,'Välj <b>Installera app</b> eller <b>Lägg till på startskärmen</b>.');
+  openModal(sheetHead('Lägg till på hemskärmen','Då ligger Lagledaren bland dina andra appar')+body+`<p class="muted" style="font-size:13px;margin-top:16px">Din data sparas bara i telefonen. På iPhone har hemskärmsappen en egen lagring, så det du redan lagt in i Safari följer inte med. Använd appen från ikonen från och med nu.</p>`)}
+async function doInstall(){if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;closeModal();render()}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 render();
 </script>
