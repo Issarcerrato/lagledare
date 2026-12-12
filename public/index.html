@@ -407,7 +407,7 @@ R.matcher=()=>{const Pr=S.profile;
   const card=a=>`<div class="card" style="${a.score<50?'opacity:.65':''}">
     <div class="row between"><div><div style="font-weight:650;font-size:16px">${esc(a.team||'Okänt lag')}</div><div class="muted">${a.date?fmt(a.date):'Datum saknas'}${a.time?' · '+a.time:''} · ${esc(a.place||'Plats saknas')}${a.km!=null?' ('+a.km+' km)':''}</div></div>
     <div style="text-align:right"><div style="font-size:20px;font-weight:700;color:${a.score>=70?'var(--green)':a.score>=50?'var(--amber)':'var(--muted)'}">${a.score}%</div><div class="muted" style="font-size:11.5px">matchning</div></div></div>
-    <div class="row wrap" style="gap:6px;margin:12px 0">${a.reasons.map(r=>pill(ic(r[0]?'check':'x','s')+esc(r[1]),r[0]?'grey':'red')).join('')}</div>
+    <div class="row wrap" style="gap:6px;margin:12px 0">${a.reasons.map(r=>pill(ic(r[0]?'check':'x','s')+esc(r[1]),r[0]?'grey':'red')).join('')}${(a.info||[]).map(x=>pill(esc(x),'blue')).join('')}</div>
     <details><summary class="muted" style="font-size:13px">Visa annonsen</summary><pre class="msg">${esc(a.raw)}</pre></details>
     <div class="row wrap" style="margin-top:12px">${a.replied?pill(ic('check','s')+'Svar skickat'):`<button class="btn wa small" onclick="replyAd(${a.id})">${ic('chat','s')}Svara</button>`}
     ${a.replied&&!a.booked?`<button class="btn small" onclick="bookAd(${a.id})">Bekräftad, boka in</button>`:''}${a.booked?pill('Inbokad','blue'):''}
@@ -433,19 +433,52 @@ function saveProfile(){const Pr=S.profile;Pr.days=[...document.querySelectorAll(
   S.inbox.forEach(a=>Object.assign(a,score(a)));save();closeModal();render()}
 
 /* Prototyp-"AI": regelbaserad tolkning. I riktiga appen ersätts parseAd() av ett anrop till Claude. */
-function parseAd(raw){
+const MONS=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const RX_WD=/\b(mån|tis|ons|tors?|fre|lör|sön)(dag(en)?)?\b/;
+const RX_DM=/\b(\d{1,2})\/(\d{1,2})\b/;
+const RX_DMON=/\b(\d{1,2})\s*(jan|feb|mars?|apr|maj|juni?|juli?|aug|sept?|okt|nov|dec)[a-zåäö]*\.?/;
+function nextDate(d,m){let dt=new Date(today.getFullYear(),m,d);if(dt<addDays(today,-1))dt=new Date(today.getFullYear()+1,m,d);return iso(dt)}
+function findDate(t){let d=t.match(RX_DM);if(d&&+d[2]>=1&&+d[2]<=12)return nextDate(+d[1],+d[2]-1);
+  d=t.match(RX_DMON);if(d)return nextDate(+d[1],MONS.findIndex(m=>d[2].startsWith(m)));
+  const w=t.match(RX_WD);if(w){const i=DOW.findIndex(x=>w[1].startsWith(x));if(i>=0)return iso(nextDow(i))}return ''}
+const hasDate=l=>RX_DM.test(l)||RX_DMON.test(l);
+/* Delar upp inklistrad text i annonser: WhatsApp-rubriker, annars en ny annons vid varje hälsning */
+function splitAds(raw){
+  const H=/^(?:\[[^\]\n]{6,30}\]\s*|\d{1,4}[\/.-]\d{1,2}[\/.-]\d{1,4},?\s+\d{1,2}:\d{2}\s*-\s*)([^:\n]{1,40}):\s?/;
+  const lines=raw.replace(/\r/g,'').split('\n'),ads=[];let cur=null;
+  const anyHead=lines.some(l=>H.test(l));
+  lines.forEach(l=>{const h=l.match(H);
+    if(h){cur={from:h[1].trim(),lines:[l.replace(H,'')]};ads.push(cur)}
+    else if(!anyHead&&/^\s*(hej|hejsan|tjena|tja|hallå)\b/i.test(l)&&cur&&cur.lines.some(x=>x.trim())){cur={from:'',lines:[l]};ads.push(cur)}
+    else{if(!cur){cur={from:'',lines:[]};ads.push(cur)}cur.lines.push(l)}});
+  return ads.map(a=>({from:a.from,text:a.lines.join('\n').trim()})).filter(a=>a.text)}
+/* En annons kan erbjuda flera matcher: en per rad med datum */
+function splitMatches(text){const L=text.split('\n');const idx=L.map((l,i)=>hasDate(l.toLowerCase())?i:-1).filter(i=>i>=0);
+  if(idx.length<2)return[text];const head=L.slice(0,idx[0]).join('\n');
+  return idx.map((s,k)=>head+'\n'+L.slice(s,idx[k+1]??L.length).join('\n'))}
+function parseAd(raw,from=''){
   const t=raw.toLowerCase(), a={raw};
-  const team=raw.match(/\b([A-ZÅÄÖ][\wåäö]+\s+(?:BK|FF|IF|IK|FK|SK|AIK|IFK|BoIS|FC|BP))\b/);a.team=team?team[1]:'';
+  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+  const sk=lines.map(l=>l.match(/^(?:hej[!,.]?\s*)?(.{2,40}?)\s+söker\b/i)).find(Boolean);
+  const team=raw.match(/\b([A-ZÅÄÖ][\wåäö]+\s+(?:BK|FF|IF|IK|FK|SK|AIK|IFK|BoIS|FC|BP))\b/);a.team=sk?sk[1].replace(/^vi\s+/i,''):team?team[1]:'';
   const age=raw.match(/\b([PF])\s?(20)?(\d{2})\b/);if(age)a.age=age[1]+'20'+age[3];
-  const f=t.match(/(\d{1,2})\s?(?:mot|v|vs)\s?(\d{1,2})/);if(f)a.format=f[1]+' mot '+f[2];
-  const d=t.match(/(\d{1,2})\/(\d{1,2})/);if(d){let y=today.getFullYear();let dt=new Date(y,+d[2]-1,+d[1]);if(dt<today)dt=new Date(y+1,+d[2]-1,+d[1]);a.date=iso(dt)}
-  else{const w=DOW.findIndex(x=>new RegExp('\\b'+x).test(t));if(w>=0)a.date=iso(nextDow(w))}
-  const tm=t.match(/(?:kl\.?\s*)?\b(\d{1,2})[:.](\d{2})\b/);if(tm)a.time=tm[1].padStart(2,'0')+':'+tm[2];
-  const pl=Object.keys(S.places).find(p=>t.includes(p.replace('vallen','')));if(pl){a.place=pl[0].toUpperCase()+pl.slice(1);a.km=S.places[pl]}
-  const pv=raw.match(/\b(?:på|i)\s+([A-ZÅÄÖ][\wåäö]+)/);if(pv&&!a.place)a.place=pv[1];
-  a.level=/stark|bra nivå|hög/.test(t)?'stark':/svag|nybörj|lätt/.test(t)?'svag':/medel|mellan/.test(t)?'medel':'';
-  const tel=raw.match(/(?:\+46|0)\s?7[\d\s-]{7,11}\d/);a.tel=tel?tel[0].replace(/[\s-]/g,''):'';
-  const name=raw.match(/(?:\/|hör av er till|kontakt:?)\s*([A-ZÅÄÖ][a-zåäö]+)/i)||raw.match(/\b([A-ZÅÄÖ][a-zåäö]+)\s+(?:\+46|0)7/);a.contact=name?name[1]:'';
+  const f=t.match(/(\d{1,2})\s?(?:mot|v|vs|-)\s?(\d{1,2})\b/);if(f&&+f[1]===+f[2])a.format=f[1]+' mot '+f[2];
+  a.date=findDate(t);
+  const tm=t.match(/(?:kl\.?\s*)?\b([01]?\d|2[0-3])[:.]([0-5]\d)\b(?!\s*min)/);if(tm)a.time=tm[1].padStart(2,'0')+':'+tm[2];
+  const pin=lines.find(l=>l.includes('📍'));
+  const strip=l=>l.replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu,'').replace(RX_DM,'').replace(new RegExp(RX_DMON.source,'i'),'').replace(/\b(mån|tis|ons|tors?|fre|lör|sön)dag(en)?\b/i,'').replace(/(matchstart|avspark)?\s*(kl\.?)?\s*\b\d{1,2}[:.]\d{2}\b/i,'').replace(/^[\s,.:-]+|[\s,.:-]+$/g,'');
+  const placeLine=pin?strip(pin):(lines.map(strip).find(l=>/(hall(en)?|vallen|aktivitetshus|arena|\bip\b|planen|skolan|gymnastiksal|konstgräs|gräs)\b/i.test(l)&&l.length<45)||'');
+  const pl=Object.keys(S.places).find(p=>t.includes(p.replace('vallen','')));
+  if(placeLine)a.place=placeLine;if(pl){if(!a.place)a.place=pl[0].toUpperCase()+pl.slice(1);a.km=S.places[pl]}
+  if(!a.place){const pv=raw.match(/\b(?:på|i)\s+([A-ZÅÄÖ][\wåäö]+)/);if(pv)a.place=pv[1]}
+  const lv=(t.match(/niv[åa][\s:]*([a-zåäö+\/ ]{3,20})/)||[])[1]||t;
+  a.level=/stark|hög|svår/.test(lv)?'stark':/medel|mellan/.test(lv)?'medel':/svag|nybörj|lätt/.test(lv)?'svag':'';
+  a.info=[];if(/futsal/.test(t))a.info.push('Futsal');
+  if(/vi dömer|vi (ordnar|fixar|står för|har).{0,25}(döm|domare)/.test(t))a.info.push('De ordnar domare');
+  else if(/motståndar\w*.{0,25}domare|ni (dömer|står för domare)|ta med domare/.test(t))a.info.push('Ni ordnar domare');
+  const per=t.match(/(\d)\s?x\s?(\d{1,2})\s?min/);if(per)a.info.push(per[1]+'×'+per[2]+' min');
+  const tel=(raw+' '+from).match(/(?:\+46|0)\s?7[\d\s-]{7,11}\d/);a.tel=tel?tel[0].replace(/[\s-]/g,''):'';
+  const name=raw.match(/(?:^|\s)\/\s*([A-ZÅÄÖ][a-zåäö]+)\b/)||raw.match(/(?:hör av er till|kontakta|kontakt:?)\s*([A-ZÅÄÖ][a-zåäö]+)/i)||raw.match(/\b([A-ZÅÄÖ][a-zåäö]+)\s+(?:\+46|0)7/)||(from&&!/^\+?\d/.test(from)?[0,from.split(/\s+/)[0].replace(/^~/,'')]:null);a.contact=name?name[1]:'';
   return Object.assign(a,score(a));
 }
 function score(a){const Pr=S.profile,r=[];let s=0;
@@ -460,12 +493,11 @@ function score(a){const Pr=S.profile,r=[];let s=0;
   if(r.some(x=>!x[0]&&!/^nivå|^kl /.test(x[1])))s=Math.min(s,45);
   return{score:Math.min(100,s),reasons:r}}
 function parseAds(){const raw=$('#ad').value.trim();if(!raw)return toast('Klistra in minst en annons');
-  const parts=raw.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
-  parts.forEach(p=>S.inbox.push({id:id(),...parseAd(p)}));save();render();toast(parts.length+' annonser tolkade')}
+  let n=0;splitAds(raw).forEach(ad=>splitMatches(ad.text).forEach(p=>{S.inbox.push({id:id(),...parseAd(p,ad.from)});n++}));save();render();toast(n===1?'1 match tolkad':n+' matcher tolkade')}
 function replyAd(i){const a=S.inbox.find(x=>x.id===i);
-  const txt=`Hej${a.contact?' '+a.contact:''}! Jag är lagledare för ${S.team.name} (${S.team.format}). Vi skulle gärna möta er${a.date?' '+fmt(a.date):''}${a.time?' kl '+a.time:''}${a.place?' i '+a.place:''}. Vi är ett lag på ${S.profile.level}nivå. Passar det? Hälsningar ${S.team.leader}`;
+  const txt=`Hej${a.contact?' '+a.contact:''}! Jag är lagledare för ${S.team.name} (${S.team.format}). Vi skulle gärna möta er${a.date?' '+fmt(a.date):''}${a.time?' kl '+a.time:''}${a.place?' i '+a.place:''}. Vi är ett lag på ${({svag:'lätt',medel:'medel',stark:'hög'})[S.profile.level]||S.profile.level} nivå. Passar det? Hälsningar ${S.team.leader}`;
   openModal(`${sheetHead('Svara '+esc(a.team||'laget'),'WhatsApp öppnas med texten ifylld. Du trycker bara Skicka.')}<textarea id="rt" style="min-height:150px;margin-top:10px">${esc(txt)}</textarea>
-  <div style="display:grid;gap:8px;margin-top:14px">${a.tel?`<a class="btn wa block" target="_blank" rel="noopener" href="#" onclick="this.href=waLink('${a.tel}',$('#rt').value);markReplied(${a.id})">${ic('chat','s')}Öppna i WhatsApp</a>`:'<div class="muted">Inget telefonnummer hittades i annonsen.</div>'}
+  <div style="display:grid;gap:8px;margin-top:14px">${a.tel?`<a class="btn wa block" target="_blank" rel="noopener" href="#" onclick="this.href=waLink('${a.tel}',$('#rt').value);markReplied(${a.id})">${ic('chat','s')}Öppna i WhatsApp</a>`:`<input id="rtel" type="tel" inputmode="tel" placeholder="Telefonnummer (finns på avsändarens profil)"><a class="btn wa block" target="_blank" rel="noopener" href="#" onclick="const n=$('#rtel').value.replace(/[^\d+]/g,'');if(n.length<8){toast('Skriv in telefonnumret först');return false}S.inbox.find(x=>x.id===${a.id}).tel=n;this.href=waLink(n,$('#rt').value);markReplied(${a.id})">${ic('chat','s')}Öppna i WhatsApp</a>`}
   <button class="btn ghost block" onclick="copy($('#rt').value);markReplied(${a.id})">${ic('copy','s')}Kopiera text</button></div>`)}
 function markReplied(i){const a=S.inbox.find(x=>x.id===i);a.replied=true;save();setTimeout(()=>{closeModal();render()},300)}
 function bookAd(i){const a=S.inbox.find(x=>x.id===i);a.booked=true;
