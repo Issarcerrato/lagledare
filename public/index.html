@@ -21,7 +21,7 @@
   --bg:#f6f6f3; --card:#fff; --ink:#111814; --ink2:#3d4a43; --muted:#77837c; --line:#ebede8; --hover:#f2f3ef;
   --green:#127a3e; --green-soft:#e8f4ec; --amber:#a86400; --amber-soft:#fdf1df;
   --red:#b3261e; --red-soft:#fcebe9; --blue:#2058b8; --blue-soft:#e9effa; --violet:#6a3fb5; --violet-soft:#f0eafa;
-  --team:#127a3e; --team2:#f5c400;
+  --team:#127a3e; --team2:#f5c400; --brand:#127a3e; --brand-ink:#fff; --brand-soft:#e8f4ec;
   --r:16px; --shadow:0 1px 2px rgba(17,24,20,.04),0 4px 16px rgba(17,24,20,.04);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -37,7 +37,7 @@ header{background:rgba(246,246,243,.9);backdrop-filter:saturate(1.4) blur(12px);
 main{max-width:760px;margin:0 auto;padding:20px 16px}
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
 nav button{flex:1;max-width:96px;border:0;background:none;font-size:11px;font-weight:500;color:var(--muted);padding:6px 0 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border-radius:10px}
-nav button.on{color:var(--ink)} nav button.on svg.i{stroke-width:2.2;color:var(--green)}
+nav button.on{color:var(--ink)} nav button.on svg.i{stroke-width:2.2;color:var(--brand)}
 h1.page{font-size:26px;letter-spacing:-.4px;margin:0 0 4px;font-weight:700}
 .lead{color:var(--muted);margin:0 0 20px}
 h2{font-size:17px;margin:0 0 12px;font-weight:650;letter-spacing:-.1px}
@@ -53,7 +53,7 @@ h3{font-size:13px;margin:0 0 10px;font-weight:600;color:var(--muted);text-transf
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--green-soft);color:var(--green);font-weight:600;white-space:nowrap}
 .pill.amber{background:var(--amber-soft);color:var(--amber)} .pill.red{background:var(--red-soft);color:var(--red)}
 .pill.blue{background:var(--blue-soft);color:var(--blue)} .pill.violet{background:var(--violet-soft);color:var(--violet)} .pill.grey{background:var(--hover);color:var(--ink2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:11px 16px;font-weight:600;font-size:14.5px;background:var(--ink);color:#fff;cursor:pointer;text-decoration:none;transition:transform .08s,opacity .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:11px 16px;font-weight:600;font-size:14.5px;background:var(--brand);color:var(--brand-ink);cursor:pointer;text-decoration:none;transition:transform .08s,opacity .15s}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:var(--hover);color:var(--ink)} .btn.small{padding:8px 12px;font-size:13.5px;border-radius:10px}
 .btn.wa{background:#1fae54;color:#fff} .btn.block{width:100%}
@@ -103,13 +103,16 @@ pre.msg{white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:12p
 .stat{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
 .stat .muted{font-size:12.5px}
 .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin:0;cursor:pointer}
-.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.chk input{width:18px;height:18px;accent-color:var(--brand)}
 .days{display:flex;gap:6px;flex-wrap:wrap}
 .days label{margin:0}.days input{display:none}
 .days span{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--hover);font-size:13.5px;cursor:pointer;color:var(--ink2)}
-.days input:checked+span{background:var(--ink);color:#fff}
+.days input:checked+span{background:var(--brand);color:var(--brand-ink)}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
 .sp{height:8px}
+.badge.logo{background:#fff;padding:2px;box-shadow:inset 0 0 0 1px var(--line)}.badge img{width:100%;height:100%;object-fit:contain;display:block}
+.logoup{display:flex;align-items:center;gap:14px;margin-top:6px}.logoup .badge{width:64px;height:64px;border-radius:16px;font-size:18px}
+.swatch{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.swatch button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
 .wk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:14px}
 .wkd{background:var(--card);border-radius:12px;padding:9px 4px;text-align:center;box-shadow:var(--shadow);border:1.5px solid transparent}
 .wkd.half{border-color:var(--amber-soft)}.wkd.full{background:var(--green-soft);color:var(--green)}.wkd.full .muted{color:var(--green)}
@@ -216,9 +219,16 @@ function seedLists(){const d=n=>iso(addDays(today,-n));return[
   {id:9001,name:'Målvakt',kind:'tur',who:null,log:[{n:'Adam',d:d(21)},{n:'Ali',d:d(14)},{n:'Elias',d:d(7)}]},
   {id:9002,name:'Mål',kind:'antal',who:null,log:[{n:'Leo',d:d(14)},{n:'Leo',d:d(7)},{n:'Hugo',d:d(7)},{n:'Noah',d:d(7)},{n:'Theo',d:d(14)}]},
   {id:9003,name:'Tvätta matchställ',kind:'tur',who:null,log:[{n:'Oscar',d:d(7)}]}]}
+function seedLead(){const d=n=>iso(addDays(today,n));return{
+  goals:[{id:1,kind:'mal',text:'Alla spelar lika mycket över säsongen'},{id:2,kind:'mal',text:'Två matcher per helg under futsalsäsongen'},{id:3,kind:'mal',text:'Alla ska kunna en passningsfint och ett inlägg till våren'},
+    {id:4,kind:'riktlinje',text:'Vi toppar inte laget. Målvakt roterar enligt listan.'},{id:5,kind:'riktlinje',text:'Ledare pratar med barnen, inte om dem, vid sidlinjen'},{id:6,kind:'riktlinje',text:'Kallelse skickas senast tre dagar innan'}],
+  todos:[{id:1,text:'Svara på matchannonser',freq:'dag',last:''},{id:2,text:'Skicka kallelse till helgens matcher',freq:'vecka',last:''},{id:3,text:'Fyll på västar och bollar',freq:'manad',last:d(-40)},{id:4,text:'Beställ nya matchtröjor',freq:'en',last:''}],
+  meetings:[{id:1,date:d(-30),title:'Ledarmöte inför futsal',agenda:['Hur många matcher per helg','Grupper och nivåer','Inköp'],decisions:[{id:1,text:'Två grupper: Gul (medel) och Grön (lätt)'},{id:2,text:'Max 1 500 kr till nya västar och bollar'}],notes:''},
+    {id:2,date:d(45),title:'Ledarmöte inför våren',agenda:['Vad tränar vi i vår','Cup i juni?'],decisions:[],notes:''}]}}
 function seed(){return{
   team:{name:'IFK Exempel P2016',short:'IFK',club:'IFK Exempel',age:'P2016',format:'7 mot 7',home:'Exempelvallen',color:'#127a3e',color2:'#f5c400',leader:'Issar'},
-  profile:{days:['lör'],from:'09:00',to:'13:00',radius:25,where:'båda',level:'medel'},
+  profile:{days:['lör'],from:'09:00',to:'13:00',radius:25,where:'båda',level:'medel',groups:[{id:1,name:'Gul',level:'medel',per:1},{id:2,name:'Grön',level:'svag',per:1}]},
+  lead:seedLead(),
   places:{'exempelvallen':0,'solna':6,'sundbyberg':8,'bromma':9,'täby':18,'huddinge':19,'nacka':14,'järfälla':17,'södertälje':38,'uppsala':70,'vällingby':12,'kista':10,'tyresö':22},
   events:[
     {id:1,type:'träning',title:'Träning',date:iso(tue),time:'17:30',place:'Exempelvallen konstgräs',sent:true},
@@ -262,7 +272,7 @@ function seed(){return{
 }}
 let S; try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
 function migrate(){if(!S.lists)S.lists=seedLists();if(!S.myTpl)S.myTpl=[];if(!S.mods)S.mods={foraldrar:true,kassa:true,profil:true,some:false};
-  if(S.demo===undefined)S.demo=S.team.name==='IFK Exempel P2016';if(!S.profile.perWeekend)S.profile.perWeekend=2;if(!S.inbox)S.inbox=[];
+  if(S.demo===undefined)S.demo=S.team.name==='IFK Exempel P2016';if(!S.profile.perWeekend)S.profile.perWeekend=2;if(!S.lead)S.lead=S.demo?seedLead():{goals:[],todos:[],meetings:[]};if(!S.profile.groups)S.profile.groups=[{id:1,name:'Laget',level:S.profile.level||'medel',per:S.profile.perWeekend||2}];if(!S.inbox)S.inbox=[];
   S.inbox=S.inbox.filter(a=>a.booked?false:!a.date||a.date>=iso(today))}
 migrate();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -290,7 +300,7 @@ const P={
  clip:'<path d="M12 3.5v17M3.5 12h17" opacity=".0"/><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
  trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13"/>', pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
  star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
- clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>', minus:'<path d="M5 12h14"/>', paste:'<rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5V3.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3v.7M9 10h6M9 14h6"/>', undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', table:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M9.5 10v9.5"/>'
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>', minus:'<path d="M5 12h14"/>', flag:'<path d="M5 21V4.5M5 4.5h11l-2 4 2 4H5"/>', paste:'<rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5V3.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3v.7M9 10h6M9 14h6"/>', undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', table:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M9.5 10v9.5"/>'
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
@@ -315,13 +325,13 @@ const sheetHead=(t,sub)=>`<h2>${t}</h2>${sub?`<div class="muted" style="margin-b
 
 /* ---------- Navigation ---------- */
 const NAV=[['veckan','home','Översikt'],['kalender','cal','Kalender'],['matcher','ball','Matcher'],['meddelanden','send','Utskick'],['mer','more','Mer']];
-const SUB={listor:'Listor',foraldrar:'Föräldrar',kassa:'Lagkassa',some:'Sociala medier',profil:'Spelarprofiler'};
+const SUB={ledning:'Ledargruppen',listor:'Listor',foraldrar:'Föräldrar',kassa:'Lagkassa',some:'Sociala medier',profil:'Spelarprofiler'};
 let view='veckan';
 function back(){if(view==='listor'&&LS.open){LS.open=null;render();scrollTo(0,0)}else go('mer')}
 function go(v){if(v!=='matcher')MX.last=[];if(v==='listor'&&view!=='listor')LS.open=null;if(view==='profil'&&v!=='profil'){if(!spLeave())return;spReset(true);PP.step='list'}view=v;render();scrollTo(0,0)}
 function render(){
-  const r=document.documentElement.style;r.setProperty('--team',S.team.color);r.setProperty('--team2',S.team.color2);
-  $('#hTeam').textContent=S.team.name;$('#hLogo').textContent=S.team.short;$('#hSub').textContent=S.team.format+' · '+S.team.home;
+  applyTheme();
+  $('#hTeam').textContent=S.team.name;$('#hLogo').innerHTML=logoInner();$('#hLogo').classList.toggle('logo',!!S.team.logo);$('#hSub').textContent=S.team.format+' · '+S.team.home;
   $('#hSet').innerHTML=ic('gear');$('#hBack').innerHTML=ic('left');
   const sub=!!SUB[view];$('#hBack').style.display=sub?'grid':'none';$('#hLogo').style.display=sub?'none':'grid';
   $('#nav').innerHTML=NAV.map(([k,i,t])=>`<button class="${k===view||(sub&&k==='mer')?'on':''}" onclick="go('${k}')">${ic(i)}${t}</button>`).join('');
@@ -340,6 +350,8 @@ function todos(){
   const unpaid=S.mods.kassa?S.players.filter(p=>p.paid===false):[];if(unpaid.length)t.push(['amber',`${unpaid.length} obetalda avgifter`,unpaid.map(p=>p.n).join(', '),"go('kassa')"]);
   const q=S.mods.foraldrar?S.questions.filter(q=>!q.a).length:0;if(q)t.push(['blue',`Svara på ${q} frågor`,'Från föräldrar',"fTab='fragor';go('foraldrar')"]);
   const m=S.inbox.filter(a=>a.score>=70&&!a.replied).length;if(m)t.push(['green',`${m} matchförslag passar er`,'Svara innan någon annan gör det',"go('matcher')"]);
+  leadDue().slice(0,3).forEach(x=>t.push(['violet',x.text,FREQ[x.freq][1],"lTab='todo';go('ledning')"]));
+  const nm=S.lead.meetings.filter(m=>m.date>=iso(today)&&m.date<=iso(addDays(today,14))).sort((a,b)=>a.date.localeCompare(b.date))[0];if(nm)t.push(['blue',nm.title,fmt(nm.date)+' · '+nm.agenda.length+' punkter',`openMeeting(${nm.id})`]);
   const wa=S.inbox.filter(a=>a.replied&&!a.booked).length;if(wa)t.push(['blue',`${wa} väntar på svar`,'Boka in eller tacka nej',"go('matcher')"]);
   if(!S.demo&&(!S.lastBackup||S.lastBackup<iso(addDays(today,-30))))t.push(['amber','Spara en säkerhetskopia',S.lastBackup?'Senast '+fmt(S.lastBackup):'Du har inte sparat någon än','openBackup()']);
   return t;
@@ -420,7 +432,7 @@ R.matcher=()=>{const Pr=S.profile;
   const fresh=MX.last.map(i=>S.inbox.find(a=>a.id===i)).filter(Boolean);
   const list=S.inbox.filter(a=>!MX.last.includes(a.id)).sort((a,b)=>b.score-a.score);
   const wait=list.filter(a=>a.replied),open=list.filter(a=>!a.replied);const good=open.filter(a=>a.score>=70),rest=open.filter(a=>a.score<70);
-  const W=weekends(6),per=Pr.perWeekend||2;
+  const W=weekends(6),multi=groups().length>1;
   const card=a=>`<div class="card" style="${a.score<50?'opacity:.65':''}">
     <div class="row between"><div><div style="font-weight:650;font-size:16px">${esc(a.team||'Okänt lag')}</div><div class="muted">${a.date?fmt(a.date):'Datum saknas'}${a.time?' · '+a.time:''} · ${esc(a.place||'Plats saknas')}${a.km!=null?' ('+a.km+' km)':''}</div></div>
     <div style="text-align:right"><div style="font-size:20px;font-weight:700;color:${a.score>=70?'var(--green)':a.score>=50?'var(--amber)':'var(--muted)'}">${a.score}%</div><div class="muted" style="font-size:11.5px">matchning</div></div></div>
@@ -430,8 +442,8 @@ R.matcher=()=>{const Pr=S.profile;
     ${a.replied&&!a.booked?`<button class="btn small" onclick="bookAd(${a.id})">Bekräftad, boka in</button><button class="btn ghost small" onclick="declineAd(${a.id})">Tacka nej</button>`:''}
     <button class="btn text small" style="margin-left:auto" onclick="S.inbox=S.inbox.filter(x=>x.id!==${a.id});save();render()">Ta bort</button></div></div>`;
   return `${pageHead('Matcher','Klistra in annonser från WhatsApp-grupperna. Appen hittar de som passar er.')}
-  <div class="card li" style="padding:14px 16px" onclick="editProfile()"><span class="ico">${ic('list')}</span><div class="grow"><div class="t">Er matchprofil</div><div class="muted">${esc(S.team.age)} · ${esc(S.team.format)} · ${Pr.days.join(', ')} ${Pr.from}–${Pr.to} · nivå ${Pr.level} · ${Pr.perWeekend||2} per helg</div></div><span class="chev">${ic('right','s')}</span></div>
-  <div class="wk">${W.map(w=>{const d1=new Date(w.sat),d2=new Date(w.sun);return `<div class="wkd ${w.full?'full':w.n?'half':''}"><div class="muted" style="font-size:12px">${d1.getDate()}${d1.getMonth()!==d2.getMonth()?' '+MON[d1.getMonth()]:''}–${d2.getDate()} ${MON[d2.getMonth()]}</div><div style="font-weight:700;font-size:17px">${w.n}/${per}</div><div style="font-size:11.5px" class="muted">${w.full?'Klart':w.pend?w.pend+' väntar':'Söker'}</div></div>`}).join('')}</div>
+  <div class="card li" style="padding:14px 16px" onclick="editProfile()"><span class="ico">${ic('list')}</span><div class="grow"><div class="t">Er matchprofil</div><div class="muted">${esc(S.team.age)} · ${esc(S.team.format)} · ${Pr.days.join(', ')} · ${Pr.groups.map(g=>(Pr.groups.length>1?esc(g.name)+' ':'')+LVL[g.level].toLowerCase()+' '+g.per+'/helg').join(', ')}</div></div><span class="chev">${ic('right','s')}</span></div>
+  <div class="wk">${W.map(w=>{const d1=new Date(w.sat),d2=new Date(w.sun);return `<div class="wkd ${w.full?'full':w.n?'half':''}"><div class="muted" style="font-size:12px">${d1.getDate()}${d1.getMonth()!==d2.getMonth()?' '+MON[d1.getMonth()]:''}–${d2.getDate()} ${MON[d2.getMonth()]}</div><div style="font-weight:700;font-size:17px">${w.n}/${w.per}</div>${multi?`<div style="font-size:11px;line-height:1.35;margin-top:2px">${w.gs.map(x=>`<div style="color:${x.n>=x.g.per?'var(--green)':'var(--muted)'}">${esc(x.g.name.slice(0,7))} ${x.n}/${x.g.per}</div>`).join('')}</div>`:`<div style="font-size:11.5px" class="muted">${w.full?'Klart':w.pend?w.pend+' väntar':'Söker'}</div>`}</div>`}).join('')}</div>
   <button class="btn block" style="padding:15px;font-size:15.5px;margin-bottom:6px" onclick="pasteAd()">${ic('paste','s')}Klistra in annons</button>
   <div class="muted" style="font-size:13px;text-align:center;margin-bottom:12px">Kopiera annonsen i WhatsApp och tryck här. ${/Android/.test(navigator.userAgent)?'Eller välj Dela → Lagledaren direkt i WhatsApp.':''}</div>
   ${fresh.length?`<div class="sec"><h3>Nyss tolkat</h3><button class="btn text small" onclick="MX.last=[];render()">Klar</button></div>${fresh.map(card).join('')}`:''}
@@ -442,16 +454,18 @@ R.matcher=()=>{const Pr=S.profile;
   ${good.length?`<div class="sec"><h3>Passar er (${good.length})</h3></div>${good.map(card).join('')}`:''}
   ${rest.length?`<div class="sec"><h3>Passar sämre (${rest.length})</h3></div>${rest.map(card).join('')}`:''}`;
 };
+const grpRow=g=>`<div class="grow-row" style="display:grid;grid-template-columns:1fr 92px 64px 32px;gap:6px;margin-top:6px;align-items:center"><input class="gnm" value="${esc(g.name)}" placeholder="T.ex. Vit"><select class="glv">${Object.entries(LVL).map(([k,v])=>`<option value="${k}" ${g.level===k?'selected':''}>${v}</option>`).join('')}</select><select class="gpr">${[0,1,2,3].map(x=>`<option ${g.per===x?'selected':''}>${x}</option>`).join('')}</select><button type="button" class="iconbtn" style="width:32px;height:32px" onclick="this.parentNode.remove()" aria-label="Ta bort grupp">${ic('x','s')}</button></div>`;
+const grpFields=gs=>`<label>Grupper som spelar matcher</label><div class="muted" style="font-size:13px">Namn, nivå och hur många matcher per helg varje grupp ska ha.</div>
+  <div id="grps">${gs.map(grpRow).join('')}</div><button type="button" class="btn text small" style="margin-top:4px" onclick="$('#grps').insertAdjacentHTML('beforeend',grpRow({name:'',level:'medel',per:1}))">${ic('plus','s')}Lägg till grupp</button>`;
+function readGroups(){const rows=[...document.querySelectorAll('#grps > div')];const old=S.profile.groups||[];
+  const gs=rows.map((r,i)=>({id:old[i]?old[i].id:Date.now()+i,name:r.querySelector('.gnm').value.trim()||('Grupp '+(i+1)),level:r.querySelector('.glv').value,per:+r.querySelector('.gpr').value}));
+  return gs.length?gs:[{id:1,name:'Laget',level:'medel',per:2}]}
 function editProfile(){const Pr=S.profile;
-  openModal(`${sheetHead('Matchprofil','Används för att sortera fram rätt matcher.')}
-  <label>Dagar</label><div class="days">${DOW.map(d=>`<label><input type="checkbox" value="${d}" class="pd" ${Pr.days.includes(d)?'checked':''}><span>${d}</span></label>`).join('')}</div>
-  <div class="grid2"><div><label>Från</label><input type="time" id="pf" value="${Pr.from}"></div><div><label>Till</label><input type="time" id="pt" value="${Pr.to}"></div></div>
-  <label>Max avstånd från hemmaplan: <b id="rv">${Pr.radius}</b> km</label><input type="range" min="5" max="80" id="pr" value="${Pr.radius}" oninput="$('#rv').textContent=this.value" style="padding:0;border:0;accent-color:var(--ink)">
-  <div class="grid2"><div><label>Hemma/borta</label><select id="pw">${['båda','hemma','borta'].map(x=>`<option ${Pr.where===x?'selected':''}>${x}</option>`).join('')}</select></div>
-  <div><label>Nivå</label><select id="pl">${['svag','medel','stark'].map(x=>`<option ${Pr.level===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
-  <label>Matcher per helg</label><select id="pw2">${[1,2,3].map(x=>`<option ${(Pr.perWeekend||2)===x?'selected':''}>${x}</option>`).join('')}</select>
+  openModal(`${sheetHead('Matchprofil','Appen sorterar fram annonser som passar en grupp som saknar match den helgen.')}
+  <label>Dagar ni kan spela</label><div class="days">${DOW.map(d=>`<label><input type="checkbox" value="${d}" class="pd" ${Pr.days.includes(d)?'checked':''}><span>${d}</span></label>`).join('')}</div>
+  ${grpFields(Pr.groups)}
   <button class="btn block" style="margin-top:20px" onclick="saveProfile()">Spara</button>`)}
-function saveProfile(){const Pr=S.profile;Pr.days=[...document.querySelectorAll('.pd:checked')].map(x=>x.value);Pr.from=$('#pf').value;Pr.to=$('#pt').value;Pr.radius=+$('#pr').value;Pr.where=$('#pw').value;Pr.level=$('#pl').value;Pr.perWeekend=+$('#pw2').value;
+function saveProfile(){const Pr=S.profile;Pr.days=[...document.querySelectorAll('.pd:checked')].map(x=>x.value);Pr.groups=readGroups();
   S.inbox.forEach(a=>Object.assign(a,score(a)));save();closeModal();render()}
 
 /* Prototyp-"AI": regelbaserad tolkning. I riktiga appen ersätts parseAd() av ett anrop till Claude. */
@@ -505,22 +519,31 @@ function parseAd(raw,from=''){
 }
 /* Helger: lördag–söndag, hur många matcher som är bokade mot målet */
 const satOf=ds=>{const d=new Date(ds);const w=d.getDay();return w===6?ds:w===0?iso(addDays(d,-1)):null};
+const LVL={svag:'Lätt',medel:'Medel',stark:'Svår'},LVLN={svag:0,medel:1,stark:2};
+const groups=()=>S.profile.groups;
+const gName=g=>groups().length>1?g.name:'';
+const wkMatches=(s1,gid)=>{const s2=iso(addDays(new Date(s1),1));return S.events.filter(e=>e.type==='match'&&(e.date===s1||e.date===s2)&&(gid==null||(e.group||groups()[0].id)===gid))};
 function weekends(n=6){const out=[];let sat=today.getDay()===6?new Date(today):today.getDay()===0?addDays(today,-1):nextDow(6);
-  for(let i=0;i<n;i++){const s1=iso(addDays(sat,i*7)),s2=iso(addDays(sat,i*7+1));const m=S.events.filter(e=>e.type==='match'&&(e.date===s1||e.date===s2));
-    const pend=S.inbox.filter(a=>a.replied&&!a.booked&&satOf(a.date||'')===s1).length;out.push({sat:s1,sun:s2,n:m.length,pend,full:m.length>=S.profile.perWeekend})}return out}
+  for(let i=0;i<n;i++){const s1=iso(addDays(sat,i*7)),s2=iso(addDays(sat,i*7+1));
+    const gs=groups().map(g=>({g,n:wkMatches(s1,g.id).length,pend:S.inbox.filter(a=>a.replied&&!a.booked&&satOf(a.date||'')===s1&&a.group===g.id).length}));
+    const n=gs.reduce((x,y)=>x+y.n,0),per=groups().reduce((x,g)=>x+g.per,0);
+    out.push({sat:s1,sun:s2,gs,n,per,pend:gs.reduce((x,y)=>x+y.pend,0),full:gs.every(x=>x.n>=x.g.per)})}return out}
+/* Betyg: spelform, ålder, dag, plats kvar i någon grupp den helgen, och hur nära nivån ligger den gruppens nivå */
 function score(a){const Pr=S.profile,r=[];let s=0;
   const fmtOk=!a.format||a.format===S.team.format;r.push([fmtOk,a.format?a.format:'spelform okänd']);s+=fmtOk?20:0;
   const ageOk=!a.age||(a.age===S.team.age);r.push([ageOk,a.age||'ålder okänd']);s+=ageOk?20:0;
-  if(a.date){const dw=DOW[new Date(a.date).getDay()];const ok=Pr.days.includes(dw);r.push([ok,dw+'dag']);s+=ok?15:0;
-    const busy=S.events.some(e=>e.date===a.date&&(e.type==='match'||e.type==='aktivitet')&&!(a.booked&&e.opp===a.team));
-    const st=satOf(a.date);const full=st&&S.events.filter(e=>e.type==='match'&&(e.date===st||e.date===iso(addDays(new Date(st),1)))).length>=(Pr.perWeekend||2);
-    r.push([!busy&&!full,full?'helgen är full':busy?'krockar med kalendern':'ledig i kalendern']);s+=busy||full?0:15}
-  if(a.time){const ok=a.time>=Pr.from&&a.time<=Pr.to;r.push([ok,'kl '+a.time]);s+=ok?10:0}
-  if(a.km!=null){const ok=a.km<=Pr.radius;r.push([ok,a.km+' km']);s+=ok?10:0}else s+=5;
-  if(a.level){const ok=a.level===Pr.level;r.push([ok,'nivå '+a.level]);s+=ok?10:3}else s+=5;
-  // Krav som inte uppfylls (fel ålder/spelform/dag, krock, för långt bort) ger aldrig ett högt betyg
-  if(r.some(x=>!x[0]&&!/^nivå|^kl /.test(x[1])))s=Math.min(s,45);
-  return{score:Math.min(100,s),reasons:r}}
+  let free=groups();
+  if(a.date){const dw=DOW[new Date(a.date).getDay()];const ok=Pr.days.includes(dw);r.push([ok,dw+'dag']);s+=ok?20:0;
+    const st=satOf(a.date);if(st)free=groups().filter(g=>wkMatches(st,g.id).length<g.per);
+    const busy=S.events.some(e=>e.date===a.date&&e.type==='aktivitet');
+    r.push([free.length>0&&!busy,!free.length?'helgen är full':busy?'krockar med kalendern':'plats kvar']);s+=free.length&&!busy?20:0}
+  const pool=free.length?free:groups();
+  const best=pool.map(g=>({g,d:a.level?Math.abs(LVLN[a.level]-LVLN[g.level]):0})).sort((x,y)=>x.d-y.d)[0];a.group=best.g.id;
+  if(a.level){r.push([best.d===0,'nivå '+LVL[a.level].toLowerCase()+(gName(best.g)?' → '+best.g.name:'')]);s+=best.d===0?20:best.d===1?5:0}
+  else{s+=12;if(gName(best.g))r.push([true,'passar '+best.g.name])}
+  if(r.some(x=>!x[0]&&!/^nivå/.test(x[1])))s=Math.min(s,45);
+  if(a.level&&best.d===1)s=Math.min(s,65);if(a.level&&best.d===2)s=Math.min(s,45);
+  return{score:Math.min(100,s),reasons:r,group:a.group}}
 const MX={last:[]};
 const normAd=t=>t.toLowerCase().replace(/\s+/g,' ').trim();
 function takeAds(raw){raw=(raw||'').trim();if(!raw)return toast('Ingen text att tolka');
@@ -532,13 +555,15 @@ function parseAds(){const raw=$('#ad').value.trim();if(!raw)return toast('Klistr
 async function pasteAd(){try{const t=await navigator.clipboard.readText();if(!t||!t.trim())return toast('Urklipp är tomt. Kopiera annonsen i WhatsApp först.');takeAds(t)}
   catch(e){const el=$('#ad');if(el){el.closest('details').open=true;el.focus();toast('Håll fingret i rutan och välj Klistra in')}}}
 function replyAd(i){const a=S.inbox.find(x=>x.id===i);
-  const txt=`Hej${a.contact?' '+a.contact:''}! Jag är lagledare för ${S.team.name} (${S.team.format}). Vi skulle gärna möta er${a.date?' '+fmt(a.date):''}${a.time?' kl '+a.time:''}${a.place?' i '+a.place:''}. Vi är ett lag på ${({svag:'lätt',medel:'medel',stark:'hög'})[S.profile.level]||S.profile.level} nivå. Passar det? Hälsningar ${S.team.leader}`;
+  const txt=`Hej${a.contact?' '+a.contact:''}! Jag är lagledare för ${S.team.name} (${S.team.format}). Vi skulle gärna möta er${a.date?' '+fmt(a.date):''}${a.time?' kl '+a.time:''}${a.place?' i '+a.place:''}. Vi har ett lag på ${(LVL[(groups().find(g=>g.id===a.group)||groups()[0]).level]||'medel').toLowerCase()} nivå. Passar det? Hälsningar ${S.team.leader}`;
   openModal(`${sheetHead('Svara '+esc(a.team||'laget'),'WhatsApp öppnas med texten ifylld. Du trycker bara Skicka.')}<textarea id="rt" style="min-height:150px;margin-top:10px">${esc(txt)}</textarea>
   <div style="display:grid;gap:8px;margin-top:14px">${a.tel?`<a class="btn wa block" target="_blank" rel="noopener" href="#" onclick="this.href=waLink('${a.tel}',$('#rt').value);markReplied(${a.id})">${ic('chat','s')}Öppna i WhatsApp</a>`:`<input id="rtel" type="tel" inputmode="tel" placeholder="Telefonnummer (finns på avsändarens profil)"><a class="btn wa block" target="_blank" rel="noopener" href="#" onclick="const n=$('#rtel').value.replace(/[^\d+]/g,'');if(n.length<8){toast('Skriv in telefonnumret först');return false}S.inbox.find(x=>x.id===${a.id}).tel=n;this.href=waLink(n,$('#rt').value);markReplied(${a.id})">${ic('chat','s')}Öppna i WhatsApp</a>`}
   <button class="btn ghost block" onclick="copy($('#rt').value);markReplied(${a.id})">${ic('copy','s')}Kopiera text</button></div>`)}
 function markReplied(i){const a=S.inbox.find(x=>x.id===i);a.replied=true;save();setTimeout(()=>{closeModal();render()},300)}
-function bookAd(i){const a=S.inbox.find(x=>x.id===i);a.booked=true;
-  S.events.push({id:id(),type:'match',title:'Match mot '+(a.team||'motståndare'),date:a.date||iso(sat),time:a.time||'10:00',place:a.place||'',opp:a.team,home:!!S.team.home&&(a.place||'').toLowerCase().includes(S.team.home.toLowerCase().split(' ')[0]),sent:false,referee:false});
+function bookAd(i,gid){const a=S.inbox.find(x=>x.id===i);
+  if(gid==null&&groups().length>1)return openModal(`${sheetHead('Vilken grupp spelar?',esc(a.team||''))}<div style="display:grid;gap:8px;margin-top:12px">${groups().map(g=>`<button class="btn ${g.id===a.group?'':'ghost'} block" onclick="closeModal();bookAd(${i},${g.id})">${esc(g.name)} · ${LVL[g.level]}</button>`).join('')}</div>`);
+  const g=groups().find(x=>x.id===gid)||groups().find(x=>x.id===a.group)||groups()[0];a.booked=true;
+  S.events.push({id:id(),type:'match',group:g.id,title:(gName(g)?g.name+': ':'')+'Match mot '+(a.team||'motståndare'),date:a.date||iso(sat),time:a.time||'10:00',place:a.place||'',opp:a.team,home:!!S.team.home&&(a.place||'').toLowerCase().includes(S.team.home.toLowerCase().split(' ')[0]),sent:false,referee:false});
   S.inbox.forEach(x=>Object.assign(x,score(x)));save();render();toast('Inbokad i kalendern')}
 function declineAd(i){const a=S.inbox.find(x=>x.id===i);const txt=`Hej${a.contact?' '+a.contact:''}! Tack för svaret. Vi har tyvärr hunnit få match${a.date?' '+fmt(a.date):''}, så vi får tacka nej den här gången. Lycka till! /${S.team.leader}`;
   openModal(`${sheetHead('Tacka nej till '+esc(a.team||'laget'))}<textarea id="dt" style="min-height:120px;margin-top:10px">${esc(txt)}</textarea>
@@ -601,10 +626,10 @@ R.mer=()=>{const q=S.questions.filter(q=>!q.a).length,unpaid=S.players.filter(p=
   const row=(icn,t,s,a,badge)=>`<div class="li" onclick="${a}"><span class="ico">${ic(icn)}</span><div class="grow"><div class="t">${t}</div><div class="muted">${s}</div></div>${badge||''}<span class="chev">${ic('right','s')}</span></div>`;
   return `${pageHead('Mer')}
   <div class="card flush">
+   ${row('flag','Ledargruppen','Mål, riktlinjer, möten och beslut',"go('ledning')",leadDue().length?pill(leadDue().length+' att göra','amber'):'')}
    ${row('list','Listor','Vems tur det är och enkel statistik',"go('listor')")}
    ${S.mods.profil?row('star','Spelarprofiler','Positiv profil som PDF till familjen',"go('profil')"):''}
    ${S.mods.foraldrar?row('users','Föräldrar','Frågor, spelare och kontakter',"fTab='fragor';go('foraldrar')",q?pill(q+' nya','amber'):''):''}
-   ${S.mods.foraldrar?row('list','Föräldramöte',S.meeting.length+' punkter samlade',"fTab='mote';go('foraldrar')"):''}
    ${S.mods.kassa?row('wallet','Lagkassa',kr(S.cash.reduce((a,c)=>a+c.amt,0)),"go('kassa')",unpaid?pill(unpaid+' obetalda','amber'):''):''}
    ${S.mods.some?row('image','Sociala medier','Mallar för inlägg och reels',"go('some')"):''}
   </div>
@@ -612,11 +637,10 @@ R.mer=()=>{const q=S.questions.filter(q=>!q.a).length,unpaid=S.players.filter(p=
 
 /* ---------- Föräldrar ---------- */
 let fTab='fragor';
-R.foraldrar=()=>`${pageHead('Föräldrar')}<div class="seg">${[['fragor','Frågor'],['lista','Spelare'],['mote','Föräldramöte']].map(([k,t])=>`<button class="${fTab===k?'on':''}" onclick="fTab='${k}';render()">${t}</button>`).join('')}</div>${F[fTab]()}`;
+R.foraldrar=()=>`${pageHead('Föräldrar')}<div class="seg">${[['fragor','Frågor'],['lista','Spelare']].map(([k,t])=>`<button class="${fTab===k?'on':''}" onclick="fTab='${k}';render()">${t}</button>`).join('')}</div>${F[fTab]()}`;
 const F={
  fragor:()=>`${S.questions.slice().reverse().map(q=>`<div class="card"><div class="row between"><span class="muted">${esc(q.from)}</span>${q.a?pill('Besvarad','grey'):pill('Ny','amber')}</div><div style="margin:6px 0 10px;font-weight:600">${esc(q.q)}</div>
-   ${q.a?`<pre class="msg" style="margin:0">${esc(q.a)}</pre>`:`<textarea id="qa${q.id}" placeholder="Skriv ett svar" style="min-height:64px"></textarea><div class="row wrap" style="margin-top:8px"><button class="btn small" onclick="answerQ(${q.id})">Spara svar</button><button class="btn ghost small" onclick="suggestA(${q.id})">${ic('spark','s')}Föreslå svar</button></div>`}
-   <label class="chk" style="margin-top:12px"><input type="checkbox" ${q.meeting?'checked':''} onchange="toggleQM(${q.id},this.checked)">Ta upp på föräldramötet</label></div>`).join('')}
+   ${q.a?`<pre class="msg" style="margin:0">${esc(q.a)}</pre>`:`<textarea id="qa${q.id}" placeholder="Skriv ett svar" style="min-height:64px"></textarea><div class="row wrap" style="margin-top:8px"><button class="btn small" onclick="answerQ(${q.id})">Spara svar</button><button class="btn ghost small" onclick="suggestA(${q.id})">${ic('spark','s')}Föreslå svar</button></div>`}</div>`).join('')}
    <div class="card"><b>Lägg till fråga</b><input id="qf" placeholder="Från, t.ex. Lena (Isaks mamma)" style="margin-top:10px"><input id="qq" placeholder="Frågan" style="margin-top:8px"><button class="btn small" style="margin-top:10px" onclick="addQ()">Lägg till</button></div>
    <div class="sec"><h3>Vanliga frågor</h3></div><div class="card flush">${S.questions.filter(q=>q.a).map(q=>`<div class="li" style="cursor:default;display:block"><div class="t">${esc(q.q)}</div><div class="muted">${esc(q.a)}</div></div>`).join('')||'<div class="li"><div class="muted">Inga ännu</div></div>'}</div>`,
  lista:()=>`<div class="row between" style="margin-bottom:10px"><span class="muted">${S.players.length} spelare · tryck på en status för att ändra</span><button class="btn small" onclick="addPlayer()">${ic('plus','s')}Spelare</button></div>
@@ -653,7 +677,7 @@ const WHERE=['Lagkonto','Föreningens konto','Swish','Kontanter'];
 R.kassa=()=>{const bal=S.cash.reduce((a,c)=>a+c.amt,0);const inn=S.cash.filter(c=>c.amt>0).reduce((a,c)=>a+c.amt,0);const ut=-S.cash.filter(c=>c.amt<0).reduce((a,c)=>a+c.amt,0);
   const paid=S.players.filter(p=>p.paid).length;
   return `${pageHead('Lagkassa')}
-  <div class="card"><div class="muted">Saldo</div><div class="big money" style="font-size:36px">${kr(bal)}</div><div class="row" style="gap:16px;margin-top:2px"><span class="muted">In <b style="color:var(--green)">${kr(inn)}</b></span><span class="muted">Ut <b style="color:var(--ink)">${kr(ut)}</b></span></div></div>
+  <div class="card"><div class="muted">Saldo</div><div class="big money" style="font-size:36px">${kr(bal)}</div><div class="row" style="gap:16px;margin-top:2px"><span class="muted">In <b style="color:var(--green)">${kr(inn)}</b></span><span class="muted">Ut <b style="color:var(--ink)">${kr(ut)}</b></span></div><button class="btn ghost small" style="margin-top:12px" onclick="openBalance()">Ange saldo idag</button></div>
   <div class="stats">${WHERE.map(w=>`<div class="stat"><div class="muted">${w}</div><div style="font-weight:650;font-size:17px" class="money">${kr(S.cash.filter(c=>c.where===w).reduce((a,c)=>a+c.amt,0))}</div></div>`).join('')}</div>
   <div class="card" style="margin-top:12px"><div class="row between"><b>Avgifter</b><span class="muted">${paid} av ${S.players.length} har betalat</span></div><div class="bar"><i style="width:${paid/S.players.length*100}%"></i></div>
   <div class="row between"><span class="muted">${S.players.filter(p=>!p.paid).map(p=>esc(p.n)).join(', ')||'Alla har betalat'}</span>${paid<S.players.length?`<button class="btn ghost small" onclick="openTemplate('avgift')">Påminn</button>`:''}</div></div>
@@ -663,6 +687,11 @@ R.kassa=()=>{const bal=S.cash.reduce((a,c)=>a+c.amt,0);const inn=S.cash.filter(c
   <div class="row wrap" style="margin-top:12px"><button class="btn" onclick="addCash()">Lägg till</button></div></div>
   <div class="sec"><h3>Historik</h3><button class="btn text small" onclick="exportCsv()">${ic('download','s')}Exportera</button></div>
   <div class="card flush">${S.cash.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(c=>`<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(c.text)}</div><div class="muted">${fmt(c.date)} · ${esc(c.where)} · ${esc(c.cat)}</div></div><span class="money" style="font-weight:650;color:${c.amt<0?'var(--ink)':'var(--green)'}">${c.amt>0?'+':'−'}${kr(Math.abs(c.amt))}</span></div>`).join('')}</div>`};
+function openBalance(){openModal(`${sheetHead('Ange saldo idag','Skriv hur mycket som finns på varje ställe. Appen lägger in skillnaden som en justering.')}
+  ${WHERE.map((w,i)=>`<label>${w}</label><input type="number" inputmode="decimal" class="bal" data-w="${w}" value="${S.cash.filter(c=>c.where===w).reduce((a,c)=>a+c.amt,0)}">`).join('')}
+  <button class="btn block" style="margin-top:18px" onclick="saveBalance()">Spara</button>`)}
+function saveBalance(){let n=0;document.querySelectorAll('.bal').forEach(el=>{const w=el.dataset.w,now=S.cash.filter(c=>c.where===w).reduce((a,c)=>a+c.amt,0),want=+el.value||0;
+  if(want!==now){S.cash.push({id:id(),date:iso(today),text:S.cash.length?'Justering av saldo':'Ingående saldo',amt:want-now,where:w,cat:'Övrigt'});n++}});save();closeModal();render();toast(n?'Saldot är uppdaterat':'Inget ändrat')}
 function addCash(){const a=Math.abs(+$('#ca').value)*(+$('#cd').value);if(!$('#ct').value||!a)return toast('Fyll i text och belopp');S.cash.push({id:id(),date:iso(today),text:$('#ct').value,amt:a,where:$('#cw').value,cat:$('#cc').value});save();render();toast('Post tillagd')}
 function exportCsv(){const rows=[['Datum','Text','Belopp','Var','Kategori'],...S.cash.map(c=>[c.date,c.text,c.amt,c.where,c.cat])];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'}));a.download='lagkassa.csv';a.click()}
@@ -994,7 +1023,7 @@ const ICON_STAR='<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><pa
 const ICON_GOAL=c=>`<svg class="ic" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="17" cy="17" r="9.5" fill="none" stroke="${c}" stroke-width="2.5"/><circle cx="17" cy="17" r="4" fill="${c}"/></svg>`;
 const initials=s=>(s||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'★';
 function spHeader(first){const date=new Date().toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'}),a=spAge(),name=spName();
-  const logo=`<div class="sh-logo"><span class="ini">${esc(S.team.short||initials(S.team.name))}</span></div>`;
+  const logo=`<div class="sh-logo">${S.team.logo?`<img src="${S.team.logo}" alt="" style="object-fit:contain">`:`<span class="ini">${esc(S.team.short||initials(S.team.name))}</span>`}</div>`;
   if(!first)return `<div class="sh-hd small">${logo}<div><div class="kicker">Min spelarprofil</div><div class="name">${esc(name)}</div></div></div>`;
   const meta=[S.team.name,a&&`${a.label} · ${a.form}`,date].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');
   return `<div class="sh-hd"><div class="bgnum">${esc(initials(name))}</div>${logo}<div style="position:relative"><div class="kicker">Min spelarprofil</div><div class="name">${esc(name)}</div><div class="sub">”Det här gör jag bra – och det här kan jag utveckla vidare.”</div><div class="meta">${meta}</div></div></div>`}
@@ -1061,14 +1090,48 @@ function readMods(){document.querySelectorAll('.md').forEach(x=>S.mods[x.value]=
 function openSettings(){const T=S.team;
   openModal(`${sheetHead('Laginställningar')}<label>Lagnamn</label><input id="sn" value="${esc(T.name)}"><div class="grid2"><div><label>Förkortning</label><input id="ss" maxlength="4" value="${esc(T.short)}"></div><div><label>Ditt namn</label><input id="sl" value="${esc(T.leader)}"></div></div>
   <div class="grid2"><div><label>Ålder</label><input id="sa" value="${esc(T.age)}" placeholder="P2019"></div><div><label>Spelform</label><select id="sf">${FORMATS.map(x=>`<option ${T.format===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
-  <label>Hemmaplan</label><input id="sh" value="${esc(T.home)}"><div class="grid2"><div><label>Huvudfärg</label><input type="color" id="sc" value="${T.color}" style="height:46px;padding:4px"></div><div><label>Accentfärg</label><input type="color" id="sc2" value="${T.color2}" style="height:46px;padding:4px"></div></div>
+  <label>Hemmaplan</label><input id="sh" value="${esc(T.home)}">${brandFields()}
   <label>Spelare, en per rad</label><textarea id="sp" style="min-height:140px">${esc(S.players.map(p=>p.n).join('\n'))}</textarea>
   <div class="muted" style="font-size:13px;margin-top:4px">Byter du namn på en spelare räknas hen som ny i listorna.</div>
   <label style="margin-top:18px">Visa i appen</label>${modChecks()}
   <button class="btn block" style="margin-top:20px" onclick="saveSettings()">Spara</button>
   ${S.demo?'':`<button class="btn danger block" style="margin-top:6px" onclick="if(confirm('Radera allt och visa exempeldata igen? Spara en säkerhetskopia först om du vill behålla något.')){S=seed();migrate();save();closeModal();go('veckan')}">Visa exempeldata igen</button>`}`)}
-function saveSettings(){Object.assign(S.team,{name:$('#sn').value,short:$('#ss').value,leader:$('#sl').value,age:$('#sa').value.trim().toUpperCase(),format:$('#sf').value,home:$('#sh').value,color:$('#sc').value,color2:$('#sc2').value});
+function saveSettings(){Object.assign(S.team,{name:$('#sn').value,short:$('#ss').value,leader:$('#sl').value,age:$('#sa').value.trim().toUpperCase(),format:$('#sf').value,home:$('#sh').value,...readBrand()});
   const n=parseNames($('#sp').value);if(n.length)applyPlayers(n);readMods();S.inbox.forEach(a=>Object.assign(a,score(a)));save();closeModal();render();toast('Sparat')}
+
+/* ---------- Lagets emblem och färger ---------- */
+const logoInner=()=>S.team.logo?`<img src="${S.team.logo}" alt="">`:esc(S.team.short);
+function applyTheme(){const c=S.team.color||'#127a3e',r=document.documentElement.style;
+  const btn=lum(c)>.75?'#111814':c;r.setProperty('--team',c);r.setProperty('--team2',S.team.color2||'#f5c400');
+  r.setProperty('--brand',btn);r.setProperty('--brand-ink',inkFor(btn));r.setProperty('--brand-soft',tint(btn,.1));
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content='#f6f6f3';
+  if(S.team.icon){const l=document.querySelector('link[rel=apple-touch-icon]');if(l&&l.href!==S.team.icon)l.href=S.team.icon}}
+const SWATCH=['#127a3e','#0b5d2a','#1d4ed8','#0c2d6b','#b91c1c','#7f1d1d','#111827','#f5c400','#ea580c','#6d28d9','#0e7490','#ffffff'];
+/* Läser in emblemet, gör det litet och plockar ut lagets två tydligaste färger */
+function readLogo(file,cb){if(!file)return;const fr=new FileReader();fr.onload=()=>{const img=new Image();img.onload=()=>{
+  const max=256,k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(img,0,0,w,h);
+  const logo=cv.toDataURL('image/png');const px=cx.getImageData(0,0,w,h).data,cnt={};
+  for(let i=0;i<px.length;i+=16){const [r,g,b,a]=[px[i],px[i+1],px[i+2],px[i+3]];if(a<160)continue;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx>235&&mn>225)continue;if(mx-mn<28&&mx>60)continue;const key=[r,g,b].map(v=>Math.min(255,Math.round(v/40)*40)).join(',');(cnt[key]=cnt[key]||{n:0,r:0,g:0,b:0}).n++;Object.assign(cnt[key],{r:cnt[key].r+r,g:cnt[key].g+g,b:cnt[key].b+b})}
+  const cols=Object.values(cnt).sort((a,b)=>b.n-a.n).map(c=>'#'+[c.r,c.g,c.b].map(v=>Math.round(v/c.n).toString(16).padStart(2,'0')).join(''));
+  const dist=(a,b)=>{const x=hexRgb(a),y=hexRgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+  const c1=cols[0],c2=cols.find(c=>c1&&dist(c,c1)>110);
+  const ic=document.createElement('canvas');ic.width=ic.height=180;const ix=ic.getContext('2d');ix.fillStyle='#ffffff';ix.fillRect(0,0,180,180);
+  const s2=Math.min(140/img.width,140/img.height);ix.drawImage(img,(180-img.width*s2)/2,(180-img.height*s2)/2,img.width*s2,img.height*s2);
+  cb({logo,icon:ic.toDataURL('image/png'),c1,c2})};img.onerror=()=>toast('Bilden gick inte att läsa');img.src=fr.result};fr.readAsDataURL(file)}
+/* Formulärdelen för emblem och färger, används i Kom igång och Inställningar */
+let LG={};
+function brandFields(){LG={logo:S.demo?'':S.team.logo||'',icon:S.demo?'':S.team.icon||'',c1:S.team.color,c2:S.team.color2};
+  return `<label>Emblem</label><div class="logoup"><span class="badge ${LG.logo?'logo':''}" id="lgPrev" style="background:${LG.logo?'#fff':S.team.color};color:${S.team.color2}">${LG.logo?`<img src="${LG.logo}" alt="">`:esc(S.team.short)}</span>
+  <div><label class="btn ghost small" style="margin:0">${ic('image','s')}Välj bild<input type="file" accept="image/*" style="display:none" onchange="readLogo(this.files[0],pickedLogo)"></label>
+  <button class="btn text small" id="lgDel" style="${LG.logo?'':'display:none'}" onclick="LG.logo='';LG.icon='';$('#lgPrev').innerHTML=esc(S.team.short);$('#lgPrev').classList.remove('logo');this.style.display='none'">Ta bort</button>
+  <div class="muted" style="font-size:12.5px;margin-top:4px">En skärmbild eller ett foto av emblemet går bra.</div></div></div>
+  <div class="grid2"><div><label>Huvudfärg</label><input type="color" id="bc1" value="${LG.c1}" style="height:46px;padding:4px"></div><div><label>Accentfärg</label><input type="color" id="bc2" value="${LG.c2}" style="height:46px;padding:4px"></div></div>
+  <div class="swatch">${SWATCH.map(c=>`<button type="button" style="background:${c}" onclick="$('#bc1').value='${c}'" aria-label="Färg ${c}"></button>`).join('')}</div>`}
+function pickedLogo(r){LG.logo=r.logo;LG.icon=r.icon;const p=$('#lgPrev');p.innerHTML=`<img src="${r.logo}" alt="">`;p.classList.add('logo');p.style.background='#fff';$('#lgDel').style.display='';
+  if(r.c1){$('#bc1').value=r.c1;if(r.c2)$('#bc2').value=r.c2;toast('Färgerna är hämtade från emblemet')}}
+function readBrand(){return{logo:LG.logo,icon:LG.icon,color:$('#bc1').value,color2:$('#bc2').value}}
 
 /* ---------- Kom igång (riktig start) ---------- */
 function openStart(){const T=S.team,Pr=S.profile;
@@ -1076,11 +1139,12 @@ function openStart(){const T=S.team,Pr=S.profile;
   <label>Lagnamn</label><input id="gn" placeholder="T.ex. Vega FC P19 Vit">
   <div class="grid2"><div><label>Ålder</label><input id="ga" placeholder="P2019"></div><div><label>Spelform</label><select id="gf">${FORMATS.map(x=>`<option ${x==='5 mot 5'?'selected':''}>${x}</option>`).join('')}</select></div></div>
   <div class="grid2"><div><label>Ditt namn</label><input id="gl" value="${esc(T.leader)}"></div><div><label>Hemmaplan</label><input id="gh" placeholder="T.ex. Vega Aktivitetshus"></div></div>
+  ${brandFields()}
   <label>Spelare</label><textarea id="gp" style="min-height:120px" placeholder="Ett namn per rad, eller klistra in en lista från SportAdmin"></textarea>
-  <label style="margin-top:18px">Matcher</label>
+  <div class="grid2"><div><label>Lagkassa idag (kr)</label><input id="gk" type="number" inputmode="decimal" placeholder="0"></div><div><label>Var finns pengarna</label><select id="gkw">${WHERE.map(w=>`<option>${w}</option>`).join('')}</select></div></div>
+  <label style="margin-top:18px">Dagar ni spelar matcher</label>
   <div class="days">${DOW.map(d=>`<label><input type="checkbox" value="${d}" class="gd" ${['lör','sön'].includes(d)?'checked':''}><span>${d}</span></label>`).join('')}</div>
-  <div class="grid2"><div><label>Från</label><input type="time" id="gfr" value="09:00"></div><div><label>Till</label><input type="time" id="gto" value="17:00"></div></div>
-  <div class="grid2"><div><label>Nivå</label><select id="glv">${['svag','medel','stark'].map(x=>`<option ${x==='svag'?'selected':''}>${x}</option>`).join('')}</select></div><div><label>Matcher per helg</label><select id="gw">${[1,2,3].map(x=>`<option ${x===2?'selected':''}>${x}</option>`).join('')}</select></div></div>
+  ${grpFields([{name:'Laget',level:'svag',per:2}])}
   <label style="margin-top:18px">Visa i appen</label>${modChecks()}
   <div class="muted" style="font-size:13px">Matcher, kalender, utskick och listor finns alltid med.</div>
   <button class="btn block" style="margin-top:20px" onclick="saveStart()">Starta</button>`)}
@@ -1088,10 +1152,11 @@ function saveStart(){const name=$('#gn').value.trim();if(!name)return toast('Skr
   const players=parseNames($('#gp').value);const days=[...document.querySelectorAll('.gd:checked')].map(x=>x.value);
   const mods={};document.querySelectorAll('.md').forEach(x=>mods[x.value]=x.checked);
   const short=name.split(/\s+/)[0].slice(0,4).toUpperCase();
-  S={team:{name,short,club:name,age:$('#ga').value.trim().toUpperCase(),format:$('#gf').value,home:$('#gh').value.trim(),color:S.team.color,color2:S.team.color2,leader:$('#gl').value.trim()||'Ledare'},
-    profile:{days:days.length?days:['lör','sön'],from:$('#gfr').value,to:$('#gto').value,radius:30,where:'båda',level:$('#glv').value,perWeekend:+$('#gw').value},
-    places:{},events:[],players:players.map(n=>({n,p:'',tel:'',photo:true,paid:null})),questions:[],meeting:[],cash:[],inbox:[],
-    lists:[{id:1,name:'Målvakt',kind:'tur',who:null,log:[]}],myTpl:S.myTpl||[],mods,demo:false,seq:100};
+  const kassa=+$('#gk').value||0,kw=$('#gkw').value;S.profile.groups=[];const gs=readGroups();
+  S={team:{name,short,club:name,age:$('#ga').value.trim().toUpperCase(),format:$('#gf').value,home:$('#gh').value.trim(),...readBrand(),leader:$('#gl').value.trim()||'Ledare'},
+    profile:{days:days.length?days:['lör','sön'],from:'00:00',to:'23:59',radius:999,where:'båda',level:'medel',perWeekend:2,groups:gs},
+    places:{},events:[],players:players.map(n=>({n,p:'',tel:'',photo:true,paid:null})),questions:[],meeting:[],cash:kassa?[{id:1,date:iso(today),text:'Ingående saldo',amt:kassa,where:kw,cat:'Övrigt'}]:[],inbox:[],
+    lists:[{id:1,name:'Målvakt',kind:'tur',who:null,log:[]}],myTpl:S.myTpl||[],lead:{goals:[],todos:[],meetings:[]},mods,demo:false,seq:100};
   save();closeModal();go('veckan');toast('Klart! Nu är det ditt lag.')}
 
 /* ---------- Säkerhetskopia ---------- */
@@ -1108,6 +1173,61 @@ async function saveBackup(){const name='lagledaren-'+iso(today)+'.json';const da
 function restoreBackup(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.team||!Array.isArray(d.players))throw 0;
   if(!confirm('Ersätta allt i appen med säkerhetskopian från '+(d.lastBackup?fmt(d.lastBackup):'filen')+'?'))return;S=d;migrate();save();closeModal();go('veckan');toast('Återställd')}catch(e){toast('Filen gick inte att läsa')}};r.readAsText(f)}
 
+
+/* ---------- Ledargruppen ---------- */
+const FREQ={dag:['Varje dag','Dagligen'],vecka:['Varje vecka','Veckovis'],manad:['Varje månad','Månadsvis'],en:['En gång','Engångs']};
+let lTab='todo';
+const weekStart=d=>iso(addDays(d,-((d.getDay()+6)%7)));
+const monthStart=d=>iso(new Date(d.getFullYear(),d.getMonth(),1));
+function isDue(x){if(x.freq==='en')return !x.last;if(!x.last)return true;
+  return x.freq==='dag'?x.last<iso(today):x.freq==='vecka'?x.last<weekStart(today):x.last<monthStart(today)}
+const leadDue=()=>S.lead.todos.filter(isDue);
+R.ledning=()=>{const L=S.lead;
+  return `${pageHead('Ledargruppen','Det ni har bestämt, det ni siktar mot och det som ska göras.')}
+  <div class="seg">${[['todo','Att göra'],['mal','Mål och riktlinjer'],['mote','Möten och beslut']].map(([k,t])=>`<button class="${lTab===k?'on':''}" onclick="lTab='${k}';render()">${t}</button>`).join('')}</div>
+  ${lTab==='todo'?ldTodo():lTab==='mal'?ldGoals():ldMeet()}`};
+function ldTodo(){const L=S.lead;const done=x=>!isDue(x);
+  return `${Object.entries(FREQ).map(([f,[t]])=>{const xs=L.todos.filter(x=>x.freq===f&&!(f==='en'&&x.last&&x.last<iso(addDays(today,-14))));if(!xs.length)return'';
+    return `<div class="sec"><h3>${t}</h3></div><div class="card flush">${xs.map(x=>`<div class="li" style="cursor:default"><label class="chk" style="flex:1;min-width:0"><input type="checkbox" ${done(x)?'checked':''} onchange="ldCheck(${x.id},this.checked)"><span style="${done(x)?'color:var(--muted);text-decoration:line-through':''}">${esc(x.text)}</span></label>${x.from?`<span class="muted" style="font-size:12px">Beslut</span>`:''}<button class="iconbtn" style="width:32px;height:32px" onclick="ldDel('todos',${x.id})" aria-label="Ta bort">${ic('x','s')}</button></div>`).join('')}</div>`}).join('')||'<div class="card muted">Inget att göra än. Lägg till nedan.</div>'}
+  <div class="card" style="margin-top:14px"><b>Lägg till</b><input id="tdt" placeholder="T.ex. Boka hall till cupen" style="margin-top:10px">
+  <div class="row" style="margin-top:8px;gap:8px"><select id="tdf" style="flex:1">${Object.entries(FREQ).map(([k,v])=>`<option value="${k}" ${k==='en'?'selected':''}>${v[0]}</option>`).join('')}</select><button class="btn" onclick="ldAddTodo()">Lägg till</button></div></div>`}
+function ldCheck(i,on){const x=S.lead.todos.find(t=>t.id===i);x.last=on?iso(today):'';save();render()}
+function ldAddTodo(t,f,from){t=t||$('#tdt').value.trim();if(!t)return toast('Skriv vad som ska göras');S.lead.todos.push({id:Date.now(),text:t,freq:f||$('#tdf').value,last:'',from:from||null});save();render();toast('Tillagd')}
+function ldDel(k,i){S.lead[k]=S.lead[k].filter(x=>x.id!==i);save();render()}
+function ldGoals(){const L=S.lead;const box=(kind,title,ph)=>`<div class="sec"><h3>${title}</h3></div><div class="card flush">${L.goals.filter(g=>g.kind===kind).map(g=>`<div class="li" style="cursor:default"><span class="ico">${ic(kind==='mal'?'flag':'check','s')}</span><div class="grow">${esc(g.text)}</div><button class="iconbtn" style="width:32px;height:32px" onclick="ldDel('goals',${g.id})" aria-label="Ta bort">${ic('x','s')}</button></div>`).join('')}
+    <div class="li" style="cursor:default"><input id="g_${kind}" placeholder="${ph}" style="border:0;padding:4px 0;box-shadow:none" onkeydown="if(event.key==='Enter')ldAddGoal('${kind}')"><button class="iconbtn" onclick="ldAddGoal('${kind}')" aria-label="Lägg till">${ic('plus','s')}</button></div></div>`;
+  return box('mal','Mål','Nytt mål, t.ex. alla ska våga ta en straff')+box('riktlinje','Riktlinjer','Ny riktlinje, t.ex. alla får lika speltid')+
+  `<button class="btn ghost small" style="margin-top:12px" onclick="sheetCopy([['Typ','Text'],...S.lead.goals.map(g=>[g.kind==='mal'?'Mål':'Riktlinje',g.text])])">${ic('copy','s')}Kopiera till Sheets</button>`}
+function ldAddGoal(kind){const el=$('#g_'+kind);const t=el.value.trim();if(!t)return;S.lead.goals.push({id:Date.now(),kind,text:t});save();render();setTimeout(()=>$('#g_'+kind)?.focus(),0)}
+function ldMeet(){const M=S.lead.meetings.slice().sort((a,b)=>b.date.localeCompare(a.date));const up=M.filter(m=>m.date>=iso(today)).reverse(),past=M.filter(m=>m.date<iso(today));
+  const dec=past.concat(up).flatMap(m=>m.decisions.map(d=>({...d,m}))).sort((a,b)=>b.m.date.localeCompare(a.m.date));
+  const row=m=>`<div class="li" onclick="openMeeting(${m.id})"><div style="width:44px;text-align:center"><div class="muted" style="font-size:11.5px;text-transform:uppercase">${MON[new Date(m.date).getMonth()]}</div><div style="font-weight:700;font-size:18px">${new Date(m.date).getDate()}</div></div><div class="grow"><div class="t">${esc(m.title)}</div><div class="muted">${m.agenda.length} punkter · ${m.decisions.length} beslut</div></div><span class="chev">${ic('right','s')}</span></div>`;
+  return `<div class="row between" style="margin-bottom:12px"><span class="muted">${M.length} möten</span><button class="btn small" onclick="newMeeting()">${ic('plus','s')}Nytt möte</button></div>
+  ${up.length?`<div class="sec"><h3>Kommande</h3></div><div class="card flush">${up.map(row).join('')}</div>`:''}
+  <div class="sec"><h3>Beslut ni har tagit (${dec.length})</h3>${dec.length?`<button class="btn text small" onclick="sheetCopy([['Datum','Möte','Beslut'],...S.lead.meetings.flatMap(m=>m.decisions.map(d=>[m.date,m.title,d.text]))])">${ic('copy','s')}Till Sheets</button>`:''}</div>
+  <div class="card flush">${dec.length?dec.map(d=>`<div class="li" style="cursor:default"><span class="ico">${ic('check','s')}</span><div class="grow"><div>${esc(d.text)}</div><div class="muted" style="font-size:12.5px">${fmt(d.m.date)} · ${esc(d.m.title)}</div></div></div>`).join(''):'<div class="li"><div class="muted">Inga beslut än. De skrivs in på mötet.</div></div>'}</div>
+  ${past.length?`<div class="sec"><h3>Tidigare möten</h3></div><div class="card flush">${past.map(row).join('')}</div>`:''}`}
+function newMeeting(){openModal(`${sheetHead('Nytt ledarmöte')}<label>Rubrik</label><input id="mn" value="Ledarmöte"><div class="grid2"><div><label>Datum</label><input type="date" id="md" value="${iso(addDays(today,14))}"></div><div><label>Tid</label><input type="time" id="mtm" value="19:00"></div></div>
+  <label>Dagordning, en punkt per rad</label><textarea id="ma" placeholder="Vad tränar vi i vår&#10;Inköp&#10;Cup i juni?"></textarea>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="mcal" checked>Lägg in i kalendern</label>
+  <button class="btn block" style="margin-top:18px" onclick="saveMeeting()">Skapa möte</button>`)}
+function saveMeeting(){const m={id:Date.now(),date:$('#md').value||iso(today),title:$('#mn').value.trim()||'Ledarmöte',agenda:$('#ma').value.split('\n').map(x=>x.trim()).filter(Boolean),decisions:[],notes:''};
+  S.lead.meetings.push(m);if($('#mcal').checked)S.events.push({id:id(),type:'möte',title:m.title,date:m.date,time:$('#mtm').value||'19:00',place:''});save();closeModal();lTab='mote';go('ledning');openMeeting(m.id)}
+function openMeeting(i){const m=S.lead.meetings.find(x=>x.id===i);if(!m)return;
+  openModal(`${sheetHead(esc(m.title),fmt(m.date))}
+  <label>Dagordning</label><div class="card flush" style="box-shadow:none;border:1px solid var(--line);margin:6px 0 0">${m.agenda.map((a,k)=>`<div class="li" style="cursor:default;padding:10px 12px"><span class="muted" style="width:18px">${k+1}</span><div class="grow">${esc(a)}</div><button class="iconbtn" style="width:30px;height:30px" onclick="mtDel(${i},'agenda',${k})" aria-label="Ta bort">${ic('x','s')}</button></div>`).join('')}
+   <div class="li" style="cursor:default;padding:8px 12px"><input id="mAg" placeholder="Ny punkt" style="border:0;padding:4px 0;box-shadow:none" onkeydown="if(event.key==='Enter')mtAdd(${i},'agenda','mAg')"><button class="iconbtn" onclick="mtAdd(${i},'agenda','mAg')" aria-label="Lägg till">${ic('plus','s')}</button></div></div>
+  <label>Beslut</label><div class="card flush" style="box-shadow:none;border:1px solid var(--line);margin:6px 0 0">${m.decisions.map((d,k)=>`<div class="li" style="cursor:default;padding:10px 12px"><span class="ico">${ic('check','s')}</span><div class="grow">${esc(d.text)}</div>${S.lead.todos.some(t=>t.from===d.id)?`<span class="muted" style="font-size:12px">Att göra</span>`:`<button class="btn text small" onclick="ldAddTodo(${JSON.stringify(d.text).replace(/"/g,'&quot;')},'en',${d.id});openMeeting(${i})">Gör till att göra</button>`}<button class="iconbtn" style="width:30px;height:30px" onclick="mtDel(${i},'decisions',${k})" aria-label="Ta bort">${ic('x','s')}</button></div>`).join('')}
+   <div class="li" style="cursor:default;padding:8px 12px"><input id="mDe" placeholder="Nytt beslut" style="border:0;padding:4px 0;box-shadow:none" onkeydown="if(event.key==='Enter')mtAdd(${i},'decisions','mDe')"><button class="iconbtn" onclick="mtAdd(${i},'decisions','mDe')" aria-label="Lägg till">${ic('plus','s')}</button></div></div>
+  <label>Anteckningar</label><textarea id="mNo" onchange="S.lead.meetings.find(x=>x.id===${i}).notes=this.value;save()">${esc(m.notes||'')}</textarea>
+  <div style="display:grid;gap:8px;margin-top:14px"><button class="btn block" onclick="mtCopy(${i},'kallelse')">${ic('copy','s')}Kopiera kallelse med dagordning</button><button class="btn ghost block" onclick="mtCopy(${i},'protokoll')">${ic('copy','s')}Kopiera beslut och anteckningar</button>
+  <button class="btn text block" onclick="if(confirm('Ta bort mötet?')){ldDel('meetings',${i});closeModal()}">Ta bort mötet</button></div>`)}
+function mtAdd(i,k,el){const v=$('#'+el).value.trim();if(!v)return;const m=S.lead.meetings.find(x=>x.id===i);m[k].push(k==='decisions'?{id:Date.now(),text:v}:v);save();render();openMeeting(i);setTimeout(()=>$('#'+el)?.focus(),0)}
+function mtDel(i,k,n){const m=S.lead.meetings.find(x=>x.id===i);m[k].splice(n,1);save();render();openMeeting(i)}
+function mtCopy(i,kind){const m=S.lead.meetings.find(x=>x.id===i);const ev=S.events.find(e=>e.type==='möte'&&e.date===m.date);
+  const t=kind==='kallelse'?`Hej ledare!\n\n${m.title} ${fmt(m.date)}${ev?' kl '+ev.time:''}${ev&&ev.place?' i '+ev.place:''}.\n\nDagordning:\n${m.agenda.map((a,k)=>(k+1)+'. '+a).join('\n')}\n\nHör av er om ni vill lägga till något. /${S.team.leader}`
+    :`${m.title} ${fmt(m.date)}\n\nBeslut:\n${m.decisions.map(d=>'– '+d.text).join('\n')||'– Inga beslut'}${m.notes?'\n\nAnteckningar:\n'+m.notes:''}`;
+  navigator.clipboard?.writeText(t).then(()=>toast('Kopierat'),()=>toast('Kunde inte kopiera'))}
 
 /* ---------- Listor ---------- */
 const LS={open:null};
