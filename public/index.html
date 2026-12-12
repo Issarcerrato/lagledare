@@ -110,6 +110,13 @@ pre.msg{white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:12p
 .days input:checked+span{background:var(--ink);color:#fff}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
 .sp{height:8px}
+.cnt{min-width:34px;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.rb{width:36px;height:36px;border-radius:10px;border:0;background:var(--hover);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.rb.plus{background:var(--ink);color:#fff}.rb:active{transform:scale(.94)}
+.next{background:var(--team);color:#fff;border-radius:var(--r);padding:18px;margin-bottom:12px}
+.next .muted{color:rgba(255,255,255,.75)}.next .nm{font-size:28px;font-weight:750;letter-spacing:-.5px;margin:2px 0 12px}
+.next .btn{background:#fff;color:var(--ink)}.next .btn.ghost{background:rgba(255,255,255,.18);color:inherit}
+.lbar{height:6px;border-radius:9px;background:var(--hover);margin-top:6px;overflow:hidden}.lbar i{display:block;height:100%;background:var(--team);border-radius:9px}
 
 /* Spelarprofiler */
 .steps{display:flex;gap:4px;margin:6px 0 10px}
@@ -181,7 +188,7 @@ details summary{cursor:pointer;list-style:none}details summary::-webkit-details-
 </head>
 <body>
 <header><div class="hwrap">
-  <button class="iconbtn" id="hBack" style="display:none" onclick="go('mer')" aria-label="Tillbaka"></button>
+  <button class="iconbtn" id="hBack" style="display:none" onclick="back()" aria-label="Tillbaka"></button>
   <span class="badge" id="hLogo">IFK</span>
   <div class="htxt"><b id="hTeam">Lag</b><small id="hSub"></small></div>
   <button class="iconbtn" id="hSet" onclick="openSettings()" aria-label="Laginställningar"></button>
@@ -201,6 +208,10 @@ const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const nextDow=(dow,from=today)=>{const x=new Date(from);x.setDate(x.getDate()+((dow-x.getDay()+7)%7||7));return x};
 const sat=nextDow(6), tue=nextDow(2), thu=nextDow(4);
 
+function seedLists(){const d=n=>iso(addDays(today,-n));return[
+  {id:9001,name:'Målvakt',kind:'tur',who:null,log:[{n:'Adam',d:d(21)},{n:'Ali',d:d(14)},{n:'Elias',d:d(7)}]},
+  {id:9002,name:'Mål',kind:'antal',who:null,log:[{n:'Leo',d:d(14)},{n:'Leo',d:d(7)},{n:'Hugo',d:d(7)},{n:'Noah',d:d(7)},{n:'Theo',d:d(14)}]},
+  {id:9003,name:'Tvätta matchställ',kind:'tur',who:null,log:[{n:'Oscar',d:d(7)}]}]}
 function seed(){return{
   team:{name:'IFK Exempel P2016',short:'IFK',club:'IFK Exempel',age:'P2016',format:'7 mot 7',home:'Exempelvallen',color:'#127a3e',color2:'#f5c400',leader:'Issar'},
   profile:{days:['lör'],from:'09:00',to:'13:00',radius:25,where:'båda',level:'medel'},
@@ -230,6 +241,7 @@ function seed(){return{
     {id:2,from:'Ahmed (Leos pappa)',q:'Blir det någon cup i vår? Vi funderar på semester.',a:'',meeting:true},
     {id:3,from:'Maria (Liams mamma)',q:'Var parkerar man vid Exempelvallen?',a:'Bakom ishallen, infart från Bollvägen.',meeting:false}
   ],
+  lists:seedLists(),
   meeting:['Kioskschema våren','Cup i juni – vilken och kostnad','Höjd medlemsavgift?'],
   cash:[
     {id:1,date:iso(addDays(today,-30)),text:'Säsongsavgift 7 st',amt:2450,where:'Lagkonto',cat:'Avgift'},
@@ -242,6 +254,7 @@ function seed(){return{
   seq:100
 }}
 let S; try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+if(!S.lists)S.lists=seedLists();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const id=()=>++S.seq;
 
@@ -267,7 +280,7 @@ const P={
  clip:'<path d="M12 3.5v17M3.5 12h17" opacity=".0"/><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
  trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13"/>', pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
  star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
- clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>'
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>', minus:'<path d="M5 12h14"/>', undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', table:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M9.5 10v9.5"/>'
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
@@ -292,9 +305,10 @@ const sheetHead=(t,sub)=>`<h2>${t}</h2>${sub?`<div class="muted" style="margin-b
 
 /* ---------- Navigation ---------- */
 const NAV=[['veckan','home','Översikt'],['kalender','cal','Kalender'],['matcher','ball','Matcher'],['meddelanden','send','Utskick'],['mer','more','Mer']];
-const SUB={foraldrar:'Föräldrar',kassa:'Lagkassa',some:'Sociala medier',profil:'Spelarprofiler'};
+const SUB={listor:'Listor',foraldrar:'Föräldrar',kassa:'Lagkassa',some:'Sociala medier',profil:'Spelarprofiler'};
 let view='veckan';
-function go(v){if(view==='profil'&&v!=='profil'){if(!spLeave())return;spReset(true);PP.step='list'}view=v;render();scrollTo(0,0)}
+function back(){if(view==='listor'&&LS.open){LS.open=null;render();scrollTo(0,0)}else go('mer')}
+function go(v){if(v==='listor'&&view!=='listor')LS.open=null;if(view==='profil'&&v!=='profil'){if(!spLeave())return;spReset(true);PP.step='list'}view=v;render();scrollTo(0,0)}
 function render(){
   const r=document.documentElement.style;r.setProperty('--team',S.team.color);r.setProperty('--team2',S.team.color2);
   $('#hTeam').textContent=S.team.name;$('#hLogo').textContent=S.team.short;$('#hSub').textContent=S.team.format+' · '+S.team.home;
@@ -501,6 +515,7 @@ R.mer=()=>{const q=S.questions.filter(q=>!q.a).length,unpaid=S.players.filter(p=
    ${row('users','Föräldrar','Frågor, spelare och kontakter',"fTab='fragor';go('foraldrar')",q?pill(q+' nya','amber'):'')}
    ${row('list','Föräldramöte',S.meeting.length+' punkter samlade',"fTab='mote';go('foraldrar')")}
    ${row('wallet','Lagkassa',kr(S.cash.reduce((a,c)=>a+c.amt,0)),"go('kassa')",unpaid?pill(unpaid+' obetalda','amber'):'')}
+   ${row('list','Listor','Vems tur det är och enkel statistik',"go('listor')")}
    ${row('star','Spelarprofiler','Positiv profil som PDF till familjen',"go('profil')")}
    ${row('image','Sociala medier','Mallar för inlägg och reels',"go('some')")}
   </div>
@@ -956,6 +971,62 @@ function openSettings(){const T=S.team;
   <button class="btn block" style="margin-top:20px" onclick="saveSettings()">Spara</button>
   <button class="btn danger block" style="margin-top:6px" onclick="if(confirm('Återställa all exempeldata?')){S=seed();save();closeModal();render()}">Återställ exempeldata</button>`)}
 function saveSettings(){Object.assign(S.team,{name:$('#sn').value,short:$('#ss').value,leader:$('#sl').value,age:$('#sa').value,format:$('#sf').value,home:$('#sh').value,color:$('#sc').value,color2:$('#sc2').value});save();closeModal();render()}
+
+/* ---------- Listor ---------- */
+const LS={open:null};
+const LTPL=[['Målvakt','tur'],['Tvätta matchställ','tur'],['Kiosk/fika','tur'],['Samla in bollar','tur'],['Mål','antal'],['Assist','antal'],['Närvaro','antal'],['Matchens lirare','antal']];
+const LKIND={tur:['Turordning','Visar vems tur det är'],antal:['Räknare','Räknar hur många gånger']};
+const lWho=L=>(L.who||S.players.map(p=>p.n));
+function lStats(L){const m={};lWho(L).forEach((n,i)=>m[n]={n,c:0,last:'',i});
+  L.log.forEach(e=>{if(!m[e.n])m[e.n]={n:e.n,c:0,last:'',i:999,gone:true};m[e.n].c++;if(e.d>m[e.n].last)m[e.n].last=e.d});return Object.values(m)}
+function lNext(L){return lStats(L).filter(x=>!x.gone&&!(L.skip||[]).includes(x.n)).sort((a,b)=>a.c-b.c||a.last.localeCompare(b.last)||a.i-b.i)[0]||lStats(L).filter(x=>!x.gone).sort((a,b)=>a.c-b.c)[0]}
+const lGet=id=>S.lists.find(l=>l.id===id);
+R.listor=()=>{
+  if(LS.open&&lGet(LS.open))return lDetail(lGet(LS.open));
+  return `${pageHead('Listor','Håll koll på vems tur det är och hur många gånger någon gjort något.',`<button class="btn small" style="white-space:nowrap;flex:none" onclick="lNew()">${ic('plus','s')}Ny lista</button>`)}
+  ${S.lists.length?`<div class="card flush">${S.lists.map(L=>{const nx=L.kind==='tur'?lNext(L):null;const tot=L.log.length;
+    return `<div class="li" onclick="LS.open=${L.id};render();scrollTo(0,0)"><span class="ico">${ic(L.kind==='tur'?'clock':'list')}</span><div class="grow"><div class="t">${esc(L.name)}</div><div class="muted">${nx?'På tur: <b style="color:var(--ink)">'+esc(nx.n)+'</b>':tot+' noterade'+(tot?' · flest: '+esc(lStats(L).sort((a,b)=>b.c-a.c)[0].n):'')}</div></div><span class="chev">${ic('right','s')}</span></div>`}).join('')}</div>`
+  :`<div class="card muted">Inga listor än. Skapa en med knappen ovan.</div>`}
+  ${S.lists.length?`<div class="sec"><h3>Till Google Sheets</h3></div>
+  <div class="card"><div class="muted" style="margin-bottom:12px">Alla listor i en tabell: en rad per spelare, en kolumn per lista.</div>
+  <div class="row wrap"><button class="btn small" onclick="lCopyAll()">${ic('copy','s')}Kopiera tabell</button><button class="btn ghost small" onclick="lCsvAll()">${ic('download','s')}Ladda ner CSV</button></div></div>`:''}`};
+function lDetail(L){const st=lStats(L).filter(x=>!x.gone||x.c);const max=Math.max(1,...st.map(x=>x.c));
+  const rows=(L.kind==='tur'?st.slice().sort((a,b)=>a.c-b.c||a.last.localeCompare(b.last)||a.i-b.i):st.slice().sort((a,b)=>b.c-a.c||a.i-b.i));
+  const nx=L.kind==='tur'?lNext(L):null;
+  return `${pageHead(esc(L.name),LKIND[L.kind][0]+' · '+L.log.length+' noterade',`<button class="iconbtn" onclick="lEdit(${L.id})" aria-label="Redigera lista">${ic('gear')}</button>`)}
+  ${nx?`<div class="next" style="color:${inkFor(S.team.color)}"><div class="muted" style="color:inherit;opacity:.75">Näst på tur</div><div class="nm">${esc(nx.n)}</div><div class="row wrap"><button class="btn small" onclick="lAdd(${L.id},'${esc(nx.n)}')">${ic('check','s')}Klart</button><button class="btn ghost small" onclick="lSkip(${L.id},'${esc(nx.n)}')">Hoppa över</button></div></div>`:''}
+  <div class="card flush">${rows.map(x=>`<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(x.n)}</div><div class="lbar"><i style="width:${x.c/max*100}%"></i></div><div class="muted" style="font-size:12.5px;margin-top:4px">${x.last?'Senast '+fmt(x.last):'Inte än'}</div></div>
+    <button class="rb" onclick="lSub(${L.id},'${esc(x.n)}')" aria-label="Ta bort en">${ic('minus','s')}</button><span class="cnt">${x.c}</span><button class="rb plus" onclick="lAdd(${L.id},'${esc(x.n)}')" aria-label="Lägg till en">${ic('plus','s')}</button></div>`).join('')}</div>
+  <div class="row wrap" style="margin-top:14px"><button class="btn ghost small" onclick="lCopy(${L.id})">${ic('copy','s')}Kopiera till Sheets</button><button class="btn ghost small" onclick="lCsv(${L.id})">${ic('download','s')}CSV</button>${L.log.length?`<button class="btn text small" onclick="lUndo(${L.id})">${ic('undo','s')}Ångra senaste</button>`:''}</div>`}
+function lAdd(id,n){const L=lGet(id);L.log.push({n,d:iso(today)});L.skip=[];save();render();toast(n+' +1')}
+function lSub(id,n){const L=lGet(id);for(let i=L.log.length-1;i>=0;i--)if(L.log[i].n===n){L.log.splice(i,1);save();render();return}toast(n+' har inget att ta bort')}
+function lUndo(id){const L=lGet(id);const e=L.log.pop();save();render();if(e)toast('Ångrade '+e.n)}
+function lSkip(id,n){const L=lGet(id);L.skip=[...(L.skip||[]),n];if(L.skip.length>=lWho(L).length)L.skip=[];save();render()}
+function lForm(L){const who=L?lWho(L):S.players.map(p=>p.n);const kind=L?L.kind:'tur';
+  return `<label>Namn</label><input id="ln" value="${L?esc(L.name):''}" placeholder="T.ex. Målvakt">
+  <label>Typ</label><div class="seg" id="lk" style="margin-bottom:4px">${Object.entries(LKIND).map(([k,v])=>`<button type="button" class="${k===kind?'on':''}" data-k="${k}" onclick="[...this.parentNode.children].forEach(b=>b.classList.toggle('on',b===this))">${v[0]}</button>`).join('')}</div>
+  <div class="muted" style="font-size:13px">Turordning visar vem som står på tur. Räknare visar vem som gjort mest.</div>
+  <label>Vilka är med</label><div class="days">${S.players.map(p=>`<label><input type="checkbox" class="lw" value="${esc(p.n)}" ${who.includes(p.n)?'checked':''}><span>${esc(p.n)}</span></label>`).join('')}</div>`}
+function lNew(){openModal(sheetHead('Ny lista','Välj en färdig eller skriv en egen')+`<div class="days" style="margin:12px 0 4px">${LTPL.map(([n,k])=>`<label><input type="radio" name="lt" onclick="$('#ln').value='${n}';[...$('#lk').children].forEach(b=>b.classList.toggle('on',b.dataset.k==='${k}'))"><span>${n}</span></label>`).join('')}</div>`+lForm()+`<button class="btn block" style="margin-top:20px" onclick="lSave()">Skapa lista</button>`)}
+function lEdit(id){const L=lGet(id);openModal(sheetHead('Redigera lista')+lForm(L)+`<button class="btn block" style="margin-top:20px" onclick="lSave(${id})">Spara</button><button class="btn danger block" style="margin-top:6px" onclick="lDel(${id})">Ta bort listan</button>`)}
+function lSave(id){const name=$('#ln').value.trim();if(!name)return toast('Ge listan ett namn');
+  const kind=$('#lk .on').dataset.k;const who=[...document.querySelectorAll('.lw:checked')].map(x=>x.value);if(!who.length)return toast('Välj minst en spelare');
+  const all=who.length===S.players.length?null:who;
+  if(id){Object.assign(lGet(id),{name,kind,who:all})}else{const nid=id||Date.now();S.lists.push({id:nid,name,kind,who:all,log:[]});LS.open=nid}
+  save();closeModal();render();scrollTo(0,0)}
+function lDel(id){if(!confirm('Ta bort listan och allt som noterats i den?'))return;S.lists=S.lists.filter(l=>l.id!==id);LS.open=null;save();closeModal();render()}
+function lTable(lists){const names=[...new Set([...S.players.map(p=>p.n),...lists.flatMap(L=>L.log.map(e=>e.n))])];
+  return [['Spelare',...lists.map(L=>L.name)],...names.map(n=>[n,...lists.map(L=>L.log.filter(e=>e.n===n).length)])]}
+function lOne(L){const st=lStats(L).filter(x=>!x.gone||x.c).sort((a,b)=>b.c-a.c||a.i-b.i);
+  return [['Spelare','Antal','Senast'],...st.map(x=>[x.n,x.c,x.last]),[],['Datum','Spelare'],...L.log.slice().sort((a,b)=>a.d.localeCompare(b.d)).map(e=>[e.d,e.n])]}
+const tsv=rows=>rows.map(r=>r.join('\t')).join('\n');
+function csvDl(rows,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=name+'.csv';a.click();toast('Sparad. I Google Sheets: Arkiv → Importera')}
+const fname=s=>s.toLowerCase().replace(/[åä]/g,'a').replace(/ö/g,'o').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'lista';
+function sheetCopy(rows){navigator.clipboard?.writeText(tsv(rows)).then(()=>openModal(sheetHead('Kopierat','Klistra in i Google Sheets')+`<p class="muted">Öppna ett nytt kalkylark, klicka i ruta A1 och klistra in. Varje värde hamnar i en egen ruta.</p><a class="btn block" style="margin-top:14px" href="https://sheets.new" target="_blank" rel="noopener">Öppna nytt Google Sheet</a>`),()=>toast('Kunde inte kopiera'))}
+function lCopy(id){sheetCopy(lOne(lGet(id)))}
+function lCsv(id){const L=lGet(id);csvDl(lOne(L),fname(L.name))}
+function lCopyAll(){sheetCopy(lTable(S.lists))}
+function lCsvAll(){csvDl(lTable(S.lists),'listor')}
 
 /* ---------- Hemskärm (PWA) ---------- */
 let installEvt=null;
