@@ -280,7 +280,7 @@ const P={
  clip:'<path d="M12 3.5v17M3.5 12h17" opacity=".0"/><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>',
  trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13"/>', pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
  star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
- clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>', minus:'<path d="M5 12h14"/>', undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', table:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M9.5 10v9.5"/>'
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', list:'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>', minus:'<path d="M5 12h14"/>', paste:'<rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5V3.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3v.7M9 10h6M9 14h6"/>', undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', table:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M9.5 10v9.5"/>'
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
@@ -308,7 +308,7 @@ const NAV=[['veckan','home','Översikt'],['kalender','cal','Kalender'],['matcher
 const SUB={listor:'Listor',foraldrar:'Föräldrar',kassa:'Lagkassa',some:'Sociala medier',profil:'Spelarprofiler'};
 let view='veckan';
 function back(){if(view==='listor'&&LS.open){LS.open=null;render();scrollTo(0,0)}else go('mer')}
-function go(v){if(v==='listor'&&view!=='listor')LS.open=null;if(view==='profil'&&v!=='profil'){if(!spLeave())return;spReset(true);PP.step='list'}view=v;render();scrollTo(0,0)}
+function go(v){if(v!=='matcher')MX.last=[];if(v==='listor'&&view!=='listor')LS.open=null;if(view==='profil'&&v!=='profil'){if(!spLeave())return;spReset(true);PP.step='list'}view=v;render();scrollTo(0,0)}
 function render(){
   const r=document.documentElement.style;r.setProperty('--team',S.team.color);r.setProperty('--team2',S.team.color2);
   $('#hTeam').textContent=S.team.name;$('#hLogo').textContent=S.team.short;$('#hSub').textContent=S.team.format+' · '+S.team.home;
@@ -403,7 +403,8 @@ Vällingby IF P2016 söker match lördag ${dm(s3)} kl 09:30 i Vällingby, 7 mot 
 
 Bromma IF P2015 söker match lördag ${dm(s3)} kl 09:30 Brommavallen 9 mot 9. Sara 0705556677`;
 R.matcher=()=>{const Pr=S.profile;
-  const list=[...S.inbox].sort((a,b)=>b.score-a.score);const good=list.filter(a=>a.score>=70),rest=list.filter(a=>a.score<70);
+  const fresh=MX.last.map(i=>S.inbox.find(a=>a.id===i)).filter(Boolean);
+  const list=S.inbox.filter(a=>!MX.last.includes(a.id)).sort((a,b)=>b.score-a.score);const good=list.filter(a=>a.score>=70),rest=list.filter(a=>a.score<70);
   const card=a=>`<div class="card" style="${a.score<50?'opacity:.65':''}">
     <div class="row between"><div><div style="font-weight:650;font-size:16px">${esc(a.team||'Okänt lag')}</div><div class="muted">${a.date?fmt(a.date):'Datum saknas'}${a.time?' · '+a.time:''} · ${esc(a.place||'Plats saknas')}${a.km!=null?' ('+a.km+' km)':''}</div></div>
     <div style="text-align:right"><div style="font-size:20px;font-weight:700;color:${a.score>=70?'var(--green)':a.score>=50?'var(--amber)':'var(--muted)'}">${a.score}%</div><div class="muted" style="font-size:11.5px">matchning</div></div></div>
@@ -414,10 +415,12 @@ R.matcher=()=>{const Pr=S.profile;
     <button class="btn text small" style="margin-left:auto" onclick="S.inbox=S.inbox.filter(x=>x.id!==${a.id});save();render()">Ta bort</button></div></div>`;
   return `${pageHead('Matcher','Klistra in annonser från WhatsApp-grupperna. Appen hittar de som passar er.')}
   <div class="card li" style="padding:14px 16px" onclick="editProfile()"><span class="ico">${ic('list')}</span><div class="grow"><div class="t">Er matchprofil</div><div class="muted">${Pr.days.join(', ')} ${Pr.from}–${Pr.to} · ${esc(S.team.format)} · inom ${Pr.radius} km · nivå ${Pr.level}</div></div><span class="chev">${ic('right','s')}</span></div>
-  <div class="card">
-  <textarea id="ad" placeholder="Klistra in en eller flera annonser här"></textarea>
-  <div class="row wrap" style="margin-top:10px"><button class="btn" onclick="parseAds()">${ic('spark','s')}Hitta matchningar</button><button class="btn text small" onclick="$('#ad').value=SAMPLE">Fyll med exempel</button></div>
-  <div class="muted" style="margin-top:10px">I den färdiga appen delar du annonsen direkt från WhatsApp, utan att kopiera.</div></div>
+  <button class="btn block" style="padding:15px;font-size:15.5px;margin-bottom:6px" onclick="pasteAd()">${ic('paste','s')}Klistra in annons</button>
+  <div class="muted" style="font-size:13px;text-align:center;margin-bottom:12px">Kopiera annonsen i WhatsApp och tryck här. ${/Android/.test(navigator.userAgent)?'Eller välj Dela → Lagledaren direkt i WhatsApp.':''}</div>
+  ${fresh.length?`<div class="sec"><h3>Nyss tolkat</h3><button class="btn text small" onclick="MX.last=[];render()">Klar</button></div>${fresh.map(card).join('')}`:''}
+  <details class="card"><summary class="row between"><b style="font-weight:600">Klistra in flera eller skriv själv</b><span class="chev">${ic('right','s')}</span></summary>
+  <textarea id="ad" style="margin-top:12px" placeholder="Klistra in en eller flera annonser här"></textarea>
+  <div class="row wrap" style="margin-top:10px"><button class="btn" onclick="parseAds()">${ic('spark','s')}Hitta matchningar</button><button class="btn text small" onclick="$('#ad').value=SAMPLE">Fyll med exempel</button></div></details>
   ${good.length?`<div class="sec"><h3>Passar er (${good.length})</h3></div>${good.map(card).join('')}`:''}
   ${rest.length?`<div class="sec"><h3>Passar sämre (${rest.length})</h3></div>${rest.map(card).join('')}`:''}`;
 };
@@ -492,8 +495,16 @@ function score(a){const Pr=S.profile,r=[];let s=0;
   // Krav som inte uppfylls (fel ålder/spelform/dag, krock, för långt bort) ger aldrig ett högt betyg
   if(r.some(x=>!x[0]&&!/^nivå|^kl /.test(x[1])))s=Math.min(s,45);
   return{score:Math.min(100,s),reasons:r}}
-function parseAds(){const raw=$('#ad').value.trim();if(!raw)return toast('Klistra in minst en annons');
-  let n=0;splitAds(raw).forEach(ad=>splitMatches(ad.text).forEach(p=>{S.inbox.push({id:id(),...parseAd(p,ad.from)});n++}));save();render();toast(n===1?'1 match tolkad':n+' matcher tolkade')}
+const MX={last:[]};
+const normAd=t=>t.toLowerCase().replace(/\s+/g,' ').trim();
+function takeAds(raw){raw=(raw||'').trim();if(!raw)return toast('Ingen text att tolka');
+  const seen=new Set(S.inbox.map(a=>normAd(a.raw)));const ids=[];let dup=0;
+  splitAds(raw).forEach(ad=>splitMatches(ad.text).forEach(p=>{if(seen.has(normAd(p))){dup++;return}seen.add(normAd(p));const x={id:id(),added:Date.now(),...parseAd(p,ad.from)};S.inbox.push(x);ids.push(x.id)}));
+  MX.last=ids;save();if(view!=='matcher')view='matcher';render();scrollTo(0,0);
+  toast(ids.length?(ids.length===1?'1 match tolkad':ids.length+' matcher tolkade')+(dup?' · '+dup+' fanns redan':''):'Annonsen finns redan i listan')}
+function parseAds(){const raw=$('#ad').value.trim();if(!raw)return toast('Klistra in minst en annons');takeAds(raw)}
+async function pasteAd(){try{const t=await navigator.clipboard.readText();if(!t||!t.trim())return toast('Urklipp är tomt. Kopiera annonsen i WhatsApp först.');takeAds(t)}
+  catch(e){const el=$('#ad');if(el){el.closest('details').open=true;el.focus();toast('Håll fingret i rutan och välj Klistra in')}}}
 function replyAd(i){const a=S.inbox.find(x=>x.id===i);
   const txt=`Hej${a.contact?' '+a.contact:''}! Jag är lagledare för ${S.team.name} (${S.team.format}). Vi skulle gärna möta er${a.date?' '+fmt(a.date):''}${a.time?' kl '+a.time:''}${a.place?' i '+a.place:''}. Vi är ett lag på ${({svag:'lätt',medel:'medel',stark:'hög'})[S.profile.level]||S.profile.level} nivå. Passar det? Hälsningar ${S.team.leader}`;
   openModal(`${sheetHead('Svara '+esc(a.team||'laget'),'WhatsApp öppnas med texten ifylld. Du trycker bara Skicka.')}<textarea id="rt" style="min-height:150px;margin-top:10px">${esc(txt)}</textarea>
@@ -1077,6 +1088,11 @@ function openInstall(){
   openModal(sheetHead('Lägg till på hemskärmen','Då ligger Lagledaren bland dina andra appar')+body+`<p class="muted" style="font-size:13px;margin-top:16px">Din data sparas bara i telefonen. På iPhone har hemskärmsappen en egen lagring, så det du redan lagt in i Safari följer inte med. Använd appen från ikonen från och med nu.</p>`)}
 async function doInstall(){if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;closeModal();render()}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Öppnad via Dela → Lagledaren eller genvägen Matcher */
+(async()=>{const q=new URLSearchParams(location.search);if(!q.has('delat')&&!q.has('vy'))return;
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
+  if(q.get('vy')==='matcher'&&!q.has('delat')){view='matcher';render();return}
+  try{const c=await caches.open('lagledaren-delat');const r=await c.match('delat');const t=r?await r.text():'';await c.delete('delat');if(t)takeAds(t);else{view='matcher';render()}}catch(e){view='matcher';render()}})();
 
 render();
 </script>
