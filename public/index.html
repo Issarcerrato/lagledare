@@ -343,6 +343,8 @@ R.veckan=()=>{
     <div class="row wrap muted" style="gap:14px"><span class="row" style="gap:6px">${ic('clock','s')}${fmt(nx.date)} ${nx.time}</span><span class="row" style="gap:6px">${ic('pin','s')}${esc(nx.place)}</span></div>
     ${nx.type==='match'||nx.type==='träning'?`<div class="row between" style="margin-top:14px">${nx.sent?pill(ic('check','s')+'Kallelse skickad'):pill('Kallelse ej skickad','red')}<button class="btn small" onclick="event.stopPropagation();openKallelse(${nx.id})">${nx.sent?'Skicka igen':'Skicka kallelse'}</button></div>`:''}
   </div>`:''}
+  ${S.lists.some(L=>L.kind==='tur')?`<div class="sec"><h3>På tur</h3><button class="btn text small" onclick="go('listor')">Listor</button></div>
+  <div class="card flush">${S.lists.filter(L=>L.kind==='tur').slice(0,4).map(L=>{const n=lNext(L);return n?`<div class="li" onclick="go('listor');LS.open=${L.id};render()"><div class="grow"><div class="muted" style="font-size:12.5px">${esc(L.name)}</div><div class="t">${esc(n.n)}</div></div><button class="btn ghost small" onclick="event.stopPropagation();lAdd(${L.id},'${esc(n.n)}')">${ic('check','s')}Klart</button></div>`:''}).join('')}</div>`:''}
   <div class="sec"><h3>Att göra</h3></div>
   <div class="card flush">${tt.length?tt.map(([c,t,s,a])=>`<div class="li" onclick="${a}"><span class="dot" style="background:${TCOL[c][1]}"></span><div class="grow"><div class="t">${esc(t)}</div><div class="muted">${esc(s)}</div></div><span class="chev">${ic('right','s')}</span></div>`).join(''):'<div class="li"><div class="muted">Inget just nu.</div></div>'}</div>
   <div class="sec"><h3>Kommande 7 dagar</h3><button class="btn text small" onclick="go('kalender')">Kalender</button></div>
